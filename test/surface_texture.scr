@@ -1,0 +1,39 @@
+SURFTEXTURE
+Required
+Ra 0.8
+Rz 6.3
+ground
+X
+0.5
+Yes
+Surface
+3.5
+50,0
+
+SURFTEXTURE
+Forbidden
+Rz 12.5
+.
+.
+None
+.
+No
+Surface
+3.5
+0,-20
+10,-20
+-10,-20
+STX
+Any
+Ra 1.6
+.
+turned
+⟂
+.
+No
+Leader
+2.5
+70,0
+80,-30
+EXPORT result.dxf
+2000
