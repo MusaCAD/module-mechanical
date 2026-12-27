@@ -3,8 +3,12 @@
 
 # Mechanical for Musa CAD
 
-Symbols for mechanical drawings, as a module for [Musa CAD](https://musacad.org). It needs a
-version of Musa CAD with modules, newer than 0.12.0.
+> **This needs a Musa CAD newer than 0.12.0.** It will not install on 0.12.0, the current release,
+> because that version has no modules. Until the next release, use a nightly: Musa CAD
+> [built from source](https://wiki.musacad.org/developer/building/) from its `main` branch.
+
+Symbols, balloons and a parts list for mechanical drawings, as a module for
+[Musa CAD](https://musacad.org). It is written for Module API 1.0. Contributions are welcome.
 
 ## Commands
 
@@ -32,17 +36,37 @@ Counting the blocks of a drawing for the parts list, and welding symbols, are pl
 
 ## Installing
 
-Zip this folder, or download a release, then use Manage > Applications > Modules > Install from
-File..., or:
+First run `musacad --module list`. If it does not know `--module`, or Manage > Applications has no
+Modules, that Musa CAD is too old. The version number does not tell: a build of `main` still says
+0.12.0 until the next release. Download this repository as a zip (Code > Download ZIP) and choose it in
+Manage > Applications > Modules > Install from File..., or:
 
 ```
 musacad --module install <zip or folder>
 ```
 
-## Testing
+## Contributing
+
+Bug reports, corrections against the standards and new symbols are all welcome. Open an issue before a larger change. For a bug, give the commit
+Musa CAD was built from, the output of `musacad --module list`, and what you typed.
+
+To work on the module, put a link to this folder into a folder of its own and start Musa CAD with it:
+
+```
+mkdir ~/my-modules && ln -s "$PWD" ~/my-modules/mechanical
+MUSACAD_MODULES=~/my-modules musacad
+```
+
+[Writing a module](https://github.com/MusaCAD/MusaCAD/blob/main/docs/MODULES.md) describes the
+functions. Run the test before a pull request:
 
 ```
 test/run.sh path/to/musacad
 ```
 
-LGPL-3.0-or-later.
+What a command draws must stay ordinary blocks with attributes, and every new tag goes into
+[TAGS.md](TAGS.md). Describe standards in your own words; do not copy their text or figures.
+
+## License
+
+LGPL-3.0-or-later. Contributions are under the same license.
