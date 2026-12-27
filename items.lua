@@ -35,11 +35,51 @@ local function before(a, b)
     return a.item < b.item
 end
 
+-- The module's own symbols, which are not parts.
+local OWN = {"^balloon_", "^partslist_", "^surftexture_", "^weld_"}
+
+--- Whether a block can be a part: it has a name, and is not a symbol of this module.
+function items.is_part(block)
+    if block == "" then return false end
+    for _, own in ipairs(OWN) do
+        if block:lower():find(own) then return false end
+    end
+    return true
+end
+
+--- How many references there are to each block, by its name in small letters. The model counts;
+--- the layouts only for a block that is not in the model.
+local function counted_blocks(drawing)
+    local counts = {}
+    for block, n in pairs(drawing:block_counts()) do counts[block:lower()] = {block = block, n = n} end
+    for block, n in pairs(drawing:block_counts("Model")) do counts[block:lower()] = {block = block, n = n, model = true} end
+    return counts
+end
+
+--- The block a point is on, as its nearest outline: the smallest one around the point that does
+--- not also hold `outside`, as a sheet's frame does. nil when there is none.
+function items.block_at(drawing, p, outside)
+    local function holds(low, high, q) return q.x >= low.x and q.x <= high.x and q.y >= low.y and q.y <= high.y end
+    local space, found, smallest = drawing:space(), nil, math.huge
+    for _, r in ipairs(drawing:references("*")) do
+        if r.space == space then
+            local measured, low, high = pcall(r.bounds, r) -- an empty block has no outline
+            if measured and holds(low, high, p) and not holds(low, high, outside) then
+                local area = (high.x - low.x) * (high.y - low.y)
+                if area < smallest and items.is_part(r.block) then found, smallest = r, area end
+            end
+        end
+    end
+    return found
+end
+
 --- The rows of the parts list from the balloons in `drawing`, sorted, and notes on what does not
 --- agree. Balloons of one item share a row: their quantities are added, and an empty value
---- takes the one another balloon has.
+--- takes the one another balloon has. A balloon without a quantity that names a block adds the
+--- number of its references, once for each block.
 function items.rows(drawing)
     local rows, by_item, notes = {}, {}, {}
+    local counts, item_of, counting = nil, {}, false
     for _, r in ipairs(drawing:references("BALLOON_*")) do
         local a = r:attributes()
         local item = items.plain(a.ITEM)
@@ -48,7 +88,7 @@ function items.rows(drawing)
         elseif a.ITEM then
             local row = by_item[item]
             if not row then
-                row = {item = item, balloons = 0, total = 0, NAME = "", MATERIAL = "", STANDARD = ""}
+                row = {item = item, balloons = 0, total = 0, NAME = "", MATERIAL = "", STANDARD = "", blocks = {}}
                 by_item[item] = row
                 rows[#rows + 1] = row
             end
@@ -62,6 +102,22 @@ function items.rows(drawing)
                 else
                     notes[#notes + 1] = "Item " .. item .. ": \"" .. qty .. "\" is not a quantity."
                 end
+            end
+            local block = items.plain(a.BLOCK)
+            local key = block:lower()
+            if block ~= "" and not row.blocks[key] then row.blocks[key] = "named" end
+            if block ~= "" and qty == "" and row.blocks[key] ~= "counted" then
+                counts = counts or counted_blocks(drawing)
+                row.blocks[key], row.counted, counting = "counted", true, true
+                if counts[key] then
+                    row.total = row.total + counts[key].n
+                else
+                    notes[#notes + 1] = "Item " .. item .. ": the block " .. block .. " is not in the drawing."
+                end
+                if item_of[key] then
+                    notes[#notes + 1] = "The block " .. block .. " is counted for item " .. item_of[key] .. " and for item " .. item .. "."
+                end
+                item_of[key] = item
             end
             for _, tag in ipairs({"NAME", "MATERIAL", "STANDARD"}) do
                 local value = items.plain(a[tag])
@@ -83,6 +139,17 @@ function items.rows(drawing)
         row.ITEM = row.item
     end
     table.sort(rows, before)
+    if counting then -- a drawing whose parts are blocks: say which have no balloon
+        local left = {}
+        for key, c in pairs(counts) do
+            if c.model and not item_of[key] and items.is_part(c.block) then left[#left + 1] = c.block .. " (" .. c.n .. ")" end
+        end
+        table.sort(left)
+        if #left > 0 then
+            notes[#notes + 1] = "Not counted for any item: " .. table.concat(left, ", ", 1, math.min(#left, 8)) ..
+                                    (#left > 8 and " and " .. #left - 8 .. " more." or ".")
+        end
+    end
     return rows, notes
 end
 

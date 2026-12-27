@@ -30,4 +30,22 @@ grep -q "up to date: 4 items" "$work/log" || { echo "the list was not brought up
 grep -q "up to date: 4 items" "$work/log" || { echo "the DXF file lost the list or the balloons"; exit 1; }
 lists() { tr -d '\r' < "$1" | grep -A1 '^  *2$' | grep -c '^PARTSLIST_UP_3.5_4_'; }
 [ "$(lists "$work/parts.dxf")" = "$(lists "$work/again.dxf")" ] || { echo "the list is there twice"; exit 1; }
+
+# A block under the balloon gives the name, and its references the quantity: 3, then 4.
+"$musacad" --script "$work/count.scr" > "$work/log"
+cp "$work/count.dxf" "$work/result.dxf"
+row() { # an attribute's tag and value: the value (1) comes before the tag (2)
+    tr -d '\r' < "$work/result.dxf" | awk -v tag="$1" -v want="$2" '
+        NR % 2 { code = $1; next } code == 1 { value = $0 } code == 2 && $0 == tag && value == want { found = 1 }
+        END { exit !found }' || { echo "$1 is not $2"; exit 1; }
+}
+grep -q "Item 1 has 2 balloons, quantity 3 in all" "$work/log" || { echo "the blocks were not counted"; exit 1; }
+grep -q "Item 1 has 2 balloons, quantity 4 in all" "$work/log" || { echo "the new block was not counted"; exit 1; }
+row QTY_1 4
+row QTY_2 2
+row NAME_1 "BOLT"
+
+"$musacad" --script "$work/weld.scr" > "$work/log"
+cp "$work/weld.dxf" "$work/result.dxf"
+for text in "WELD_A_R_3.5_Filletsl_-" "a5" "6x50(100)" "ARROW_WELD" "HalfY" "GMAW" "_S"; do has "$text"; done
 echo ok

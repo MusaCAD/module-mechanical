@@ -20,7 +20,7 @@ local function balloon(v, at)
 
     local d = cad.drawing()
     -- A drawing keeps one block of each name: another size is another name.
-    local block = string.format("BALLOON_%g_%.0f", h, radius / h * 100)
+    local block = string.format("BALLOON_%g_%.0f_B", h, radius / h * 100)
     d:block(block, {
         d:circle({0, 0}, radius),
         d:attribute({0, 0}, "ITEM", "", {height = h, align = "middle", prompt = "Item number"}),
@@ -28,11 +28,13 @@ local function balloon(v, at)
         d:attribute({0, 0}, "NAME", "", {height = h, hidden = true, prompt = "Name"}),
         d:attribute({0, 0}, "MATERIAL", "", {height = h, hidden = true, prompt = "Material"}),
         d:attribute({0, 0}, "STANDARD", "", {height = h, hidden = true, prompt = "Standard"}),
+        d:attribute({0, 0}, "BLOCK", "", {height = h, hidden = true, prompt = "Block to count"}),
     })
     local p = at or {x = 0, y = 0}
     d:insert(block, p, {attributes = {
         ITEM = item, QTY = items.plain(v.qty), NAME = items.plain(v.name),
         MATERIAL = items.plain(v.material), STANDARD = items.plain(v.standard),
+        BLOCK = items.plain(v.block),
     }})
     return d, radius
 end
@@ -48,25 +50,38 @@ local function add_leader(d, at, radius, h, ending)
         d:polyline({{ux * h - uy * half, uy * h + ux * half}, {0, 0}, {ux * h + uy * half, uy * h - ux * half}, {0, 0}, edge})
     else
         d:line({0, 0}, edge)
-        if ending == "Dot" then d:circle({0, 0}, h / 6) end
+        if ending == "Dot" then -- filled: a ring as wide as its radius
+            d:polyline({{-h / 12, 0}, {h / 12, 0}}, {closed = true, bulges = {1, 1}, width = h / 6})
+        end
     end
 end
 
 local last_ending = "Dot"
 
 return function()
-    local rows = items.rows(cad.current())
+    local drawing = cad.current()
+    local rows = items.rows(drawing)
     local part = ask.point("Specify a point on the part")
     if not part then return end
     local place = ask.point("Specify the place of the balloon", {from = part})
     if not place then return end
     local at = {x = place.x - part.x, y = place.y - part.y}
+    local on, known = items.block_at(drawing, part, place), nil
+    local block, own = on and on.block or "", {}
+    for _, row in ipairs(rows) do
+        if row.blocks[block:lower()] then known = row.item end
+    end
+    if on and not known then
+        for tag, value in pairs(on:attributes()) do own[tag:upper()] = items.plain(value) end
+        if (own.NAME or "") == "" then own.NAME = block end
+    end
     local v = ask.form("Balloon", {
-        {key = "item", label = "Item number", default = items.next_free(rows)},
-        {key = "name", label = "Name"},
-        {key = "qty", label = "Quantity", default = "1"},
-        {key = "material", label = "Material"},
-        {key = "standard", label = "Standard"},
+        {key = "item", label = "Item number", default = known or items.next_free(rows)},
+        {key = "name", label = "Name", default = own.NAME},
+        {key = "qty", label = "Quantity", default = on and "" or "1"},
+        {key = "block", label = "Or count the block", default = block},
+        {key = "material", label = "Material", default = own.MATERIAL},
+        {key = "standard", label = "Standard", default = own.STANDARD},
         {key = "ending", label = "Leader ends with", type = "choice", choices = {"Dot", "Arrow", "None"}, default = last_ending},
         {key = "height", label = "Text height", type = "number", default = last_height},
     }, function(values) return (balloon(values)) end)
@@ -83,9 +98,11 @@ return function()
     add_leader(d, at, radius, v.height, v.ending)
     last_height, last_ending = v.height, v.ending
     cad.place(d, part)
+    local counted = items.plain(v.qty) == "" and items.plain(v.block) or ""
+    if counted ~= "" then cad.echo("PARTSLIST counts the block " .. counted .. " for this item.") end
     for _, row in ipairs(rows) do
         if row.item == items.plain(v.item) then
-            cad.echo("Item " .. row.item .. " has a balloon already. The parts list adds their quantities.")
+            cad.echo("Item " .. row.item .. " has a balloon already. The parts list adds their quantities, and counts a block once.")
         end
     end
 end

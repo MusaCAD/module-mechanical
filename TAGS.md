@@ -18,9 +18,10 @@ Find the blocks by the beginning of their name. What follows it is the size, and
 | `NAME` | hidden | Name of the part |
 | `MATERIAL` | hidden | Material |
 | `STANDARD` | hidden | Standard or part number |
+| `BLOCK` | hidden | Name of the part's block. When `QTY` is empty, the number of its references is the quantity |
 
-Two balloons with the same `ITEM` are one item. Its quantity is the sum of their `QTY`, and each
-other value is the first that is not empty. The leader is a separate line or polyline.
+Two balloons with the same `ITEM` are one item. Its quantity is the sum of their `QTY`, and of the
+references to each `BLOCK` counted once. Each other value is the first that is not empty. The leader is a separate line or polyline.
 
 ## Parts list: `PARTSLIST_*`
 
@@ -51,3 +52,20 @@ The letters are those of ISO 1302:2002. A value that was not given has no attrib
 
 The next part of the block's name is the symbol: `ANY` for any process, `MRR` when material must be
 removed, `NMR` when it must not, with an `O` at the end for all surfaces around the outline.
+
+## Weld symbol: `WELD_*`
+
+A value that was not given has no attribute when it is shown, and is empty when it is hidden. The
+leader is a separate polyline. The weld itself is drawn, so changing a hidden value does not
+change the symbol.
+
+| Tag | Shown | Value |
+|---|---|---|
+| `ARROW_SIZE`, `OTHER_SIZE` | yes | Size of the weld on the arrow's side and on the other side, such as `a5` |
+| `ARROW_LENGTH`, `OTHER_LENGTH` | yes | Length, or number, length and spacing, such as `6x50(100)` |
+| `TAIL` | yes | Process or other note |
+| `SYSTEM` | hidden | `A` or `B` of ISO 2553 |
+| `ARROW_WELD`, `OTHER_WELD` | hidden | `Fillet`, `Square`, `V`, `Bevel`, `Y`, `HalfY`, `U`, `J`, `Plug` or `Backing` |
+| `ARROW_FINISH`, `OTHER_FINISH` | hidden | `Flat`, `Convex` or `Concave` |
+| `AROUND` | hidden | `Yes` for a weld all around |
+| `SITE` | hidden | `Yes` for a weld made on site |
