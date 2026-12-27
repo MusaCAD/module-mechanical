@@ -1,0 +1,59 @@
+RECTANG 0,0 120,40
+BALLOON
+20,20
+10,70
+
+Base plate
+
+S235JR
+
+Dot
+3.5
+BALLOON
+60,20
+50,75
+
+Hexagon screw M8 x 25
+4
+8.8
+ISO 4017
+Dot
+3.5
+BALLOON
+100,40
+100,75
+
+Cover
+2
+AlMg3
+.
+Arrow
+3.5
+BALLOON
+80,20
+75,75
+2
+.
+2
+.
+.
+Dot
+3.5
+PARTSLIST
+Up
+3.5
+260,0
+PARTSLIST
+BALLOON
+110,20
+125,75
+10
+Washer
+8
+.
+ISO 7089
+None
+3.5
+PARTSLIST
+EXPORT parts.dxf
+2000

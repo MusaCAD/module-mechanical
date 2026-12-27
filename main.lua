@@ -3,4 +3,6 @@
 
 return {
     SURFTEXTURE = require "surface_texture",
+    BALLOON = require "balloon",
+    PARTSLIST = require "parts_list",
 }
