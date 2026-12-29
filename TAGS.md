@@ -69,3 +69,108 @@ change the symbol.
 | `ARROW_FINISH`, `OTHER_FINISH` | hidden | `Flat`, `Convex` or `Concave` |
 | `AROUND` | hidden | `Yes` for a weld all around |
 | `SITE` | hidden | `Yes` for a weld made on site |
+
+## Tolerance class as a note: `FIT_*`
+
+A class or fit on a dimension is in the dimension's text, such as `<> H7` or `<> H7 (+0.021/0)`. Placed
+without a dimension, it is this block.
+
+| Tag | Shown | Value |
+|---|---|---|
+| `TEXT` | yes | Size and class, such as `%%c25 H7` |
+| `UPPER`, `LOWER` | yes | Upper and lower deviation in mm, or the largest and the smallest size. Not there when only the class is shown |
+| `SIZE` | hidden | Nominal size in mm |
+| `CLASS` | hidden | Class or fit, such as `H7` or `H7/g6` |
+
+## Fits list: `FITSLIST_*`
+
+| Tag | Shown | Value |
+|---|---|---|
+| `SIZE_1`, `SIZE_2`, ... | yes | Nominal size of the row |
+| `CLASS_1`, ... | yes | Class, such as `H7` |
+| `UPPER_1`, `LOWER_1`, ... | yes | Deviations in mm |
+| `MAX_1`, `MIN_1`, ... | yes | Largest and smallest size |
+| `ROWS`, `HEIGHT` | hidden | Number of rows, text height |
+
+## Tolerance chart: `TOLERANCECHART_*`
+
+| Tag | Shown | Value |
+|---|---|---|
+| `SIZE_1`, ... | yes | Range of sizes, such as `18 - 30` |
+| `HOLE_H7_1`, `SHAFT_G6_1`, ... | yes | Upper and lower deviation of the class in that range, such as `+0.021 / 0`. Tags have no small letters, so a hole's class begins with `HOLE_` and a shaft's with `SHAFT_` |
+| `ROWS`, `HEIGHT` | hidden | Number of rows, text height |
+
+## General tolerances: `GENERALTOLERANCE_*`
+
+| Tag | Shown | Value |
+|---|---|---|
+| `GENERALTOLERANCE` | yes | Note, such as `ISO 2768-mK` |
+| `LINEAR_1`, ..., `EDGE_1`, ..., `ANGLE_1`, ... | yes | Tolerances of the tables, in the order of their ranges |
+| `FLATNESS_1`, ..., `SQUARE_1`, ..., `SYMMETRY_1`, ..., `RUNOUT_1` | yes | Tolerances of shape and position, when a class of ISO 2768-2 is chosen |
+
+## Standard parts: `PART_*`
+
+The name goes on with the standard, the size and the view: `PART_ISO4014_M8x40_Side_...`. A key is
+`PART_ISO773_12x8x50_...`. These blocks are parts: `PARTSLIST` counts them.
+
+| Tag | Shown | Value |
+|---|---|---|
+| `NAME` | hidden | Name, such as `Hexagon head bolt M8 x 40` |
+| `STANDARD` | hidden | Standard and size, such as `ISO 4014 - M8 x 40` |
+| `MATERIAL` | hidden | Material |
+| `SIZE` | hidden | Thread size, bearing number or shaft diameter (not on keys) |
+| `LENGTH` | hidden | Length of a bolt or screw, empty for the others (not on keys) |
+| `GROOVE` | hidden | For a retaining ring: the groove it needs, such as `%%c19 x 1.3 H13` |
+| `SHAFT` | hidden | For a key: the shaft diameter |
+
+## Hole: `HOLE_*`
+
+The name goes on with the kind, the thread and the view: `HOLE_TAPPED_M6_TOP_...`.
+
+| Tag | Shown | Value |
+|---|---|---|
+| `HOLE` | hidden | What the hole is, such as `M6 - 6H, 9 deep, drill %%c5 x 13 deep` |
+| `SIZE` | hidden | Thread size |
+| `KIND` | hidden | `Clearance`, `Tapped`, `Counterbore` or `Countersink` |
+
+## Hole chart: `HOLECHART_*`
+
+| Tag | Shown | Value |
+|---|---|---|
+| `TAG_1`, ... | yes | Tag of the hole, such as `A1` |
+| `X_1`, `Y_1`, ... | yes | Place of the hole from the origin |
+| `HOLE_1`, ... | yes | What the hole is |
+| `ORIGIN` | hidden | The origin in the drawing, `x,y` |
+| `ROWS`, `HEIGHT` | hidden | Number of rows, text height |
+
+The tags beside the holes and the origin's mark are separate texts and lines.
+
+## Keyway: `KEYWAY_*`
+
+`KEYWAY_SHAFT_*`, `KEYWAY_HUB_*` and `KEYWAY_SLOT_*`.
+
+| Tag | Shown | Value |
+|---|---|---|
+| `KEYWAY` | hidden | Width with its tolerance class and depth, such as `12 N9, depth 5 +0.2` |
+| `SHAFT` | hidden | Shaft diameter |
+
+## Shaft: `SHAFT_*`
+
+A part: `PARTSLIST` counts it.
+
+| Tag | Shown | Value |
+|---|---|---|
+| `NAME`, `MATERIAL` | hidden | Name and material |
+| `STEPS` | hidden | Steps as typed, such as `30x40, 40x60k, M30x35` |
+
+## Spur gear: `GEAR_*` and `GEARDATA_*`
+
+`GEAR_M2_Z30_FRONT_...` is the gear, a part that `PARTSLIST` counts. `GEARDATA_*` is its table.
+
+| Tag | Shown | Value |
+|---|---|---|
+| `NAME`, `MATERIAL` | hidden | Name, such as `Spur gear m2 z30`, and material |
+| `MODULE`, `TEETH` | hidden | Module and number of teeth |
+
+In `GEARDATA_*`, `WHAT_1`, `SIGN_1` and `VALUE_1` and so on are the rows: module, number of teeth,
+pressure angle, profile shift, the pitch, tip, root and base diameters, and the span over k teeth.

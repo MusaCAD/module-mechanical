@@ -112,11 +112,9 @@ local function note(size, class, show, upper, lower, h)
 end
 
 function fit.command()
-    local at = ask.point("Specify a point on the dimension, or Enter to type a size")
-    local dimension, g, size
+    local dimension, at = ask.object("Select a dimension, or Enter to type a size", {"dimension"})
+    local g, size
     if at then
-        local drawing = cad.current()
-        dimension = drawing:nearest(at, {"dimension"})
         g = dimension and dimension.geometry
         if not g or g.type == "angular" then
             cad.echo("There is no dimension of a length here.")

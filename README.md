@@ -7,10 +7,65 @@
 > because that version has no modules. Until the next release, use a nightly: Musa CAD
 > [built from source](https://wiki.musacad.org/developer/building/) from its `main` branch.
 
-Surface texture and weld symbols, balloons and a parts list for mechanical drawings, as a module for
-[Musa CAD](https://musacad.org). It is written for Module API 1.0. Contributions are welcome.
+Tolerances and fits, standard parts, holes, keys, shafts and gears, surface texture and weld symbols,
+balloons and a parts list for mechanical drawings, as a module for [Musa CAD](https://musacad.org). It
+is written for Module API 1.0. Contributions are welcome.
 
 ## Commands
+
+### Tolerances
+
+`FITTOLERANCE` (`FTL`) puts a tolerance class such as `H7`, or a fit such as `H7/g6`, on a dimension.
+It shows the class, the class with its limits, only the limits, or the largest and smallest sizes, all
+from ISO 286-1 for sizes up to 500 mm. Press Enter instead of picking a dimension to place the size
+and class as a note. For a fit, the command line tells you whether it is a clearance, transition or
+interference fit, and by how much.
+
+`FITSLIST` (`FTS`) lists the classes used in the open space with their limits. Run it again after a
+change, and the list is brought up to date where it stands.
+
+`TOLERANCECHART` (`TCH`) draws the limits of the classes you name, such as `H7,g6,k6`, over a range of
+sizes. Size steps where all the classes have the same limits share a row.
+
+`GENERALTOLERANCE` (`GTL`) adds the general tolerances note, such as `ISO 2768-mK`, with the tables of
+ISO 2768-1 and -2 for lengths, radii and chamfers, angles, and shape and position if you like.
+
+### Parts
+
+`STANDARDPART` (`SPT`) draws a standard part from the side or from above:
+
+- hexagon head bolts (ISO 4014) and screws (ISO 4017), M3 to M48,
+- socket head cap screws (ISO 4762), M3 to M36,
+- hexagon nuts (ISO 4032), M3 to M48, and plain washers (ISO 7089), M3 to M36,
+- deep groove ball bearings of the 60, 62 and 63 series, bores 10 to 50 mm,
+- retaining rings for shafts (DIN 471), 3 to 70 mm, with the groove they need.
+
+Each part is a block whose hidden values give its name, standard and material. `BALLOON` fills them
+in, and `PARTSLIST` counts the part. Lengths outside the standard's range are refused, and a bolt too
+short for ISO 4014 points you to ISO 4017.
+
+`KEYWAY` (`KWY`) takes a shaft diameter and draws its parallel key from ISO 773, the keyway in the
+shaft or the hub in section, or the slot from above. The command line gives the widths and depths.
+
+`SHAFT` (`SHF`) draws a stepped shaft. Type its steps from left to right as diameter x length:
+`30x40, 40x60k, M30x35`. `M` makes a step a metric thread, and `k` after it puts a keyway on it. The
+ends get a chamfer and the shoulders a fillet.
+
+`SPURGEAR` (`SGR`) draws an external spur gear from its module, number of teeth, pressure angle and
+profile shift: the involute teeth, a simple view of its circles, or the side view. Its data table
+has the diameters and the span over k teeth for checking the gear. When the teeth would be undercut,
+the command line says so; the drawing shows them without it.
+
+### Holes
+
+`SCREWHOLE` (`SHL`) draws a hole for a screw from above or in section: a clearance hole (ISO 273,
+medium), a tapped hole with its drill, or a counterbore or countersink for socket and countersunk
+heads. All diameters and depths can be changed in the form, and the hole keeps a note of what it is.
+
+`HOLECHART` (`HCH`) tags the holes seen from above from an origin you pick and lists where they are.
+The same kind of hole gets the same letter: A1, A2, B1.
+
+### Symbols
 
 `SURFTEXTURE` (`STX`) puts a surface texture symbol on a surface or at the end of a leader, with the
 requirements, the production method, the lay and the machining allowance in the places of
@@ -21,6 +76,8 @@ backing welds on the arrow's side, the other side or both, with sizes, lengths, 
 around, weld on site and the process. It draws both systems of ISO 2553: A with the dashed line, and B,
 where the arrow's side is below the line. Sizes and lengths are written as given: `a5`, `z7`,
 `6x50(100)`.
+
+### Balloons and the parts list
 
 `BALLOON` (`BLN`) numbers a part: pick the part, then the place of the balloon, and fill in the item
 number, name, quantity, material and standard. The next free number is filled in.
@@ -40,6 +97,15 @@ counted.
 
 What these commands draw is ordinary blocks with attributes, so a drawing never needs this module.
 [TAGS.md](TAGS.md) lists the names for other programs.
+
+### About the data
+
+The tolerance limits are calculated from ISO 286-1 and checked against the tables of ISO 286-2. The
+sizes of bolts, screws, nuts, washers, keys and retaining rings come from the standards. Two misprints
+in the retaining ring table I used are set right: the groove of 34 mm is 32.3, and `a` of 45 mm is 6.7.
+The bearing sizes follow ISO 15 as bearing makers list them. Counterbore diameters are common
+practice, and you can change them in the form. If a value differs from your standard, please open an
+issue.
 
 ISO 21920-1:2021 has since replaced ISO 1302. Its own symbol is not drawn yet.
 

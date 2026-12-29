@@ -1,12 +1,12 @@
 {
   "id": "mechanical",
   "name": "Mechanical",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "api": "1.0",
   "capabilities": ["draw", "read", "erase"],
   "license": "LGPL-3.0-or-later",
   "author": "Pranay Kiran",
-  "description": "Surface texture and weld symbols, balloons and a parts list for mechanical drawings.",
+  "description": "Tolerances and fits, standard parts, holes, keys, shafts and gears, surface texture and weld symbols, balloons and a parts list for mechanical drawings.",
   "homepage": "https://github.com/MusaCAD/module-mechanical",
   "commands": [
     {"name": "SURFTEXTURE", "alias": "STX", "description": "Marks a surface with its surface texture symbol and values.", "icon": "icons/surface-texture.svg"},
