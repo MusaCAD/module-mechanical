@@ -35,14 +35,15 @@ ISO 2768-1 and -2 for lengths, radii and chamfers, angles, and shape and positio
 `STANDARDPART` (`SPT`) draws a standard part from the side or from above:
 
 - hexagon head bolts (ISO 4014) and screws (ISO 4017), M3 to M48,
-- socket head cap screws (ISO 4762), M3 to M36,
+- socket head cap screws (ISO 4762), M3 to M36, and countersunk socket screws (ISO 10642), M3 to M20,
 - hexagon nuts (ISO 4032), M3 to M48, and plain washers (ISO 7089), M3 to M36,
 - deep groove ball bearings of the 60, 62 and 63 series, bores 10 to 50 mm,
 - retaining rings for shafts (DIN 471), 3 to 70 mm, with the groove they need.
 
 Each part is a block whose hidden values give its name, standard and material. `BALLOON` fills them
 in, and `PARTSLIST` counts the part. Lengths outside the standard's range are refused, and a bolt too
-short for ISO 4014 points you to ISO 4017.
+short for ISO 4014 points you to ISO 4017. A countersunk screw is placed at the top of its head, so it
+sits flush in a countersink from `SCREWHOLE`, and its length counts from there, as the standard does.
 
 `KEYWAY` (`KWY`) takes a shaft diameter and draws its parallel key from ISO 773, the keyway in the
 shaft or the hub in section, or the slot from above. The command line gives the widths and depths.
@@ -122,13 +123,17 @@ The tolerance limits are calculated from ISO 286-1 and checked against the table
 sizes of bolts, screws, nuts, washers, keys and retaining rings come from the standards. Two misprints
 in the retaining ring table I used are set right: the groove of 34 mm is 32.3, and `a` of 45 mm is 6.7.
 The bearing sizes follow ISO 15 as bearing makers list them. Counterbore diameters are common
-practice, and you can change them in the form. If a value differs from your standard, please open an
-issue.
+practice, and you can change them in the form. A countersunk screw's head is drawn to its sharp edge,
+as the standard measures it, and its socket about 0.6 times the head height deep, since the standard
+gives only the least depth. If a value differs from your standard, please open an issue.
 
 ISO 21920-1:2021 has since replaced ISO 1302. Its own symbol is not drawn yet.
 
 The shapes and places of the weld symbols follow common practice for ISO 2553. If one differs from
 the standard, please open an issue. Spot and seam welds are not there yet.
+
+Datum targets follow ISO 5459 and section lines ISO 128-44 as they are commonly drawn. The size of the
+target circle and of the arrows is my own choice, scaled from the text height.
 
 ## Installing
 

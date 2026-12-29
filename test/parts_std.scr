@@ -102,5 +102,28 @@ PARTSLIST
 Down
 3.5
 150,60
+STANDARDPART
+CountersunkScrew
+M8
+30
+Side
+Steel 10.9
+0
+0,-90
+STANDARDPART
+CountersunkScrew
+M8
+30
+Top
+Steel 10.9
+0
+-30,-90
+STANDARDPART
+CountersunkScrew
+M12
+16
+Side
+Steel 10.9
+0
 EXPORT std.dxf
 2000

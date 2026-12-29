@@ -30,6 +30,14 @@ local SOCKET = {
     M20 = {30, 17, 10, 52, 30, 200, 70}, M24 = {36, 19, 12, 60, 40, 200, 80}, M30 = {45, 22, 15.5, 72, 45, 200, 100},
     M36 = {54, 27, 19, 84, 55, 200, 110},
 }
+-- ISO 10642: head diameter dk (the sharp edge of the 90 degree cone), head height k, socket across
+-- flats s, thread length b, the lengths from and to, and the longest one threaded all the way. The
+-- length is measured from the top of the head. The socket is drawn about 0.6 k deep.
+local COUNTERSUNK = {
+    M3 = {6.72, 1.86, 2, 18, 8, 30, 25}, M4 = {8.96, 2.48, 2.5, 20, 8, 40, 25}, M5 = {11.2, 3.1, 3, 22, 8, 50, 30},
+    M6 = {13.44, 3.72, 4, 24, 8, 60, 35}, M8 = {17.92, 4.96, 5, 28, 10, 80, 45}, M10 = {22.4, 6.2, 6, 32, 12, 100, 50},
+    M12 = {26.88, 7.44, 8, 36, 20, 100, 60}, M16 = {33.6, 8.8, 10, 44, 30, 100, 70}, M20 = {40.32, 10.16, 12, 52, 35, 100, 90},
+}
 -- ISO 4032: pitch, across flats s and the height m.
 local NUTS = {
     M3 = {0.5, 5.5, 2.4}, M4 = {0.7, 7, 3.2}, M5 = {0.8, 8, 4.7}, M6 = {1, 10, 5.2}, M8 = {1.25, 13, 6.8},
@@ -87,13 +95,14 @@ local CIRCLIPS = {
 local LENGTHS = {5, 6, 8, 10, 12, 16, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160,
                  180, 200, 220, 240, 260, 280, 300, 320, 340, 360, 380, 400, 420, 440, 460, 480, 500}
 
-parts.KINDS = {"HexBolt", "HexScrew", "SocketScrew", "HexNut", "Washer", "Bearing", "Circlip"}
-local STANDARD = {HexBolt = "ISO 4014", HexScrew = "ISO 4017", SocketScrew = "ISO 4762", HexNut = "ISO 4032", Washer = "ISO 7089",
+parts.KINDS = {"HexBolt", "HexScrew", "SocketScrew", "CountersunkScrew", "HexNut", "Washer", "Bearing", "Circlip"}
+local STANDARD = {HexBolt = "ISO 4014", HexScrew = "ISO 4017", SocketScrew = "ISO 4762", CountersunkScrew = "ISO 10642", HexNut = "ISO 4032", Washer = "ISO 7089",
                   Bearing = "ISO 15", Circlip = "DIN 471"}
 local NAME = {HexBolt = "Hexagon head bolt", HexScrew = "Hexagon head screw", SocketScrew = "Hexagon socket head cap screw",
+              CountersunkScrew = "Hexagon socket countersunk head screw",
               HexNut = "Hexagon nut", Washer = "Plain washer", Bearing = "Deep groove ball bearing",
               Circlip = "Retaining ring for shafts"}
-local TABLE = {HexBolt = BOLTS, HexScrew = BOLTS, SocketScrew = SOCKET, HexNut = NUTS, Washer = WASHERS, Bearing = BEARINGS, Circlip = CIRCLIPS}
+local TABLE = {HexBolt = BOLTS, HexScrew = BOLTS, SocketScrew = SOCKET, CountersunkScrew = COUNTERSUNK, HexNut = NUTS, Washer = WASHERS, Bearing = BEARINGS, Circlip = CIRCLIPS}
 
 local function width(size) return tonumber(size:match("^M(%d+)$")) or tonumber(size) end
 local function pitch(size) return (BOLTS[size] or NUTS[size])[1] end
@@ -114,7 +123,7 @@ function parts.length_range(kind, size)
     local row = TABLE[kind][size]
     if kind == "HexBolt" then return row[7], row[8]
     elseif kind == "HexScrew" then return math.max(2 * width(size), 6), math.min(row[8], 200)
-    elseif kind == "SocketScrew" then return row[5], row[6] end
+    elseif kind == "SocketScrew" or kind == "CountersunkScrew" then return row[5], row[6] end
 end
 
 --- How far the thread goes from the end; the whole length for a screw threaded all the way.
@@ -125,6 +134,8 @@ function parts.thread_length(kind, size, length)
         return math.min(b, length)
     elseif kind == "SocketScrew" then
         return length <= row[7] and length or row[4]
+    elseif kind == "CountersunkScrew" then
+        return length <= row[7] and length - row[2] or row[4]
     end
     return length
 end
@@ -200,7 +211,8 @@ local function hex_side(s, sf, from, to)
     s:line(from, -e / 4, to, -e / 4)
 end
 
---- The part as a sketch at 0, 0: a bolt's or a screw's bearing face, a nut's or a washer's face.
+--- The part as a sketch at 0, 0: a bolt's or a screw's bearing face, the top of a countersunk head,
+--- a nut's or a washer's face.
 function parts.sketch(kind, size, length, view, material)
     local why = parts.check(kind, size, length)
     if why then error(why, 0) end
@@ -233,6 +245,24 @@ function parts.sketch(kind, size, length, view, material)
             s:line(-d + t, -e / 2, -d + t + e / 2 * math.tan(math.rad(30)), 0, "hidden")
             shank(s, d, pitch(size), length, parts.thread_length(kind, size, length))
             s:line(-d - 2, 0, length + 2, 0, "center")
+        end
+    elseif kind == "CountersunkScrew" then
+        local dk, k, sf = row[1], row[2], row[3]
+        local e, t = 2 * sf / math.sqrt(3), 0.6 * k
+        if view == "Top" then
+            s:circle(0, 0, dk / 2)
+            s:poly(hexagon(sf, 0, 0), {closed = true})
+            reach = dk / 2
+        else
+            s:poly({{k, d / 2}, {0, dk / 2}, {0, -dk / 2}, {k, -d / 2}})
+            s:line(0, e / 2, t, e / 2, "hidden")
+            s:line(0, -e / 2, t, -e / 2, "hidden")
+            s:line(t, e / 2, t + e / 2 * math.tan(math.rad(30)), 0, "hidden")
+            s:line(t, -e / 2, t + e / 2 * math.tan(math.rad(30)), 0, "hidden")
+            local body = sketch.new()
+            shank(body, d, pitch(size), length - k, parts.thread_length(kind, size, length))
+            s:add(body, k, 0)
+            s:line(-2, 0, length + 2, 0, "center")
         end
     elseif kind == "HexNut" then
         local p, sf, m = row[1], row[2], row[3]
@@ -369,7 +399,7 @@ local function nearest_length(kind, size, wanted)
 end
 
 local last = {kind = "HexBolt", size = "M8", length = 40, view = "Side", material = "Steel 8.8", angle = 0}
-local MATERIAL = {HexBolt = "Steel 8.8", HexScrew = "Steel 8.8", SocketScrew = "Steel 12.9", HexNut = "Steel 8", Washer = "Steel 200 HV",
+local MATERIAL = {HexBolt = "Steel 8.8", HexScrew = "Steel 8.8", SocketScrew = "Steel 12.9", CountersunkScrew = "Steel 10.9", HexNut = "Steel 8", Washer = "Steel 200 HV",
                   Bearing = "", Circlip = "Spring steel"}
 
 function parts.command()
