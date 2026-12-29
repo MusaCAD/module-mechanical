@@ -80,4 +80,12 @@ cp "$work/shaft.dxf" "$work/result.dxf"
 for text in "SHAFT_" "30x40, 40x60k, 50x10, 40x30, M30x35" "Steel C45"; do has "$text"; done
 grep -q "5 steps, 175 mm long" "$work/log" || { echo "the shaft is not as long as its steps"; exit 1; }
 grep -q '"2x" is not a step' "$work/log" || { echo "a step without a length was let through"; exit 1; }
+"$musacad" --script "$work/gear.scr" > "$work/log"
+cp "$work/gear.dxf" "$work/result.dxf"
+for text in "GEAR_M2_Z30_FRONT_" "GEAR_M2_Z30_SIDE_" "GEARDATA_" "Spur gear m2 z30"; do has "$text"; done
+grep -q "span over 4 teeth 21.505" "$work/log" || { echo "the span over 4 teeth of m2 z30 is not 21.505"; exit 1; }
+grep -q "With 12 teeth and this profile shift the root is undercut" "$work/log" || { echo "the undercut was not mentioned"; exit 1; }
+grep -q "A gear has from 6 to 400 teeth" "$work/log" || { echo "a gear of 4 teeth was let through"; exit 1; }
+row VALUE_9 21.505
+row VALUE_6 64.000
 echo ok

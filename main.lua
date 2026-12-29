@@ -2,6 +2,7 @@
 -- Copyright (C) 2026 Pranay Kiran
 
 local fit = require "fit"
+local gear = require "gear"
 local holes = require "holes"
 local keyway = require "keyway"
 local shaft = require "shaft"
@@ -22,4 +23,5 @@ return {
     HOLECHART = holes.chart,
     KEYWAY = keyway.command,
     SHAFT = shaft.command,
+    SPURGEAR = gear.command,
 }

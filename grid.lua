@@ -45,7 +45,7 @@ function grid.draw(columns, rows, height, options)
     local x = left
     s:line(x, low, x, high)
     for i, c in ipairs(columns) do
-        s:text(x + gap, bottom(0) + h / 2, c.heading, h)
+        if c.heading ~= "" then s:text(x + gap, bottom(0) + h / 2, c.heading, h) end
         for n, row in ipairs(rows) do
             s:value(c.tag .. "_" .. n, row[c.tag] or "", x + gap, bottom(n) + h / 2, h, {prompt = c.heading .. " " .. n})
         end
