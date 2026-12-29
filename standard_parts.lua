@@ -55,16 +55,45 @@ local BEARINGS = {
     ["6305"] = {25, 62, 17}, ["6306"] = {30, 72, 19}, ["6307"] = {35, 80, 21}, ["6308"] = {40, 90, 23}, ["6309"] = {45, 100, 25},
     ["6310"] = {50, 110, 27},
 }
+-- Retaining rings for shafts, IS 3075 (Part 1), as DIN 471, by shaft diameter: thickness s, inside
+-- diameter d3 when free, lug height a, width b at the back, lug hole d5, groove diameter d2 and
+-- width m. Two misprints of that table are set right: d2 of 34 is 32.3, a of 45 is 6.7.
+local CIRCLIPS = {
+    ["3"] = {0.4, 2.7, 1.9, 0.8, 1, 2.8, 0.5}, ["4"] = {0.4, 3.7, 2.2, 0.9, 1, 3.8, 0.5},
+    ["5"] = {0.6, 4.7, 2.5, 1.1, 1, 4.8, 0.7}, ["6"] = {0.7, 5.6, 2.7, 1.3, 1.2, 5.7, 0.8},
+    ["7"] = {0.8, 6.5, 3.1, 1.4, 1.2, 6.7, 0.9}, ["8"] = {0.8, 7.4, 3.2, 1.5, 1.2, 7.6, 0.9},
+    ["9"] = {1, 8.4, 3.3, 1.7, 1.2, 8.6, 1.1}, ["10"] = {1, 9.3, 3.3, 1.8, 1.5, 9.6, 1.1},
+    ["11"] = {1, 10.2, 3.3, 1.8, 1.5, 10.5, 1.1}, ["12"] = {1, 11, 3.3, 1.8, 1.7, 11.5, 1.1},
+    ["13"] = {1, 11.9, 3.4, 2, 1.7, 12.4, 1.1}, ["14"] = {1, 12.9, 3.5, 2.1, 1.7, 13.4, 1.1},
+    ["15"] = {1, 13.8, 3.6, 2.2, 1.7, 14.3, 1.1}, ["16"] = {1, 14.7, 3.7, 2.2, 1.7, 15.2, 1.1},
+    ["17"] = {1, 15.7, 3.8, 2.3, 1.7, 16.2, 1.1}, ["18"] = {1.2, 16.5, 3.9, 2.4, 2, 17, 1.3},
+    ["19"] = {1.2, 17.5, 3.9, 2.5, 2, 18, 1.3}, ["20"] = {1.2, 18.5, 4, 2.6, 2, 19, 1.3},
+    ["21"] = {1.2, 19.5, 4.1, 2.7, 2, 20, 1.3}, ["22"] = {1.2, 20.5, 4.2, 2.8, 2, 21, 1.3},
+    ["24"] = {1.2, 22.2, 4.4, 3, 2, 22.9, 1.3}, ["25"] = {1.2, 23.2, 4.4, 3, 2, 23.9, 1.3},
+    ["26"] = {1.2, 24.2, 4.5, 3.1, 2, 24.9, 1.3}, ["28"] = {1.5, 25.9, 4.7, 3.2, 2, 26.6, 1.6},
+    ["29"] = {1.5, 26.9, 4.8, 3.4, 2, 27.6, 1.6}, ["30"] = {1.5, 27.9, 5, 3.5, 2, 28.6, 1.6},
+    ["32"] = {1.5, 29.6, 5.2, 3.6, 2.5, 30.3, 1.6}, ["34"] = {1.5, 31.5, 5.4, 3.8, 2.5, 32.3, 1.6},
+    ["35"] = {1.5, 32.2, 5.6, 3.9, 2.5, 33, 1.6}, ["36"] = {1.75, 33.2, 5.6, 4, 2.5, 34, 1.85},
+    ["38"] = {1.75, 35.2, 5.8, 4.2, 2.5, 36, 1.85}, ["40"] = {1.75, 36.5, 6, 4.4, 2.5, 37.5, 1.85},
+    ["42"] = {1.75, 38.5, 6.5, 4.5, 2.5, 39.5, 1.85}, ["45"] = {1.75, 41.5, 6.7, 4.7, 2.5, 42.5, 1.85},
+    ["48"] = {1.75, 44.5, 6.9, 5, 2.5, 45.5, 1.85}, ["50"] = {2, 45.8, 6.9, 5.1, 2.5, 47, 2.15},
+    ["52"] = {2, 47.8, 7, 5.2, 2.5, 49, 2.15}, ["55"] = {2, 50.8, 7.2, 5.4, 2.5, 52, 2.15},
+    ["56"] = {2, 51.8, 7.3, 5.5, 2.5, 53, 2.15}, ["58"] = {2, 53.8, 7.3, 5.6, 2.5, 55, 2.15},
+    ["60"] = {2, 55.8, 7.4, 5.8, 2.5, 57, 2.15}, ["62"] = {2, 57.8, 7.5, 6, 2.5, 59, 2.15},
+    ["63"] = {2, 58.8, 7.6, 6.2, 2.5, 60, 2.15}, ["65"] = {2.5, 60.8, 7.8, 6.3, 3, 62, 2.65},
+    ["68"] = {2.5, 63.5, 8, 6.5, 3, 65, 2.65}, ["70"] = {2.5, 65.5, 8.1, 6.6, 3, 67, 2.65},
+}
 -- The preferred lengths of bolts and screws.
 local LENGTHS = {5, 6, 8, 10, 12, 16, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160,
                  180, 200, 220, 240, 260, 280, 300, 320, 340, 360, 380, 400, 420, 440, 460, 480, 500}
 
-parts.KINDS = {"HexBolt", "HexScrew", "SocketScrew", "HexNut", "Washer", "Bearing"}
+parts.KINDS = {"HexBolt", "HexScrew", "SocketScrew", "HexNut", "Washer", "Bearing", "Circlip"}
 local STANDARD = {HexBolt = "ISO 4014", HexScrew = "ISO 4017", SocketScrew = "ISO 4762", HexNut = "ISO 4032", Washer = "ISO 7089",
-                  Bearing = "ISO 15"}
+                  Bearing = "ISO 15", Circlip = "DIN 471"}
 local NAME = {HexBolt = "Hexagon head bolt", HexScrew = "Hexagon head screw", SocketScrew = "Hexagon socket head cap screw",
-              HexNut = "Hexagon nut", Washer = "Plain washer", Bearing = "Deep groove ball bearing"}
-local TABLE = {HexBolt = BOLTS, HexScrew = BOLTS, SocketScrew = SOCKET, HexNut = NUTS, Washer = WASHERS, Bearing = BEARINGS}
+              HexNut = "Hexagon nut", Washer = "Plain washer", Bearing = "Deep groove ball bearing",
+              Circlip = "Retaining ring for shafts"}
+local TABLE = {HexBolt = BOLTS, HexScrew = BOLTS, SocketScrew = SOCKET, HexNut = NUTS, Washer = WASHERS, Bearing = BEARINGS, Circlip = CIRCLIPS}
 
 local function width(size) return tonumber(size:match("^M(%d+)$")) or tonumber(size) end
 local function pitch(size) return (BOLTS[size] or NUTS[size])[1] end
@@ -78,7 +107,7 @@ function parts.sizes(kind)
 end
 
 --- Whether a part of this kind needs a length.
-function parts.has_length(kind) return kind ~= "HexNut" and kind ~= "Washer" and kind ~= "Bearing" end
+function parts.has_length(kind) return kind ~= "HexNut" and kind ~= "Washer" and kind ~= "Bearing" and kind ~= "Circlip" end
 
 --- The lengths from and to that the standard gives for a size; nil when it has no lengths.
 function parts.length_range(kind, size)
@@ -114,9 +143,15 @@ function parts.check(kind, size, length)
     end
 end
 
+--- The size as the standard writes it: "M8 x 40", "6204", or "20 x 1.2" for a retaining ring.
+function parts.size_text(kind, size, length)
+    if kind == "Circlip" then return size .. " x " .. items.number(CIRCLIPS[size][1]) end
+    return size .. (parts.has_length(kind) and " x " .. items.number(length) or "")
+end
+
 --- The name, such as "Hexagon head bolt M8 x 40".
 function parts.name(kind, size, length)
-    return NAME[kind] .. " " .. size .. (parts.has_length(kind) and " x " .. items.number(length) or "")
+    return NAME[kind] .. " " .. parts.size_text(kind, size, length)
 end
 
 -- A hexagon across flats s with two corners on the y axis, as the side view shows it across corners.
@@ -213,6 +248,41 @@ function parts.sketch(kind, size, length, view, material)
             s:line(0, -minor / 2, m, -minor / 2, "hidden")
             s:line(-2, 0, m + 2, 0, "center")
         end
+    elseif kind == "Circlip" then
+        local t, _, a, b, d5, d2 = row[1], row[2], row[3], row[4], row[5], row[6]
+        local ri = d2 / 2 -- in its groove
+        if view == "Top" then
+            -- From the front, open at the top: wide at the lugs, narrow at the back. The holes
+            -- are for the pliers.
+            local gap = math.max(0.12 * d2, d5 * 0.9) / 2
+            local open = math.asin(math.min(0.9, gap / ri))
+            local inner, outer = {}, {}
+            local n = 48
+            for i = 0, n do
+                local u = open + (2 * math.pi - 2 * open) * i / n
+                local back = (1 - math.cos(u)) / 2 -- 1 at the back, 0 at the lugs
+                local w = a + (b - a) * back
+                local angle = math.pi / 2 + u
+                inner[#inner + 1] = {ri * math.cos(angle), ri * math.sin(angle)}
+                outer[#outer + 1] = {(ri + w) * math.cos(angle), (ri + w) * math.sin(angle)}
+            end
+            local outline = {}
+            for i = 1, #outer do outline[#outline + 1] = outer[i] end
+            for i = #inner, 1, -1 do outline[#outline + 1] = inner[i] end
+            s:poly(outline, {closed = true})
+            for _, side in ipairs({1, -1}) do
+                local u = open + 1.1 * d5 / (ri + a / 2)
+                local angle = math.pi / 2 - side * u
+                s:circle((ri + a / 2) * math.cos(angle), (ri + a / 2) * math.sin(angle), d5 / 2)
+            end
+            reach = ri + a
+        else
+            -- Edge on, in its groove: the back below the axis, a lug above.
+            s:rectangle(-t / 2, ri, t / 2, ri + a)
+            s:rectangle(-t / 2, -ri - b, t / 2, -ri)
+            s:line(-t / 2 - 2, 0, t / 2 + 2, 0, "center")
+        end
+        s:hidden("GROOVE", "%%c" .. items.number(d2) .. " x " .. items.number(row[7]) .. " H13")
     elseif kind == "Bearing" then
         local bore, outside, b = row[1], row[2], row[3]
         local pitch_r = (bore + outside) / 4
@@ -275,7 +345,7 @@ function parts.sketch(kind, size, length, view, material)
         s:line(0, -reach - 2, 0, reach + 2, "center")
     end
     s:hidden("NAME", parts.name(kind, size, length))
-    s:hidden("STANDARD", STANDARD[kind] .. " - " .. size .. (parts.has_length(kind) and " x " .. items.number(length) or ""))
+    s:hidden("STANDARD", STANDARD[kind] .. " - " .. parts.size_text(kind, size, length))
     s:hidden("MATERIAL", material or "")
     s:hidden("SIZE", size)
     s:hidden("LENGTH", parts.has_length(kind) and items.number(length) or "")
@@ -300,14 +370,14 @@ end
 
 local last = {kind = "HexBolt", size = "M8", length = 40, view = "Side", material = "Steel 8.8", angle = 0}
 local MATERIAL = {HexBolt = "Steel 8.8", HexScrew = "Steel 8.8", SocketScrew = "Steel 12.9", HexNut = "Steel 8", Washer = "Steel 200 HV",
-                  Bearing = ""}
+                  Bearing = "", Circlip = "Spring steel"}
 
 function parts.command()
     local kind = ask.choice("Part", parts.KINDS, last.kind)
     if not kind then return end
     local sizes = parts.sizes(kind)
     local size = last.size
-    if not TABLE[kind][size] then size = kind == "Bearing" and "6204" or "M8" end
+    if not TABLE[kind][size] then size = kind == "Bearing" and "6204" or kind == "Circlip" and "20" or "M8" end
     local fields = {
         {key = "size", label = "Size", type = "choice", choices = sizes, default = size},
     }

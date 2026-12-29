@@ -58,7 +58,7 @@ row SIZE_1 25
 row CLASS_3 g6
 "$musacad" --script "$work/parts_std.scr" > "$work/log"
 cp "$work/std.dxf" "$work/result.dxf"
-for text in "PART_ISO15_6204_Side_" "ISO 15 - 6204" "PART_ISO4014_M8x40_Side_" "PART_ISO4762_M10x30_Top_" "PART_ISO4032_M8_Side_" "PART_ISO7089_M8_Top_" "ISO 4762 - M10 x 30"; do has "$text"; done
+for text in "PART_DIN471_34_Top_" "DIN 471 - 34 x 1.5" "%%c32.3 x 1.6 H13" "PART_ISO15_6204_Side_" "ISO 15 - 6204" "PART_ISO4014_M8x40_Side_" "PART_ISO4762_M10x30_Top_" "PART_ISO4032_M8_Side_" "PART_ISO7089_M8_Top_" "ISO 4762 - M10 x 30"; do has "$text"; done
 grep -q "a shorter one is a HexScrew, ISO 4017" "$work/log" || { echo "a bolt too short for ISO 4014 was let through"; exit 1; }
 row NAME_1 "Hexagon head bolt M8 x 40"
 row STANDARD_1 "ISO 4014 - M8 x 40"
