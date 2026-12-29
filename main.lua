@@ -26,4 +26,6 @@ return {
     SHAFT = shaft.command,
     SPURGEAR = gear.command,
     DRAWINGFRAME = frame.command,
+    DATUMTARGET = require "datum_target",
+    SECTIONLINE = require "section_line",
 }

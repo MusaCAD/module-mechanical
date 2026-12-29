@@ -37,7 +37,7 @@ end
 
 -- The module's own symbols, which are not parts.
 local OWN = {"^balloon_", "^partslist_", "^surftexture_", "^weld_", "^fit_", "^fitslist_", "^tolerancechart_",
-             "^generaltolerance_", "^hole_", "^holechart_", "^keyway_", "^geardata_", "^frame_"}
+             "^generaltolerance_", "^hole_", "^holechart_", "^keyway_", "^geardata_", "^frame_", "^datumtarget_", "^sectionline_", "^sectionview_"}
 
 --- Whether a block can be a part: it has a name, and is not a symbol of this module.
 function items.is_part(block)

@@ -73,6 +73,11 @@ layout of my own: title, drawing number, revision, date of issue, scale, materia
 Double-click it to fill it in. At a scale such as 1:50 the sheet is drawn 50 times larger, so
 you can draw the part at its real size inside it.
 
+`SECTIONLINE` (`SCL`) draws a cutting plane through the points you pick, straight or stepped. The
+chain line is wide at its ends and where it turns, and the arrows at its ends show which way the
+section is seen, with the letter beside them. It takes the next letter the drawing has not used,
+and puts the name of the section view, such as `A-A`, where you pick.
+
 ### Symbols
 
 `SURFTEXTURE` (`STX`) puts a surface texture symbol on a surface or at the end of a leader, with the
@@ -84,6 +89,11 @@ backing welds on the arrow's side, the other side or both, with sizes, lengths, 
 around, weld on site and the process. It draws both systems of ISO 2553: A with the dashed line, and B,
 where the arrow's side is below the line. Sizes and lengths are written as given: `a5`, `z7`,
 `6x50(100)`.
+
+`DATUMTARGET` (`DTG`) marks where a datum touches the part, as in ISO 5459: a target point as a
+cross, a target line between two crosses, or a target area, round or rectangular, hatched. The
+symbol has the datum letter and target number, such as `A1`, and the size of an area above them.
+The number goes up by one for the next target.
 
 ### Balloons and the parts list
 

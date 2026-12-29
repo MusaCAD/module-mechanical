@@ -94,4 +94,13 @@ for text in "FRAME_A3_LANDSCAPE_" "Bearing housing" "MC-1001" "Musa Works" "A3 l
 grep -q "A3 landscape at 1:2: 840 x 594 in the drawing" "$work/log" || { echo "the A3 sheet at 1:2 is not twice its size"; exit 1; }
 grep -q '"2x" is not a scale' "$work/log" || { echo "a wrong scale was let through"; exit 1; }
 row SCALE 1:2
+"$musacad" --script "$work/datum_section.scr" > "$work/log"
+cp "$work/dtsec.dxf" "$work/result.dxf"
+for text in "DATUMTARGET_" "SECTIONLINE_" "SECTIONVIEW_" "10x6" "A-A"; do has "$text"; done
+row TARGET A1
+row TARGET A2
+row TARGET B1
+row LETTER B
+row VIEW A-A
+grep -q "A datum is named with capital letters" "$work/log" || { echo "a datum in small letters was let through"; exit 1; }
 echo ok

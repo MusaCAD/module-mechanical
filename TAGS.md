@@ -188,3 +188,20 @@ pressure angle, profile shift, the pitch, tip, root and base diameters, and the 
 | `CREATED_BY`, `APPROVED_BY`, `OWNER` | yes | Who drew it, who approved it, and who owns it |
 | `DOCUMENT_TYPE`, `MATERIAL` | yes | Document type and material |
 | `SHEET_SIZE` | hidden | Size and orientation, such as `A3 landscape` |
+
+## Datum target: `DATUMTARGET_*`
+
+| Tag | Shown | Value |
+|---|---|---|
+| `TARGET` | yes | Datum letter and target number, such as `A1` |
+| `AREA` | yes | Size of a target area, such as `%%c4` or `10x6`; empty for a point or a line |
+| `KIND` | hidden | `Point`, `Line` or `Area` |
+
+## Section: `SECTIONLINE_*` and `SECTIONVIEW_*`
+
+`SECTIONLINE_*` is the cutting plane with its arrows, `SECTIONVIEW_*` the name of the section view.
+
+| Tag | Shown | Value |
+|---|---|---|
+| `LETTER`, `LETTER_END` | yes | The letter at each end of the cutting plane, such as `A` |
+| `VIEW` | yes | In `SECTIONVIEW_*`: the name of the view, such as `A-A` |

@@ -9,6 +9,7 @@ local sketch = {}
 sketch.__index = sketch
 
 local THIN = 0.18 -- mm
+local WIDE = 0.35 -- mm: the wide line of the same line group
 
 function sketch.new() return setmetatable({items = {}, values = {}}, sketch) end
 
@@ -17,7 +18,7 @@ local function add(s, kind, style, ...)
     return s
 end
 
--- The styles: nothing for an outline, "thin", "center" for an axis, "hidden".
+-- The styles: nothing for an outline, "thin", "wide", "center" for an axis, "hidden".
 function sketch:line(x1, y1, x2, y2, style) return add(self, "line", style, x1, y1, x2, y2) end
 function sketch:circle(x, y, r, style) return add(self, "circle", style, x, y, r) end
 function sketch:arc(x, y, r, from, to, style) return add(self, "arc", style, x, y, r, from, to) end
@@ -167,7 +168,7 @@ function sketch:draw(d, dx, dy)
             for _, loop in ipairs(loops) do loop:delete() end
         end
         if made then
-            if e.style ~= "" then made.lineweight = THIN end
+            if e.style == "wide" then made.lineweight = WIDE elseif e.style ~= "" then made.lineweight = THIN end
             out[#out + 1] = made
         end
     end

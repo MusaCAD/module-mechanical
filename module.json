@@ -6,7 +6,7 @@
   "capabilities": ["draw", "read", "erase"],
   "license": "LGPL-3.0-or-later",
   "author": "Pranay Kiran",
-  "description": "Tolerances and fits, standard parts, holes, keys, shafts and gears, surface texture and weld symbols, balloons, a parts list and drawing frames for mechanical drawings.",
+  "description": "Tolerances and fits, standard parts, holes, keys, shafts and gears, surface texture and weld symbols, datum targets, section lines, balloons, a parts list and drawing frames for mechanical drawings.",
   "homepage": "https://github.com/MusaCAD/module-mechanical",
   "commands": [
     {"name": "SURFTEXTURE", "alias": "STX", "description": "Marks a surface with its surface texture symbol and values.", "icon": "icons/surface-texture.svg"},
@@ -20,14 +20,16 @@
     {"name": "SHAFT", "alias": "SHF", "description": "Draws a stepped shaft from its diameters and lengths, with threads, keyways, chamfers and fillets.", "icon": "icons/shaft.svg"},
     {"name": "SPURGEAR", "alias": "SGR", "description": "Draws a spur gear with its involute teeth from the module and number of teeth, and its data table.", "icon": "icons/spur-gear.svg"},
     {"name": "DRAWINGFRAME", "alias": "DFR", "description": "Draws an ISO 5457 sheet, A4 to A0, with its frame, zones and a title block, at the drawing's scale.", "icon": "icons/drawing-frame.svg"},
+    {"name": "DATUMTARGET", "alias": "DTG", "description": "Marks where a datum touches the part: a target point, line or area with its symbol.", "icon": "icons/datum-target.svg"},
+    {"name": "SECTIONLINE", "alias": "SCL", "description": "Draws a cutting plane with the arrows and letters of the section, and names the section view.", "icon": "icons/section-line.svg"},
     {"name": "FITTOLERANCE", "alias": "FTL", "description": "Puts a tolerance class or a fit, such as H7/g6, on a dimension, with its limits from ISO 286.", "icon": "icons/fit-tolerance.svg"},
     {"name": "FITSLIST", "alias": "FTS", "description": "Lists the tolerance classes used in the drawing with their limits, or brings the list up to date.", "icon": "icons/fits-list.svg"},
     {"name": "TOLERANCECHART", "alias": "TCH", "description": "Draws the limits of some tolerance classes over a range of sizes.", "icon": "icons/tolerance-chart.svg"},
     {"name": "GENERALTOLERANCE", "alias": "GTL", "description": "Adds the ISO 2768 general tolerances note, with its tables if you like.", "icon": "icons/general-tolerance.svg"}
   ],
   "ribbon": [
-    {"tab": "Mechanical", "panel": "Symbols", "commands": ["SURFTEXTURE", "WELDSYMBOL"]},
-    {"tab": "Mechanical", "panel": "Sheet", "commands": ["DRAWINGFRAME"]},
+    {"tab": "Mechanical", "panel": "Symbols", "commands": ["SURFTEXTURE", "WELDSYMBOL", "DATUMTARGET"]},
+    {"tab": "Mechanical", "panel": "Sheet", "commands": ["DRAWINGFRAME", "SECTIONLINE"]},
     {"tab": "Mechanical", "panel": "Tolerances", "commands": ["FITTOLERANCE", "FITSLIST", "TOLERANCECHART", "GENERALTOLERANCE"]},
     {"tab": "Mechanical", "panel": "Holes", "commands": ["SCREWHOLE", "HOLECHART"]},
     {"tab": "Mechanical", "panel": "Parts", "commands": ["STANDARDPART", "KEYWAY", "SHAFT", "SPURGEAR", "BALLOON", "PARTSLIST"]}
