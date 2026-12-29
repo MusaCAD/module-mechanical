@@ -83,6 +83,16 @@ local DOWELS = {
     ["4"] = {0.63, 10, 40}, ["5"] = {0.8, 12, 50}, ["6"] = {1.2, 14, 60}, ["8"] = {1.6, 18, 80}, ["10"] = {2, 22, 100},
     ["12"] = {2.5, 26, 100}, ["16"] = {3, 40, 100}, ["20"] = {3.5, 50, 100},
 }
+-- ISO 1234, by the diameter of the hole: the pin's diameter d, how much longer one leg is a, the
+-- length b and the width c of the eye, and the lengths from and to.
+local SPLIT_PINS = {
+    ["0.6"] = {0.5, 1.6, 2, 1, 4, 12}, ["0.8"] = {0.7, 1.6, 2.4, 1.4, 5, 16}, ["1"] = {0.9, 1.6, 3, 1.8, 6, 20},
+    ["1.2"] = {1, 2.5, 3, 2, 8, 25}, ["1.6"] = {1.4, 2.5, 3.2, 2.8, 8, 32}, ["2"] = {1.8, 2.5, 4, 3.6, 10, 40},
+    ["2.5"] = {2.3, 2.5, 5, 4.6, 12, 50}, ["3.2"] = {2.9, 3.2, 6.4, 5.8, 14, 63}, ["4"] = {3.7, 4, 8, 7.4, 18, 80},
+    ["5"] = {4.6, 4, 10, 9.2, 22, 100}, ["6.3"] = {5.9, 4, 12.6, 11.8, 32, 125}, ["8"] = {7.5, 4, 16, 15, 40, 160},
+    ["10"] = {9.5, 6.3, 20, 19, 45, 200}, ["13"] = {12.4, 6.3, 26, 24.8, 71, 250}, ["16"] = {15.4, 6.3, 32, 30.8, 112, 280},
+    ["20"] = {19.3, 6.3, 40, 38.5, 160, 280},
+}
 -- ISO 4032: pitch, across flats s and the height m.
 local NUTS = {
     M3 = {0.5, 5.5, 2.4}, M4 = {0.7, 7, 3.2}, M5 = {0.8, 8, 4.7}, M6 = {1, 10, 5.2}, M8 = {1.25, 13, 6.8},
@@ -140,20 +150,24 @@ local CIRCLIPS = {
 local LENGTHS = {2, 2.5, 3, 4, 5, 6, 8, 10, 12, 16, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160,
                  180, 200, 220, 240, 260, 280, 300, 320, 340, 360, 380, 400, 420, 440, 460, 480, 500}
 
+-- Split pins have their own.
+local SPLIT_LENGTHS = {4, 5, 6, 8, 10, 12, 14, 16, 18, 20, 22, 25, 28, 32, 36, 40, 45, 50, 56, 63, 71, 80, 90, 100, 112, 125, 140,
+                       160, 180, 200, 224, 250, 280}
+
 parts.KINDS = {"HexBolt", "HexScrew", "SocketScrew", "CountersunkScrew", "FlatSetScrew", "ConeSetScrew", "DogSetScrew", "CupSetScrew",
-               "Pin", "DowelPin", "HexNut", "Washer", "Bearing", "Circlip"}
+               "Pin", "DowelPin", "SplitPin", "HexNut", "Washer", "Bearing", "Circlip"}
 local STANDARD = {HexBolt = "ISO 4014", HexScrew = "ISO 4017", SocketScrew = "ISO 4762", CountersunkScrew = "ISO 10642", FlatSetScrew = "ISO 4026",
                   ConeSetScrew = "ISO 4027", DogSetScrew = "ISO 4028", CupSetScrew = "ISO 4029", Pin = "ISO 2338",
-                  DowelPin = "ISO 8734", HexNut = "ISO 4032", Washer = "ISO 7089", Bearing = "ISO 15", Circlip = "DIN 471"}
+                  DowelPin = "ISO 8734", SplitPin = "ISO 1234", HexNut = "ISO 4032", Washer = "ISO 7089", Bearing = "ISO 15", Circlip = "DIN 471"}
 local NAME = {HexBolt = "Hexagon head bolt", HexScrew = "Hexagon head screw", SocketScrew = "Hexagon socket head cap screw",
               CountersunkScrew = "Hexagon socket countersunk head screw", FlatSetScrew = "Set screw with flat point",
               ConeSetScrew = "Set screw with cone point", DogSetScrew = "Set screw with dog point",
               CupSetScrew = "Set screw with cup point", Pin = "Parallel pin",
-              DowelPin = "Dowel pin", HexNut = "Hexagon nut", Washer = "Plain washer", Bearing = "Deep groove ball bearing",
+              DowelPin = "Dowel pin", SplitPin = "Split pin", HexNut = "Hexagon nut", Washer = "Plain washer", Bearing = "Deep groove ball bearing",
               Circlip = "Retaining ring for shafts"}
 local TABLE = {HexBolt = BOLTS, HexScrew = BOLTS, SocketScrew = SOCKET, CountersunkScrew = COUNTERSUNK, FlatSetScrew = SET_SCREWS, ConeSetScrew = SET_SCREWS,
                DogSetScrew = SET_SCREWS, CupSetScrew = SET_SCREWS, Pin = PINS,
-               DowelPin = DOWELS, HexNut = NUTS, Washer = WASHERS, Bearing = BEARINGS, Circlip = CIRCLIPS}
+               DowelPin = DOWELS, SplitPin = SPLIT_PINS, HexNut = NUTS, Washer = WASHERS, Bearing = BEARINGS, Circlip = CIRCLIPS}
 
 local function width(size) return tonumber(size:match("^M([%d.]+)$")) or tonumber(size) end
 local function pitch(size) return (BOLTS[size] or NUTS[size])[1] end
@@ -176,6 +190,7 @@ function parts.length_range(kind, size)
     elseif kind == "HexScrew" then return math.max(2 * width(size), 6), math.min(row[8], 200)
     elseif kind == "SocketScrew" or kind == "CountersunkScrew" then return row[5], row[6]
     elseif SET_POINTS[kind] then return SET_POINTS[kind][size][2], SET_POINTS[kind][size][4]
+    elseif kind == "SplitPin" then return row[5], row[6]
     elseif kind == "Pin" or kind == "DowelPin" then return row[2], row[3] end
 end
 
@@ -298,8 +313,33 @@ local function set_screw(s, kind, size, length)
     s:line(-2, 0, length + 2, 0, "center")
 end
 
+-- A split pin from the side, as it comes: half-round wire bent into an eye that ends at x = 0, and
+-- two legs side by side, one longer than the other.
+local function split_pin(s, row, length)
+    local d, a, b, c = row[1], row[2], row[3], row[4]
+    local wire, middle = d / 2, c / 2 - b
+    -- Where the straight neck from 0, y meets the circle of the eye.
+    local function touch(y, r)
+        local far = math.sqrt(middle * middle + y * y)
+        local angle = math.atan(y, -middle) + math.acos(r / far)
+        return middle + r * math.cos(angle), r * math.sin(angle), angle
+    end
+    for _, neck in ipairs({{wire, c / 2}, {0, c / 2 - wire}}) do
+        local y, r = neck[1], neck[2]
+        local tx, ty, angle = touch(y, r)
+        s:line(0, y, tx, ty)
+        s:line(0, -y, tx, -ty)
+        s:arc(middle, 0, r, angle, 2 * math.pi - angle)
+    end
+    s:line(0, wire, length, wire)
+    s:line(length, wire, length, 0)
+    s:line(0, 0, length + a, 0)
+    s:line(length + a, 0, length + a, -wire)
+    s:line(length + a, -wire, 0, -wire)
+end
+
 --- The part as a sketch at 0, 0: a bolt's or a screw's bearing face, the top of a countersunk head,
---- a set screw's socket, a nut's or a washer's face.
+--- a set screw's socket, the end of a split pin's eye, a nut's or a washer's face.
 function parts.sketch(kind, size, length, view, material)
     local why = parts.check(kind, size, length)
     if why then error(why, 0) end
@@ -422,6 +462,15 @@ function parts.sketch(kind, size, length, view, material)
             s:line(length - c, d / 2, length - c, -d / 2)
             s:line(-2, 0, length + 2, 0, "center")
         end
+    elseif kind == "SplitPin" then
+        if view == "Top" then -- the eye from its end
+            local r, half = row[1] / 2, row[4] / 2
+            s:poly({{r - half, r}, {r - half, -r}, {half - r, -r}, {half - r, r}}, {closed = true, bulges = {1, 0, 1, 0}})
+            reach = half
+        else
+            split_pin(s, row, length)
+            s:line(-row[3] - 2, 0, 0, 0, "center")
+        end
     elseif kind == "Bearing" then
         local bore, outside, b = row[1], row[2], row[3]
         local pitch_r = (bore + outside) / 4
@@ -501,7 +550,7 @@ end
 local function nearest_length(kind, size, wanted)
     local from, to = parts.length_range(kind, size)
     if not from then return end
-    for _, l in ipairs(LENGTHS) do
+    for _, l in ipairs(kind == "SplitPin" and SPLIT_LENGTHS or LENGTHS) do
         if l >= from and l <= to and l >= (wanted or 0) then return l end
     end
     return to
@@ -510,14 +559,14 @@ end
 local last = {kind = "HexBolt", size = "M8", length = 40, view = "Side", material = "Steel 8.8", angle = 0}
 local MATERIAL = {HexBolt = "Steel 8.8", HexScrew = "Steel 8.8", SocketScrew = "Steel 12.9", CountersunkScrew = "Steel 10.9", FlatSetScrew = "Steel 45H",
                   ConeSetScrew = "Steel 45H", DogSetScrew = "Steel 45H", CupSetScrew = "Steel 45H", Pin = "Steel",
-                  DowelPin = "Hardened steel", HexNut = "Steel 8", Washer = "Steel 200 HV", Bearing = "", Circlip = "Spring steel"}
+                  DowelPin = "Hardened steel", SplitPin = "Steel", HexNut = "Steel 8", Washer = "Steel 200 HV", Bearing = "", Circlip = "Spring steel"}
 
 function parts.command()
     local kind = ask.choice("Part", parts.KINDS, last.kind)
     if not kind then return end
     local sizes = parts.sizes(kind)
     local size = last.size
-    if not TABLE[kind][size] then size = kind == "Bearing" and "6204" or kind == "Circlip" and "20" or (kind == "Pin" or kind == "DowelPin") and "6" or "M8" end
+    if not TABLE[kind][size] then size = kind == "Bearing" and "6204" or kind == "Circlip" and "20" or kind == "SplitPin" and "4" or (kind == "Pin" or kind == "DowelPin") and "6" or "M8" end
     local fields = {
         {key = "size", label = "Size", type = "choice", choices = sizes, default = size},
     }

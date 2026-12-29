@@ -39,6 +39,7 @@ ISO 2768-1 and -2 for lengths, radii and chamfers, angles, and shape and positio
 - socket set screws with a flat, cone, dog or cup point (ISO 4026 to 4029), M1.6 to M24,
 - hexagon nuts (ISO 4032), M3 to M48, and plain washers (ISO 7089), M3 to M36,
 - parallel pins (ISO 2338, m6) and hardened dowel pins (ISO 8734), 1 to 20 mm,
+- split pins (ISO 1234) for holes of 0.6 to 20 mm,
 - deep groove ball bearings of the 60, 62 and 63 series, bores 10 to 50 mm,
 - retaining rings for shafts (DIN 471), 3 to 70 mm, with the groove they need.
 

@@ -58,10 +58,11 @@ row SIZE_1 25
 row CLASS_3 g6
 "$musacad" --script "$work/parts_std.scr" > "$work/log"
 cp "$work/std.dxf" "$work/result.dxf"
-for text in "PART_DIN471_34_Top_" "DIN 471 - 34 x 1.5" "%%c32.3 x 1.6 H13" "PART_ISO15_6204_Side_" "ISO 15 - 6204" "PART_ISO4014_M8x40_Side_" "PART_ISO4762_M10x30_Top_" "PART_ISO4032_M8_Side_" "PART_ISO7089_M8_Top_" "ISO 4762 - M10 x 30" "PART_ISO10642_M8x30_Side_" "PART_ISO10642_M8x30_Top_" "ISO 10642 - M8 x 30" "PART_ISO2338_6x30_Side_" "ISO 2338 - 6 m6 x 30" "PART_ISO8734_8x40_Side_" "PART_ISO8734_8x40_Top_" "ISO 8734 - 8 x 40" "PART_ISO4026_M8x20_Side_" "PART_ISO4027_M8x8_Side_" "PART_ISO4028_M8x20_Side_" "PART_ISO4029_M2.5x2.5_Side_" "PART_ISO4029_M8x20_Top_" "ISO 4029 - M8 x 20" "Set screw with dog point M8 x 20"; do has "$text"; done
+for text in "PART_DIN471_34_Top_" "DIN 471 - 34 x 1.5" "%%c32.3 x 1.6 H13" "PART_ISO15_6204_Side_" "ISO 15 - 6204" "PART_ISO4014_M8x40_Side_" "PART_ISO4762_M10x30_Top_" "PART_ISO4032_M8_Side_" "PART_ISO7089_M8_Top_" "ISO 4762 - M10 x 30" "PART_ISO10642_M8x30_Side_" "PART_ISO10642_M8x30_Top_" "ISO 10642 - M8 x 30" "PART_ISO2338_6x30_Side_" "ISO 2338 - 6 m6 x 30" "PART_ISO8734_8x40_Side_" "PART_ISO8734_8x40_Top_" "ISO 8734 - 8 x 40" "PART_ISO4026_M8x20_Side_" "PART_ISO4027_M8x8_Side_" "PART_ISO4028_M8x20_Side_" "PART_ISO4029_M2.5x2.5_Side_" "PART_ISO4029_M8x20_Top_" "ISO 4029 - M8 x 20" "Set screw with dog point M8 x 20" "PART_ISO1234_4x40_Side_" "PART_ISO1234_4x40_Top_" "ISO 1234 - 4 x 40"; do has "$text"; done
 grep -q "ISO 10642 has M12 from 20 to 100 mm long" "$work/log" || { echo "a countersunk screw too short was let through"; exit 1; }
 grep -q "ISO 8734 has 16 from 40 to 100 mm long" "$work/log" || { echo "a dowel pin too short was let through"; exit 1; }
 grep -q "ISO 4028 has M6 from 8 to 30 mm long" "$work/log" || { echo "a set screw too short was let through"; exit 1; }
+grep -q "ISO 1234 has 5 from 22 to 100 mm long" "$work/log" || { echo "a split pin too short was let through"; exit 1; }
 grep -q "a shorter one is a HexScrew, ISO 4017" "$work/log" || { echo "a bolt too short for ISO 4014 was let through"; exit 1; }
 row NAME_1 "Hexagon head bolt M8 x 40"
 row STANDARD_1 "ISO 4014 - M8 x 40"

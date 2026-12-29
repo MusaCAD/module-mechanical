@@ -235,5 +235,28 @@ M6
 Side
 Steel 45H
 0
+STANDARDPART
+SplitPin
+4
+40
+Side
+Steel
+0
+40,-130
+STANDARDPART
+SplitPin
+4
+40
+Top
+Steel
+0
+20,-130
+STANDARDPART
+SplitPin
+5
+20
+Side
+Steel
+0
 EXPORT std.dxf
 2000
