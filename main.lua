@@ -2,6 +2,7 @@
 -- Copyright (C) 2026 Pranay Kiran
 
 local fit = require "fit"
+local holes = require "holes"
 local parts = require "standard_parts"
 local tables = require "tolerance_tables"
 
@@ -15,4 +16,6 @@ return {
     TOLERANCECHART = tables.chart,
     GENERALTOLERANCE = tables.general,
     STANDARDPART = parts.command,
+    SCREWHOLE = holes.command,
+    HOLECHART = holes.chart,
 }

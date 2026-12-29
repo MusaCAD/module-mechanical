@@ -63,4 +63,12 @@ grep -q "a shorter one is a HexScrew, ISO 4017" "$work/log" || { echo "a bolt to
 row NAME_1 "Hexagon head bolt M8 x 40"
 row STANDARD_1 "ISO 4014 - M8 x 40"
 row QTY_1 1
+"$musacad" --script "$work/holes.scr" > "$work/log"
+cp "$work/holes.dxf" "$work/result.dxf"
+for text in "HOLE_CLEARANCE_M8_TOP_" "HOLE_TAPPED_M6_SECTION_" "HOLE_COUNTERBORE_M8_SECTION_" "HOLECHART_" "counterbore %%c15 x 8.5 deep"; do has "$text"; done
+grep -q "3 holes in the chart" "$work/log" || { echo "the hole chart did not find the holes"; exit 1; }
+row TAG_1 A1
+row X_2 60.00
+row TAG_3 B1
+row HOLE_3 "M6 - 6H, 9 deep, drill %%c5 x 13 deep"
 echo ok
