@@ -1,9 +1,16 @@
 -- SPDX-License-Identifier: LGPL-3.0-or-later
 -- Copyright (C) 2026 Pranay Kiran
 
+local fit = require "fit"
+local tables = require "tolerance_tables"
+
 return {
     SURFTEXTURE = require "surface_texture",
     BALLOON = require "balloon",
     PARTSLIST = require "parts_list",
     WELDSYMBOL = require "weld",
+    FITTOLERANCE = fit.command,
+    FITSLIST = tables.fits_list,
+    TOLERANCECHART = tables.chart,
+    GENERALTOLERANCE = tables.general,
 }

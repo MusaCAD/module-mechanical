@@ -48,4 +48,12 @@ row NAME_1 "BOLT"
 "$musacad" --script "$work/weld.scr" > "$work/log"
 cp "$work/weld.dxf" "$work/result.dxf"
 for text in "WELD_A_R_3.5_Filletsl_-" "a5" "6x50(100)" "ARROW_WELD" "HalfY" "GMAW" "_S"; do has "$text"; done
+"$musacad" --script "$work/fit.scr" > "$work/log"
+cp "$work/fit.dxf" "$work/result.dxf"
+grep -q "25 H7 +0.021 0, from 25.000 to 25.021" "$work/log" || { echo "the limits of 25 H7 are wrong"; exit 1; }
+grep -q "Clearance +0.009 to +0.050" "$work/log" || { echo "the fit 40 H7/g6 is wrong"; exit 1; }
+for text in "<> H7 (+0.021/0)" "FIT_" "FITSLIST_" "TOLERANCECHART_" "+0.025 / 0" "-0.009 / -0.025" "ISO 2768-mK" "GENERALTOLERANCE_"; do has "$text"; done
+row CLASS_1 H7
+row SIZE_1 25
+row CLASS_3 g6
 echo ok
