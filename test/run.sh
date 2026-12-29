@@ -88,4 +88,10 @@ grep -q "With 12 teeth and this profile shift the root is undercut" "$work/log" 
 grep -q "A gear has from 6 to 400 teeth" "$work/log" || { echo "a gear of 4 teeth was let through"; exit 1; }
 row VALUE_9 21.505
 row VALUE_6 64.000
+"$musacad" --script "$work/frame.scr" > "$work/log"
+cp "$work/frame.dxf" "$work/result.dxf"
+for text in "FRAME_A3_LANDSCAPE_" "Bearing housing" "MC-1001" "Musa Works" "A3 landscape"; do has "$text"; done
+grep -q "A3 landscape at 1:2: 840 x 594 in the drawing" "$work/log" || { echo "the A3 sheet at 1:2 is not twice its size"; exit 1; }
+grep -q '"2x" is not a scale' "$work/log" || { echo "a wrong scale was let through"; exit 1; }
+row SCALE 1:2
 echo ok

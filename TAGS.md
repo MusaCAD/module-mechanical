@@ -174,3 +174,17 @@ A part: `PARTSLIST` counts it.
 
 In `GEARDATA_*`, `WHAT_1`, `SIGN_1` and `VALUE_1` and so on are the rows: module, number of teeth,
 pressure angle, profile shift, the pitch, tip, root and base diameters, and the span over k teeth.
+
+## Drawing frame: `FRAME_*`
+
+`FRAME_A3_LANDSCAPE_...` is the sheet with its title block. It is not a part.
+
+| Tag | Shown | Value |
+|---|---|---|
+| `TITLE`, `SUBTITLE` | yes | Title of the drawing, and a second line under it |
+| `DRAWING_NO`, `REVISION`, `SHEET` | yes | Drawing number, revision and sheet, such as `1/1` |
+| `DATE`, `STATUS` | yes | Date of issue and document status, such as `Draft` |
+| `SCALE`, `PROJECTION` | yes | Scale, such as `1:2`, and the projection method |
+| `CREATED_BY`, `APPROVED_BY`, `OWNER` | yes | Who drew it, who approved it, and who owns it |
+| `DOCUMENT_TYPE`, `MATERIAL` | yes | Document type and material |
+| `SHEET_SIZE` | hidden | Size and orientation, such as `A3 landscape` |

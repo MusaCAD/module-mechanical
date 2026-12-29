@@ -65,6 +65,14 @@ heads. All diameters and depths can be changed in the form, and the hole keeps a
 `HOLECHART` (`HCH`) tags the holes seen from above from an origin you pick and lists where they are.
 The same kind of hole gets the same letter: A1, A2, B1.
 
+### Sheet
+
+`DRAWINGFRAME` (`DFR`) draws a sheet from A4 to A0, landscape or portrait, with its frame,
+centring marks and grid zones as in ISO 5457. The title block has the fields of ISO 7200 in a
+layout of my own: title, drawing number, revision, date of issue, scale, material and so on.
+Double-click it to fill it in. At a scale such as 1:50 the sheet is drawn 50 times larger, so
+you can draw the part at its real size inside it.
+
 ### Symbols
 
 `SURFTEXTURE` (`STX`) puts a surface texture symbol on a surface or at the end of a leader, with the
