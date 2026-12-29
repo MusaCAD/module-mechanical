@@ -38,7 +38,8 @@ local COUNTERSUNK = {
     M6 = {13.44, 3.72, 4, 24, 8, 60, 35}, M8 = {17.92, 4.96, 5, 28, 10, 80, 45}, M10 = {22.4, 6.2, 6, 32, 12, 100, 50},
     M12 = {26.88, 7.44, 8, 36, 20, 100, 60}, M16 = {33.6, 8.8, 10, 44, 30, 100, 70}, M20 = {40.32, 10.16, 12, 52, 35, 100, 90},
 }
--- ISO 2338, tolerance m6: the chamfer c at the ends, and the lengths from and to.
+-- ISO 2338, tolerance m6: the length c of the taper at the ends, about 15 degrees, and the lengths
+-- from and to.
 local PINS = {
     ["1"] = {0.2, 4, 10}, ["1.5"] = {0.3, 4, 16}, ["2"] = {0.35, 6, 20}, ["2.5"] = {0.4, 6, 24}, ["3"] = {0.5, 8, 30},
     ["4"] = {0.63, 8, 40}, ["5"] = {0.8, 10, 50}, ["6"] = {1.2, 12, 60}, ["8"] = {1.6, 14, 80}, ["10"] = {2, 18, 95},
@@ -323,13 +324,14 @@ function parts.sketch(kind, size, length, view, material)
         s:hidden("GROOVE", "%%c" .. items.number(d2) .. " x " .. items.number(row[7]) .. " H13")
     elseif kind == "Pin" then
         local c = row[1]
+        local tip = d / 2 - c * math.tan(math.rad(15)) -- the radius of the end face
         if view == "Top" then
             s:circle(0, 0, d / 2)
-            s:circle(0, 0, d / 2 - c)
+            s:circle(0, 0, tip)
             reach = d / 2
         else
-            s:poly({{c, d / 2}, {length - c, d / 2}, {length, d / 2 - c}, {length, c - d / 2}, {length - c, -d / 2},
-                    {c, -d / 2}, {0, c - d / 2}, {0, d / 2 - c}}, {closed = true})
+            s:poly({{c, d / 2}, {length - c, d / 2}, {length, tip}, {length, -tip}, {length - c, -d / 2},
+                    {c, -d / 2}, {0, -tip}, {0, tip}}, {closed = true})
             s:line(c, d / 2, c, -d / 2)
             s:line(length - c, d / 2, length - c, -d / 2)
             s:line(-2, 0, length + 2, 0, "center")
