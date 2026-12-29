@@ -75,4 +75,9 @@ row HOLE_3 "M6 - 6H, 9 deep, drill %%c5 x 13 deep"
 cp "$work/key.dxf" "$work/result.dxf"
 for text in "KEYWAY_SHAFT_" "KEYWAY_HUB_" "PART_ISO773_12x8x50_" "12 N9, depth 5 +0.2" "12 JS9, depth 3.3 +0.2" "ISO 773 - A 12 x 8 x 50"; do has "$text"; done
 grep -q "keys for shafts over 6 mm" "$work/log" || { echo "a shaft too thin for a key was let through"; exit 1; }
+"$musacad" --script "$work/shaft.scr" > "$work/log"
+cp "$work/shaft.dxf" "$work/result.dxf"
+for text in "SHAFT_" "30x40, 40x60k, 50x10, 40x30, M30x35" "Steel C45"; do has "$text"; done
+grep -q "5 steps, 175 mm long" "$work/log" || { echo "the shaft is not as long as its steps"; exit 1; }
+grep -q '"2x" is not a step' "$work/log" || { echo "a step without a length was let through"; exit 1; }
 echo ok
