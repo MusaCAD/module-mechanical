@@ -133,5 +133,28 @@ Side
 Steel
 0
 40,-90
+STANDARDPART
+DowelPin
+8
+40
+Side
+Hardened steel
+0
+40,-110
+STANDARDPART
+DowelPin
+8
+40
+Top
+Hardened steel
+0
+20,-110
+STANDARDPART
+DowelPin
+16
+30
+Side
+Hardened steel
+0
 EXPORT std.dxf
 2000

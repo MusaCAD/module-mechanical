@@ -45,6 +45,12 @@ local PINS = {
     ["4"] = {0.63, 8, 40}, ["5"] = {0.8, 10, 50}, ["6"] = {1.2, 12, 60}, ["8"] = {1.6, 14, 80}, ["10"] = {2, 18, 95},
     ["12"] = {2.5, 22, 140}, ["16"] = {3, 26, 180}, ["20"] = {3.5, 35, 200},
 }
+-- ISO 8734, the same for hardened dowel pins.
+local DOWELS = {
+    ["1"] = {0.2, 3, 10}, ["1.5"] = {0.3, 4, 16}, ["2"] = {0.35, 5, 20}, ["2.5"] = {0.4, 6, 24}, ["3"] = {0.5, 8, 30},
+    ["4"] = {0.63, 10, 40}, ["5"] = {0.8, 12, 50}, ["6"] = {1.2, 14, 60}, ["8"] = {1.6, 18, 80}, ["10"] = {2, 22, 100},
+    ["12"] = {2.5, 26, 100}, ["16"] = {3, 40, 100}, ["20"] = {3.5, 50, 100},
+}
 -- ISO 4032: pitch, across flats s and the height m.
 local NUTS = {
     M3 = {0.5, 5.5, 2.4}, M4 = {0.7, 7, 3.2}, M5 = {0.8, 8, 4.7}, M6 = {1, 10, 5.2}, M8 = {1.25, 13, 6.8},
@@ -102,14 +108,15 @@ local CIRCLIPS = {
 local LENGTHS = {5, 6, 8, 10, 12, 16, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160,
                  180, 200, 220, 240, 260, 280, 300, 320, 340, 360, 380, 400, 420, 440, 460, 480, 500}
 
-parts.KINDS = {"HexBolt", "HexScrew", "SocketScrew", "CountersunkScrew", "Pin", "HexNut", "Washer", "Bearing", "Circlip"}
-local STANDARD = {HexBolt = "ISO 4014", HexScrew = "ISO 4017", SocketScrew = "ISO 4762", CountersunkScrew = "ISO 10642", Pin = "ISO 2338", HexNut = "ISO 4032", Washer = "ISO 7089",
-                  Bearing = "ISO 15", Circlip = "DIN 471"}
+parts.KINDS = {"HexBolt", "HexScrew", "SocketScrew", "CountersunkScrew", "Pin", "DowelPin", "HexNut", "Washer", "Bearing", "Circlip"}
+local STANDARD = {HexBolt = "ISO 4014", HexScrew = "ISO 4017", SocketScrew = "ISO 4762", CountersunkScrew = "ISO 10642", Pin = "ISO 2338",
+                  DowelPin = "ISO 8734", HexNut = "ISO 4032", Washer = "ISO 7089", Bearing = "ISO 15", Circlip = "DIN 471"}
 local NAME = {HexBolt = "Hexagon head bolt", HexScrew = "Hexagon head screw", SocketScrew = "Hexagon socket head cap screw",
               CountersunkScrew = "Hexagon socket countersunk head screw", Pin = "Parallel pin",
-              HexNut = "Hexagon nut", Washer = "Plain washer", Bearing = "Deep groove ball bearing",
+              DowelPin = "Dowel pin", HexNut = "Hexagon nut", Washer = "Plain washer", Bearing = "Deep groove ball bearing",
               Circlip = "Retaining ring for shafts"}
-local TABLE = {HexBolt = BOLTS, HexScrew = BOLTS, SocketScrew = SOCKET, CountersunkScrew = COUNTERSUNK, Pin = PINS, HexNut = NUTS, Washer = WASHERS, Bearing = BEARINGS, Circlip = CIRCLIPS}
+local TABLE = {HexBolt = BOLTS, HexScrew = BOLTS, SocketScrew = SOCKET, CountersunkScrew = COUNTERSUNK, Pin = PINS,
+               DowelPin = DOWELS, HexNut = NUTS, Washer = WASHERS, Bearing = BEARINGS, Circlip = CIRCLIPS}
 
 local function width(size) return tonumber(size:match("^M(%d+)$")) or tonumber(size) end
 local function pitch(size) return (BOLTS[size] or NUTS[size])[1] end
@@ -131,7 +138,7 @@ function parts.length_range(kind, size)
     if kind == "HexBolt" then return row[7], row[8]
     elseif kind == "HexScrew" then return math.max(2 * width(size), 6), math.min(row[8], 200)
     elseif kind == "SocketScrew" or kind == "CountersunkScrew" then return row[5], row[6]
-    elseif kind == "Pin" then return row[2], row[3] end
+    elseif kind == "Pin" or kind == "DowelPin" then return row[2], row[3] end
 end
 
 --- How far the thread goes from the end; the whole length for a screw threaded all the way.
@@ -322,7 +329,7 @@ function parts.sketch(kind, size, length, view, material)
             s:line(-t / 2 - 2, 0, t / 2 + 2, 0, "center")
         end
         s:hidden("GROOVE", "%%c" .. items.number(d2) .. " x " .. items.number(row[7]) .. " H13")
-    elseif kind == "Pin" then
+    elseif kind == "Pin" or kind == "DowelPin" then
         local c = row[1]
         local tip = d / 2 - c * math.tan(math.rad(15)) -- the radius of the end face
         if view == "Top" then
@@ -422,15 +429,15 @@ local function nearest_length(kind, size, wanted)
 end
 
 local last = {kind = "HexBolt", size = "M8", length = 40, view = "Side", material = "Steel 8.8", angle = 0}
-local MATERIAL = {HexBolt = "Steel 8.8", HexScrew = "Steel 8.8", SocketScrew = "Steel 12.9", CountersunkScrew = "Steel 10.9", Pin = "Steel", HexNut = "Steel 8", Washer = "Steel 200 HV",
-                  Bearing = "", Circlip = "Spring steel"}
+local MATERIAL = {HexBolt = "Steel 8.8", HexScrew = "Steel 8.8", SocketScrew = "Steel 12.9", CountersunkScrew = "Steel 10.9", Pin = "Steel",
+                  DowelPin = "Hardened steel", HexNut = "Steel 8", Washer = "Steel 200 HV", Bearing = "", Circlip = "Spring steel"}
 
 function parts.command()
     local kind = ask.choice("Part", parts.KINDS, last.kind)
     if not kind then return end
     local sizes = parts.sizes(kind)
     local size = last.size
-    if not TABLE[kind][size] then size = kind == "Bearing" and "6204" or kind == "Circlip" and "20" or kind == "Pin" and "6" or "M8" end
+    if not TABLE[kind][size] then size = kind == "Bearing" and "6204" or kind == "Circlip" and "20" or (kind == "Pin" or kind == "DowelPin") and "6" or "M8" end
     local fields = {
         {key = "size", label = "Size", type = "choice", choices = sizes, default = size},
     }
