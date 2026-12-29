@@ -3,6 +3,7 @@
 
 local fit = require "fit"
 local holes = require "holes"
+local keyway = require "keyway"
 local parts = require "standard_parts"
 local tables = require "tolerance_tables"
 
@@ -18,4 +19,5 @@ return {
     STANDARDPART = parts.command,
     SCREWHOLE = holes.command,
     HOLECHART = holes.chart,
+    KEYWAY = keyway.command,
 }

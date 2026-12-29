@@ -1,0 +1,41 @@
+KEYWAY
+40
+Shaft
+50
+80
+Steel C45
+0
+0,0
+KEYWAY
+40
+Hub
+50
+80
+Steel C45
+0
+100,0
+KEYWAY
+40
+Slot
+50
+80
+Steel C45
+0
+0,-60
+KEYWAY
+40
+Key
+50
+80
+Steel C45
+0
+100,-60
+KEYWAY
+4
+Shaft
+
+
+
+
+EXPORT key.dxf
+2000

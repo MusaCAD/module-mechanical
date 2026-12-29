@@ -71,4 +71,8 @@ row TAG_1 A1
 row X_2 60.00
 row TAG_3 B1
 row HOLE_3 "M6 - 6H, 9 deep, drill %%c5 x 13 deep"
+"$musacad" --script "$work/keyway.scr" > "$work/log"
+cp "$work/key.dxf" "$work/result.dxf"
+for text in "KEYWAY_SHAFT_" "KEYWAY_HUB_" "PART_ISO773_12x8x50_" "12 N9, depth 5 +0.2" "12 JS9, depth 3.3 +0.2" "ISO 773 - A 12 x 8 x 50"; do has "$text"; done
+grep -q "keys for shafts over 6 mm" "$work/log" || { echo "a shaft too thin for a key was let through"; exit 1; }
 echo ok
