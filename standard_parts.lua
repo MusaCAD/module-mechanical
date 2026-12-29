@@ -43,17 +43,30 @@ local WASHERS = {
     M10 = {10.5, 20, 2}, M12 = {13, 24, 2.5}, M16 = {17, 30, 3}, M20 = {21, 37, 3}, M24 = {25, 44, 4},
     M30 = {31, 56, 4}, M36 = {37, 66, 5},
 }
+-- Deep groove ball bearings, ISO 15 dimension series 10, 02 and 03: bore d, outside D and width B.
+local BEARINGS = {
+    ["6000"] = {10, 26, 8}, ["6001"] = {12, 28, 8}, ["6002"] = {15, 32, 9}, ["6003"] = {17, 35, 10}, ["6004"] = {20, 42, 12},
+    ["6005"] = {25, 47, 12}, ["6006"] = {30, 55, 13}, ["6007"] = {35, 62, 14}, ["6008"] = {40, 68, 15}, ["6009"] = {45, 75, 16},
+    ["6010"] = {50, 80, 16},
+    ["6200"] = {10, 30, 9}, ["6201"] = {12, 32, 10}, ["6202"] = {15, 35, 11}, ["6203"] = {17, 40, 12}, ["6204"] = {20, 47, 14},
+    ["6205"] = {25, 52, 15}, ["6206"] = {30, 62, 16}, ["6207"] = {35, 72, 17}, ["6208"] = {40, 80, 18}, ["6209"] = {45, 85, 19},
+    ["6210"] = {50, 90, 20},
+    ["6300"] = {10, 35, 11}, ["6301"] = {12, 37, 12}, ["6302"] = {15, 42, 13}, ["6303"] = {17, 47, 14}, ["6304"] = {20, 52, 15},
+    ["6305"] = {25, 62, 17}, ["6306"] = {30, 72, 19}, ["6307"] = {35, 80, 21}, ["6308"] = {40, 90, 23}, ["6309"] = {45, 100, 25},
+    ["6310"] = {50, 110, 27},
+}
 -- The preferred lengths of bolts and screws.
 local LENGTHS = {5, 6, 8, 10, 12, 16, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160,
                  180, 200, 220, 240, 260, 280, 300, 320, 340, 360, 380, 400, 420, 440, 460, 480, 500}
 
-parts.KINDS = {"HexBolt", "HexScrew", "SocketScrew", "HexNut", "Washer"}
-local STANDARD = {HexBolt = "ISO 4014", HexScrew = "ISO 4017", SocketScrew = "ISO 4762", HexNut = "ISO 4032", Washer = "ISO 7089"}
+parts.KINDS = {"HexBolt", "HexScrew", "SocketScrew", "HexNut", "Washer", "Bearing"}
+local STANDARD = {HexBolt = "ISO 4014", HexScrew = "ISO 4017", SocketScrew = "ISO 4762", HexNut = "ISO 4032", Washer = "ISO 7089",
+                  Bearing = "ISO 15"}
 local NAME = {HexBolt = "Hexagon head bolt", HexScrew = "Hexagon head screw", SocketScrew = "Hexagon socket head cap screw",
-              HexNut = "Hexagon nut", Washer = "Plain washer"}
-local TABLE = {HexBolt = BOLTS, HexScrew = BOLTS, SocketScrew = SOCKET, HexNut = NUTS, Washer = WASHERS}
+              HexNut = "Hexagon nut", Washer = "Plain washer", Bearing = "Deep groove ball bearing"}
+local TABLE = {HexBolt = BOLTS, HexScrew = BOLTS, SocketScrew = SOCKET, HexNut = NUTS, Washer = WASHERS, Bearing = BEARINGS}
 
-local function width(size) return tonumber(size:match("^M(%d+)$")) end
+local function width(size) return tonumber(size:match("^M(%d+)$")) or tonumber(size) end
 local function pitch(size) return (BOLTS[size] or NUTS[size])[1] end
 
 --- The sizes a kind of part comes in, small first.
@@ -65,7 +78,7 @@ function parts.sizes(kind)
 end
 
 --- Whether a part of this kind needs a length.
-function parts.has_length(kind) return kind ~= "HexNut" and kind ~= "Washer" end
+function parts.has_length(kind) return kind ~= "HexNut" and kind ~= "Washer" and kind ~= "Bearing" end
 
 --- The lengths from and to that the standard gives for a size; nil when it has no lengths.
 function parts.length_range(kind, size)
@@ -200,6 +213,51 @@ function parts.sketch(kind, size, length, view, material)
             s:line(0, -minor / 2, m, -minor / 2, "hidden")
             s:line(-2, 0, m + 2, 0, "center")
         end
+    elseif kind == "Bearing" then
+        local bore, outside, b = row[1], row[2], row[3]
+        local pitch_r = (bore + outside) / 4
+        local ball = 0.32 * (outside - bore) / 2
+        if view == "Top" then
+            s:circle(0, 0, outside / 2)
+            s:circle(0, 0, bore / 2)
+            s:circle(0, 0, pitch_r + 0.6 * ball, "thin")
+            s:circle(0, 0, pitch_r - 0.6 * ball, "thin")
+            s:circle(0, 0, pitch_r, "center")
+            reach = outside / 2
+        else
+            -- In section: the rings, hatched each its own way, and the ball between them.
+            local shoulder = 0.6 * ball
+            local cut = math.sqrt(ball * ball - shoulder * shoulder)
+            local function groove(points, centre_y, from, to)
+                for i = 0, 12 do
+                    local a = from + (to - from) * i / 12
+                    points[#points + 1] = {ball * math.cos(a), centre_y + ball * math.sin(a)}
+                end
+                return points
+            end
+            local lift = math.atan(shoulder, cut)
+            for _, side in ipairs({1, -1}) do
+                local yc = side * pitch_r
+                local outer = {{-b / 2, side * outside / 2}, {b / 2, side * outside / 2}, {b / 2, yc + side * shoulder}}
+                local inner = {{-b / 2, side * bore / 2}, {b / 2, side * bore / 2}, {b / 2, yc - side * shoulder}}
+                if side > 0 then
+                    groove(outer, yc, lift, math.pi - lift)
+                    groove(inner, yc, -lift, -math.pi + lift)
+                else
+                    groove(outer, yc, -lift, -math.pi + lift)
+                    groove(inner, yc, lift, math.pi - lift)
+                end
+                outer[#outer + 1] = {-b / 2, yc + side * shoulder}
+                inner[#inner + 1] = {-b / 2, yc - side * shoulder}
+                s:poly(outer, {closed = true})
+                s:poly(inner, {closed = true})
+                s:hatch({outer}, 0.5, 0)
+                s:hatch({inner}, 0.5, math.pi / 2)
+                s:circle(0, yc, ball)
+                s:line(-b / 2 - 2, yc, b / 2 + 2, yc, "center")
+            end
+            s:line(-b / 2 - 3, 0, b / 2 + 3, 0, "center")
+        end
     else
         local d1, d2, h = row[1], row[2], row[3]
         if view == "Top" then
@@ -241,14 +299,15 @@ local function nearest_length(kind, size, wanted)
 end
 
 local last = {kind = "HexBolt", size = "M8", length = 40, view = "Side", material = "Steel 8.8", angle = 0}
-local MATERIAL = {HexBolt = "Steel 8.8", HexScrew = "Steel 8.8", SocketScrew = "Steel 12.9", HexNut = "Steel 8", Washer = "Steel 200 HV"}
+local MATERIAL = {HexBolt = "Steel 8.8", HexScrew = "Steel 8.8", SocketScrew = "Steel 12.9", HexNut = "Steel 8", Washer = "Steel 200 HV",
+                  Bearing = ""}
 
 function parts.command()
     local kind = ask.choice("Part", parts.KINDS, last.kind)
     if not kind then return end
     local sizes = parts.sizes(kind)
     local size = last.size
-    if not TABLE[kind][size] then size = "M8" end
+    if not TABLE[kind][size] then size = kind == "Bearing" and "6204" or "M8" end
     local fields = {
         {key = "size", label = "Size", type = "choice", choices = sizes, default = size},
     }
