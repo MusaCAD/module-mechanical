@@ -125,5 +125,13 @@ M12
 Side
 Steel 10.9
 0
+STANDARDPART
+Pin
+6
+30
+Side
+Steel
+0
+40,-90
 EXPORT std.dxf
 2000

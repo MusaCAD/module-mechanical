@@ -118,8 +118,8 @@ The name goes on with the standard, the size and the view: `PART_ISO4014_M8x40_S
 | `NAME` | hidden | Name, such as `Hexagon head bolt M8 x 40` |
 | `STANDARD` | hidden | Standard and size, such as `ISO 4014 - M8 x 40` |
 | `MATERIAL` | hidden | Material |
-| `SIZE` | hidden | Thread size, bearing number or shaft diameter (not on keys) |
-| `LENGTH` | hidden | Length of a bolt or screw, empty for the others (not on keys); a countersunk screw's counts from the top of the head |
+| `SIZE` | hidden | Thread size, bearing number, shaft or pin diameter (not on keys) |
+| `LENGTH` | hidden | Length of a bolt, screw or pin, empty for the others (not on keys); a countersunk screw's counts from the top of the head |
 | `GROOVE` | hidden | For a retaining ring: the groove it needs, such as `%%c19 x 1.3 H13` |
 | `SHAFT` | hidden | For a key: the shaft diameter |
 
