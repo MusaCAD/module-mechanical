@@ -38,6 +38,38 @@ local COUNTERSUNK = {
     M6 = {13.44, 3.72, 4, 24, 8, 60, 35}, M8 = {17.92, 4.96, 5, 28, 10, 80, 45}, M10 = {22.4, 6.2, 6, 32, 12, 100, 50},
     M12 = {26.88, 7.44, 8, 36, 20, 100, 60}, M16 = {33.6, 8.8, 10, 44, 30, 100, 70}, M20 = {40.32, 10.16, 12, 52, 35, 100, 90},
 }
+-- Hexagon socket set screws: pitch, socket across flats s, and the socket depth t of a short screw
+-- and of a longer one. The points are in SET_POINTS.
+local SET_SCREWS = {
+    ["M1.6"] = {0.35, 0.7, 0.7, 1.5}, M2 = {0.4, 0.9, 0.8, 1.7}, ["M2.5"] = {0.45, 1.3, 1.2, 2}, M3 = {0.5, 1.5, 1.2, 2},
+    M4 = {0.7, 2, 1.5, 2.5}, M5 = {0.8, 2.5, 2, 3}, M6 = {1, 3, 2, 3.5}, M8 = {1.25, 4, 3, 5}, M10 = {1.5, 5, 4, 6},
+    M12 = {1.75, 6, 4.8, 8}, M16 = {2, 8, 6.4, 10}, M20 = {2.5, 10, 8, 12}, M24 = {3, 12, 10, 15},
+}
+-- For each point: the diameter of its end, the shortest length, the longest of the short screws and
+-- the longest length. A dog point also has its length z on a short screw and on a longer one.
+local SET_POINTS = {
+    FlatSetScrew = { -- ISO 4026
+        ["M1.6"] = {0.8, 2, 2, 8}, M2 = {1, 2, 3, 10}, ["M2.5"] = {1.5, 2.5, 3, 12}, M3 = {2, 3, 3, 16}, M4 = {2.5, 4, 4, 20},
+        M5 = {3.5, 5, 5, 25}, M6 = {4, 6, 6, 30}, M8 = {5.5, 8, 8, 40}, M10 = {7, 10, 10, 50}, M12 = {8.5, 12, 12, 60},
+        M16 = {12, 16, 16, 60}, M20 = {15, 20, 20, 60}, M24 = {18, 25, 25, 60},
+    },
+    ConeSetScrew = { -- ISO 4027
+        ["M1.6"] = {0.4, 2, 2.5, 8}, M2 = {0.5, 2, 3, 10}, ["M2.5"] = {0.65, 2.5, 3, 12}, M3 = {0.75, 3, 4, 16}, M4 = {1, 4, 5, 20},
+        M5 = {1.25, 5, 6, 25}, M6 = {1.5, 6, 6, 30}, M8 = {2, 8, 8, 40}, M10 = {2.5, 10, 10, 50}, M12 = {3, 12, 12, 60},
+        M16 = {4, 16, 16, 60}, M20 = {5, 20, 20, 60}, M24 = {6, 25, 25, 60},
+    },
+    DogSetScrew = { -- ISO 4028
+        ["M1.6"] = {0.8, 2, 2.5, 8, 0.4, 0.8}, M2 = {1, 2.5, 3, 10, 0.5, 1}, ["M2.5"] = {1.5, 3, 4, 12, 0.63, 1.25},
+        M3 = {2, 4, 5, 16, 0.75, 1.5}, M4 = {2.5, 5, 6, 20, 1, 2}, M5 = {3.5, 6, 6, 25, 1.25, 2.5}, M6 = {4, 8, 8, 30, 1.5, 3},
+        M8 = {5.5, 8, 10, 40, 2, 4}, M10 = {7, 10, 12, 50, 2.5, 5}, M12 = {8.5, 12, 16, 60, 3, 6}, M16 = {12, 16, 20, 60, 4, 8},
+        M20 = {15, 20, 25, 60, 5, 10}, M24 = {18, 25, 30, 60, 6, 12},
+    },
+    CupSetScrew = { -- ISO 4029
+        ["M1.6"] = {0.8, 2, 2, 8}, M2 = {1, 2, 2.5, 10}, ["M2.5"] = {1.2, 2.5, 3, 12}, M3 = {1.4, 3, 4, 16}, M4 = {2, 4, 5, 20},
+        M5 = {2.5, 5, 5, 25}, M6 = {3, 6, 6, 30}, M8 = {5, 8, 8, 40}, M10 = {6, 10, 10, 50}, M12 = {8, 12, 12, 60},
+        M16 = {10, 16, 16, 60}, M20 = {14, 20, 20, 60}, M24 = {16, 25, 25, 60},
+    },
+}
 -- ISO 2338, tolerance m6: the length c of the taper at the ends, about 15 degrees, and the lengths
 -- from and to.
 local PINS = {
@@ -105,20 +137,25 @@ local CIRCLIPS = {
     ["68"] = {2.5, 63.5, 8, 6.5, 3, 65, 2.65}, ["70"] = {2.5, 65.5, 8.1, 6.6, 3, 67, 2.65},
 }
 -- The preferred lengths of bolts and screws.
-local LENGTHS = {5, 6, 8, 10, 12, 16, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160,
+local LENGTHS = {2, 2.5, 3, 4, 5, 6, 8, 10, 12, 16, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160,
                  180, 200, 220, 240, 260, 280, 300, 320, 340, 360, 380, 400, 420, 440, 460, 480, 500}
 
-parts.KINDS = {"HexBolt", "HexScrew", "SocketScrew", "CountersunkScrew", "Pin", "DowelPin", "HexNut", "Washer", "Bearing", "Circlip"}
-local STANDARD = {HexBolt = "ISO 4014", HexScrew = "ISO 4017", SocketScrew = "ISO 4762", CountersunkScrew = "ISO 10642", Pin = "ISO 2338",
+parts.KINDS = {"HexBolt", "HexScrew", "SocketScrew", "CountersunkScrew", "FlatSetScrew", "ConeSetScrew", "DogSetScrew", "CupSetScrew",
+               "Pin", "DowelPin", "HexNut", "Washer", "Bearing", "Circlip"}
+local STANDARD = {HexBolt = "ISO 4014", HexScrew = "ISO 4017", SocketScrew = "ISO 4762", CountersunkScrew = "ISO 10642", FlatSetScrew = "ISO 4026",
+                  ConeSetScrew = "ISO 4027", DogSetScrew = "ISO 4028", CupSetScrew = "ISO 4029", Pin = "ISO 2338",
                   DowelPin = "ISO 8734", HexNut = "ISO 4032", Washer = "ISO 7089", Bearing = "ISO 15", Circlip = "DIN 471"}
 local NAME = {HexBolt = "Hexagon head bolt", HexScrew = "Hexagon head screw", SocketScrew = "Hexagon socket head cap screw",
-              CountersunkScrew = "Hexagon socket countersunk head screw", Pin = "Parallel pin",
+              CountersunkScrew = "Hexagon socket countersunk head screw", FlatSetScrew = "Set screw with flat point",
+              ConeSetScrew = "Set screw with cone point", DogSetScrew = "Set screw with dog point",
+              CupSetScrew = "Set screw with cup point", Pin = "Parallel pin",
               DowelPin = "Dowel pin", HexNut = "Hexagon nut", Washer = "Plain washer", Bearing = "Deep groove ball bearing",
               Circlip = "Retaining ring for shafts"}
-local TABLE = {HexBolt = BOLTS, HexScrew = BOLTS, SocketScrew = SOCKET, CountersunkScrew = COUNTERSUNK, Pin = PINS,
+local TABLE = {HexBolt = BOLTS, HexScrew = BOLTS, SocketScrew = SOCKET, CountersunkScrew = COUNTERSUNK, FlatSetScrew = SET_SCREWS, ConeSetScrew = SET_SCREWS,
+               DogSetScrew = SET_SCREWS, CupSetScrew = SET_SCREWS, Pin = PINS,
                DowelPin = DOWELS, HexNut = NUTS, Washer = WASHERS, Bearing = BEARINGS, Circlip = CIRCLIPS}
 
-local function width(size) return tonumber(size:match("^M(%d+)$")) or tonumber(size) end
+local function width(size) return tonumber(size:match("^M([%d.]+)$")) or tonumber(size) end
 local function pitch(size) return (BOLTS[size] or NUTS[size])[1] end
 
 --- The sizes a kind of part comes in, small first.
@@ -138,6 +175,7 @@ function parts.length_range(kind, size)
     if kind == "HexBolt" then return row[7], row[8]
     elseif kind == "HexScrew" then return math.max(2 * width(size), 6), math.min(row[8], 200)
     elseif kind == "SocketScrew" or kind == "CountersunkScrew" then return row[5], row[6]
+    elseif SET_POINTS[kind] then return SET_POINTS[kind][size][2], SET_POINTS[kind][size][4]
     elseif kind == "Pin" or kind == "DowelPin" then return row[2], row[3] end
 end
 
@@ -227,8 +265,41 @@ local function hex_side(s, sf, from, to)
     s:line(from, -e / 4, to, -e / 4)
 end
 
+-- A set screw from the side: the socket at x = 0, the point at the length.
+local function set_screw(s, kind, size, length)
+    local p, sf, t_short, t_long = table.unpack(SET_SCREWS[size])
+    local tip, _, short_to, _, z_short, z_long = table.unpack(SET_POINTS[kind][size])
+    local short = length <= short_to
+    local r, minor, half = width(size) / 2, width(size) / 2 - 0.613435 * p, tip / 2
+    local z = short and z_short or z_long or 0 -- how far a dog point stands out
+    -- How far the point goes along the screw for each mm it loses at the radius: 45 degrees, or
+    -- the half angle of a cone, 60 degrees on a short screw.
+    local slope = kind == "ConeSetScrew" and short and 1 / math.sqrt(3) or 1
+    local cut, full = r - minor, length - z - (r - half) * slope
+    s:line(0, -minor, 0, minor)
+    for _, side in ipairs({1, -1}) do
+        s:line(0, side * minor, cut, side * r)
+        s:line(cut, side * r, full, side * r)
+        s:line(full, side * r, length - z, side * half)
+        if z > 0 then s:line(length - z, side * half, length, side * half) end
+        s:line(0, side * minor, length - z - (minor - half) * slope, side * minor, "thin")
+    end
+    s:line(cut, -r, cut, r)
+    s:line(full, -r, full, r)
+    if z > 0 then s:line(length - z, -half, length - z, half) end
+    s:line(length, -half, length, half)
+    local e, t = sf / math.sqrt(3), short and t_short or t_long
+    for _, side in ipairs({1, -1}) do
+        s:line(0, side * e, t, side * e, "hidden")
+        s:line(t, side * e, t + e / math.sqrt(3), 0, "hidden")
+        if kind == "CupSetScrew" then s:line(length, side * half, length - half / math.sqrt(3), 0, "hidden") end
+    end
+    s:line(t, -e, t, e, "hidden")
+    s:line(-2, 0, length + 2, 0, "center")
+end
+
 --- The part as a sketch at 0, 0: a bolt's or a screw's bearing face, the top of a countersunk head,
---- a nut's or a washer's face.
+--- a set screw's socket, a nut's or a washer's face.
 function parts.sketch(kind, size, length, view, material)
     local why = parts.check(kind, size, length)
     if why then error(why, 0) end
@@ -279,6 +350,14 @@ function parts.sketch(kind, size, length, view, material)
             shank(body, d, pitch(size), length - k, parts.thread_length(kind, size, length))
             s:add(body, k, 0)
             s:line(-2, 0, length + 2, 0, "center")
+        end
+    elseif SET_POINTS[kind] then
+        if view == "Top" then
+            thread_end(s, d, row[1], false)
+            s:poly(hexagon(row[2], 0, 0), {closed = true})
+            reach = d / 2
+        else
+            set_screw(s, kind, size, length)
         end
     elseif kind == "HexNut" then
         local p, sf, m = row[1], row[2], row[3]
@@ -429,7 +508,8 @@ local function nearest_length(kind, size, wanted)
 end
 
 local last = {kind = "HexBolt", size = "M8", length = 40, view = "Side", material = "Steel 8.8", angle = 0}
-local MATERIAL = {HexBolt = "Steel 8.8", HexScrew = "Steel 8.8", SocketScrew = "Steel 12.9", CountersunkScrew = "Steel 10.9", Pin = "Steel",
+local MATERIAL = {HexBolt = "Steel 8.8", HexScrew = "Steel 8.8", SocketScrew = "Steel 12.9", CountersunkScrew = "Steel 10.9", FlatSetScrew = "Steel 45H",
+                  ConeSetScrew = "Steel 45H", DogSetScrew = "Steel 45H", CupSetScrew = "Steel 45H", Pin = "Steel",
                   DowelPin = "Hardened steel", HexNut = "Steel 8", Washer = "Steel 200 HV", Bearing = "", Circlip = "Spring steel"}
 
 function parts.command()

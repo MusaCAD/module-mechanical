@@ -36,6 +36,7 @@ ISO 2768-1 and -2 for lengths, radii and chamfers, angles, and shape and positio
 
 - hexagon head bolts (ISO 4014) and screws (ISO 4017), M3 to M48,
 - socket head cap screws (ISO 4762), M3 to M36, and countersunk socket screws (ISO 10642), M3 to M20,
+- socket set screws with a flat, cone, dog or cup point (ISO 4026 to 4029), M1.6 to M24,
 - hexagon nuts (ISO 4032), M3 to M48, and plain washers (ISO 7089), M3 to M36,
 - parallel pins (ISO 2338, m6) and hardened dowel pins (ISO 8734), 1 to 20 mm,
 - deep groove ball bearings of the 60, 62 and 63 series, bores 10 to 50 mm,

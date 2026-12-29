@@ -156,5 +156,84 @@ DowelPin
 Side
 Hardened steel
 0
+STANDARDPART
+FlatSetScrew
+M8
+20
+Side
+Steel 45H
+0
+100,-90
+STANDARDPART
+ConeSetScrew
+M8
+20
+Side
+Steel 45H
+0
+100,-102
+STANDARDPART
+DogSetScrew
+M8
+20
+Side
+Steel 45H
+0
+100,-114
+STANDARDPART
+CupSetScrew
+M8
+20
+Side
+Steel 45H
+0
+100,-126
+STANDARDPART
+FlatSetScrew
+M8
+8
+Side
+Steel 45H
+0
+135,-90
+STANDARDPART
+ConeSetScrew
+M8
+8
+Side
+Steel 45H
+0
+135,-102
+STANDARDPART
+DogSetScrew
+M8
+8
+Side
+Steel 45H
+0
+135,-114
+STANDARDPART
+CupSetScrew
+M2.5
+2.5
+Side
+Steel 45H
+0
+135,-126
+STANDARDPART
+CupSetScrew
+M8
+20
+Top
+Steel 45H
+0
+85,-90
+STANDARDPART
+DogSetScrew
+M6
+6
+Side
+Steel 45H
+0
 EXPORT std.dxf
 2000
