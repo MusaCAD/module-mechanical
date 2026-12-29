@@ -36,7 +36,8 @@ local function before(a, b)
 end
 
 -- The module's own symbols, which are not parts.
-local OWN = {"^balloon_", "^partslist_", "^surftexture_", "^weld_"}
+local OWN = {"^balloon_", "^partslist_", "^surftexture_", "^weld_", "^fit_", "^fitslist_", "^tolerancechart_",
+             "^generaltolerance_"}
 
 --- Whether a block can be a part: it has a name, and is not a symbol of this module.
 function items.is_part(block)

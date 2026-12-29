@@ -1,0 +1,92 @@
+STANDARDPART
+HexBolt
+M8
+40
+Side
+Steel 8.8
+0
+0,0
+STANDARDPART
+HexBolt
+M8
+40
+Top
+Steel 8.8
+0
+-30,0
+STANDARDPART
+SocketScrew
+M10
+30
+Side
+Steel 12.9
+0
+0,-30
+STANDARDPART
+SocketScrew
+M10
+30
+Top
+Steel 12.9
+0
+-30,-30
+STANDARDPART
+HexNut
+M8
+Side
+Steel 8
+0
+60,0
+STANDARDPART
+HexNut
+M8
+Top
+Steel 8
+0
+90,0
+STANDARDPART
+Washer
+M8
+Side
+Steel
+0
+60,-30
+STANDARDPART
+Washer
+M8
+Top
+Steel
+0
+90,-30
+STANDARDPART
+HexScrew
+M6
+16
+Side
+Steel 8.8
+90
+120,0
+STANDARDPART
+HexBolt
+M8
+20
+Side
+Steel
+0
+BALLOON
+20,4
+30,25
+
+
+
+
+
+
+
+
+PARTSLIST
+Down
+3.5
+150,60
+EXPORT std.dxf
+2000

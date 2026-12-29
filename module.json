@@ -13,6 +13,7 @@
     {"name": "WELDSYMBOL", "alias": "WLD", "description": "Puts a weld symbol on a joint, with its sizes, lengths and process.", "icon": "icons/weld-symbol.svg"},
     {"name": "BALLOON", "alias": "BLN", "description": "Numbers a part with a balloon that holds its name, quantity, material and standard.", "icon": "icons/balloon.svg"},
     {"name": "PARTSLIST", "alias": "PLS", "description": "Draws the parts list from the balloons, or brings the one in the drawing up to date.", "icon": "icons/parts-list.svg"},
+    {"name": "STANDARDPART", "alias": "SPT", "description": "Draws a bolt, screw, nut or washer with its sizes from the ISO standard, ready for a balloon.", "icon": "icons/standard-part.svg"},
     {"name": "FITTOLERANCE", "alias": "FTL", "description": "Puts a tolerance class or a fit, such as H7/g6, on a dimension, with its limits from ISO 286.", "icon": "icons/fit-tolerance.svg"},
     {"name": "FITSLIST", "alias": "FTS", "description": "Lists the tolerance classes used in the drawing with their limits, or brings the list up to date.", "icon": "icons/fits-list.svg"},
     {"name": "TOLERANCECHART", "alias": "TCH", "description": "Draws the limits of some tolerance classes over a range of sizes.", "icon": "icons/tolerance-chart.svg"},
@@ -21,6 +22,6 @@
   "ribbon": [
     {"tab": "Mechanical", "panel": "Symbols", "commands": ["SURFTEXTURE", "WELDSYMBOL"]},
     {"tab": "Mechanical", "panel": "Tolerances", "commands": ["FITTOLERANCE", "FITSLIST", "TOLERANCECHART", "GENERALTOLERANCE"]},
-    {"tab": "Mechanical", "panel": "Parts", "commands": ["BALLOON", "PARTSLIST"]}
+    {"tab": "Mechanical", "panel": "Parts", "commands": ["STANDARDPART", "BALLOON", "PARTSLIST"]}
   ]
 }

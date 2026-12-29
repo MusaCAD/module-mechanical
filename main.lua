@@ -2,6 +2,7 @@
 -- Copyright (C) 2026 Pranay Kiran
 
 local fit = require "fit"
+local parts = require "standard_parts"
 local tables = require "tolerance_tables"
 
 return {
@@ -13,4 +14,5 @@ return {
     FITSLIST = tables.fits_list,
     TOLERANCECHART = tables.chart,
     GENERALTOLERANCE = tables.general,
+    STANDARDPART = parts.command,
 }

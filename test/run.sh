@@ -56,4 +56,11 @@ for text in "<> H7 (+0.021/0)" "FIT_" "FITSLIST_" "TOLERANCECHART_" "+0.025 / 0"
 row CLASS_1 H7
 row SIZE_1 25
 row CLASS_3 g6
+"$musacad" --script "$work/parts_std.scr" > "$work/log"
+cp "$work/std.dxf" "$work/result.dxf"
+for text in "PART_ISO4014_M8x40_Side_" "PART_ISO4762_M10x30_Top_" "PART_ISO4032_M8_Side_" "PART_ISO7089_M8_Top_" "ISO 4762 - M10 x 30"; do has "$text"; done
+grep -q "a shorter one is a HexScrew, ISO 4017" "$work/log" || { echo "a bolt too short for ISO 4014 was let through"; exit 1; }
+row NAME_1 "Hexagon head bolt M8 x 40"
+row STANDARD_1 "ISO 4014 - M8 x 40"
+row QTY_1 1
 echo ok
