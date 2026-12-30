@@ -8,6 +8,7 @@ Bearing housing
 MC-1001
 Musa Works
 Pranay
+Third
 0,0
 DRAWINGFRAME
 A4
@@ -15,6 +16,41 @@ Portrait
 2x
 
 
+
+
+
+
+
+PROJECTIONSYMBOL
+First
+10
+900,0
+PROJECTIONSYMBOL
+Third
+10
+950,0
+REVISIONLIST
+A
+Hole moved
+2026-12-30
+PK
+Triangle
+2.5
+1200,0
+400,300
+450,300
+
+REVISIONLIST
+
+Thread longer
+2026-12-31
+PK
+Circle
+2.5
+
+REVISIONLIST
+B
+Again
 
 
 

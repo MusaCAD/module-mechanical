@@ -85,6 +85,13 @@ centring marks and grid zones as in ISO 5457. The title block has the fields of 
 layout of my own: title, drawing number, revision, date of issue, scale, material and so on.
 Double-click it to fill it in. At a scale such as 1:50 the sheet is drawn 50 times larger, so
 you can draw the part at its real size inside it.
+It can hold the sign for first or third angle
+projection.
+
+`PROJECTIONSYMBOL` (`PJS`) puts that sign anywhere else.
+
+`REVISIONLIST` (`RVL`) adds a row to the list of revisions: the letter, what changed, the date and who did
+it. Then it marks the places that changed with that letter.
 
 `SECTIONLINE` (`SCL`) draws a cutting plane through the points you pick, straight or stepped. The
 chain line is wide at its ends and where it turns, and the arrows at its ends show which way the

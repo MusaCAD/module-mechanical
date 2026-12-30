@@ -33,4 +33,6 @@ return {
     CENTERHOLE = require "center_hole".command,
     CHAMFERNOTE = require "chamfer_note",
     WELDBEAD = require "weld_bead",
+    PROJECTIONSYMBOL = require "projection".command,
+    REVISIONLIST = require "revisions",
 }

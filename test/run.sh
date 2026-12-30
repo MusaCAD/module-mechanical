@@ -102,7 +102,12 @@ cp "$work/frame.dxf" "$work/result.dxf"
 for text in "FRAME_A3_LANDSCAPE_" "Bearing housing" "MC-1001" "Musa Works" "A3 landscape"; do has "$text"; done
 grep -q "A3 landscape at 1:2: 840 x 594 in the drawing" "$work/log" || { echo "the A3 sheet at 1:2 is not twice its size"; exit 1; }
 grep -q '"2x" is not a scale' "$work/log" || { echo "a wrong scale was let through"; exit 1; }
+grep -q "Revision B is in the list already" "$work/log" || { echo "a revision was let into the list twice"; exit 1; }
+for text in "PROJECTION_FIRST_" "PROJECTION_THIRD_" "REVISIONLIST_" "REVISION_" "Third angle"; do has "$text"; done
 row SCALE 1:2
+row REV_1 A
+row REV_2 B
+row CHANGE_2 "Thread longer"
 "$musacad" --script "$work/datum_section.scr" > "$work/log"
 cp "$work/dtsec.dxf" "$work/result.dxf"
 for text in "DATUMTARGET_" "SECTIONLINE_" "SECTIONVIEW_" "10x6" "A-A"; do has "$text"; done

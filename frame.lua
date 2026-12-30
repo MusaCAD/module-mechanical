@@ -6,6 +6,7 @@
 -- and plots it on its paper.
 
 local items = require "items"
+local projection = require "projection"
 local sketch = require "sketch"
 
 local frame = {}
@@ -104,6 +105,10 @@ function frame.sketch(v)
             s:text(ox + cx + 1.2, oy + cy + ch - 2.6, label, 1.8)
             local big = tag == "TITLE" and 5 or tag == "DRAWING_NO" and 3.5 or 2.5
             local value = v.values and v.values[tag] or ""
+            if tag == "PROJECTION" and v.projection and v.projection ~= "None" then
+                value = v.projection .. " angle"
+                projection.draw(s, v.projection, ox + cx + cw - 11, oy + cy + ch / 2, 6)
+            end
             s:value(tag, value, ox + cx + 1.5, oy + cy + (tag == "TITLE" and ch / 2 - 3 or 1.6), big, {prompt = label})
         end
         s:value("SUBTITLE", v.values and v.values.SUBTITLE or "", ox - 108.5, oy + 20.5, 2.5, {prompt = "Supplementary title"})
@@ -112,7 +117,7 @@ function frame.sketch(v)
     return s, w, h
 end
 
-local last = {size = "A3", orientation = "Landscape", scale = "1:1", zones = true, title_block = true,
+local last = {size = "A3", orientation = "Landscape", scale = "1:1", zones = true, title_block = true, projection = "None",
               title = "", number = "", owner = "", created = ""}
 
 function frame.command()
@@ -126,9 +131,10 @@ function frame.command()
         {key = "number", label = "Drawing number", default = last.number},
         {key = "owner", label = "Legal owner", default = last.owner},
         {key = "created", label = "Created by", default = last.created},
+        {key = "projection", label = "Projection angle", type = "choice", choices = {"None", "First", "Third"}, default = last.projection},
     }, function(values)
         local s = frame.sketch({size = values.size, orientation = values.orientation, zones = values.zones,
-                                title_block = values.title_block, values = {TITLE = values.title}})
+                                title_block = values.title_block, projection = values.projection, values = {TITLE = values.title}})
         return s:drawing("FRAME")
     end)
     if not v then return end
@@ -141,7 +147,7 @@ function frame.command()
         DATE = cad.today and cad.today() or "", STATUS = "Draft",
     }
     local s, w, h = frame.sketch({size = v.size, orientation = v.orientation, zones = v.zones,
-                                  title_block = v.title_block, values = values})
+                                  title_block = v.title_block, projection = v.projection, values = values})
     local d = s:drawing("FRAME_" .. v.size .. "_" .. v.orientation:upper(), {scale = k})
     local at = ask.point("Specify the lower left corner of the sheet", {preview = d})
     if not at then return end

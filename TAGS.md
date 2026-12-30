@@ -245,3 +245,19 @@ pressure angle, profile shift, the pitch, tip, root and base diameters, and the 
 |---|---|---|
 | `WIDTH`, `LENGTH`, `COUNT` | hidden | Width, length of each weld and number of welds |
 | `SIZE` | hidden | Leg length |
+
+## Projection sign: `PROJECTION_*`
+
+| Tag | Shown | Value |
+|---|---|---|
+| `PROJECTION` | hidden | `First angle` or `Third angle` |
+
+## Revisions: `REVISIONLIST_*` and `REVISION_*`
+
+`REVISIONLIST_*` is the list, `REVISION_*` a mark in the drawing.
+
+| Tag | Shown | Value |
+|---|---|---|
+| `REV_1`, `CHANGE_1`, `DATE_1`, `BY_1`, ... | yes | Revision, what changed, date and by whom |
+| `ROWS`, `HEIGHT` | hidden | Number of rows, text height |
+| `REV` | yes | In the mark: the revision |
