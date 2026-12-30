@@ -100,6 +100,12 @@ belt.
 series A, B and C, from the side, in section or simplified. It works out the rate, the force and the stress
 of the spring, and puts them in a data table if you like.
 
+`BELTDRIVE` (`BDV`) lays a roller chain, a V-belt or a flat belt round two wheels. It works out the length, or
+the number of links, the angles of contact and the ratio, and with the turns a minute also the speeds. Belts
+come in set lengths: type the length, or the number of links, and the distance between the wheels follows
+from it. Idlers are typed as size and place from the first wheel, `17@200:-60`. Each one goes inside or
+outside, as it lies. The chain or belt is a part for the parts list.
+
 `CAM` (`CMP`) draws a disc cam with a roller follower. Type its motion as angle and rise:
 `120:20, 60:0, 120:-20, 60:0`. The follower moves by a cycloidal, harmonic, polynomial or linear law. The
 command line gives the largest pressure angle and warns when the roller is too large for the curve. The

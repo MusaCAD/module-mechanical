@@ -316,6 +316,16 @@ pressure angle, profile shift, the pitch, tip, root and base diameters, and the 
 `SPROCKETDATA_*` and `SPRINGDATA_*` are the tables, with `WHAT_1`, `SIGN_1` (not for springs) and `VALUE_1` and so on.
 `CAMDIAGRAM_*` is the displacement diagram, with `MOTION`.
 
+## Chains and belts: `CHAIN_*` and `BELT_*`
+
+Parts: `PARTSLIST` counts them.
+
+| Tag | Shown | Value |
+|---|---|---|
+| `NAME`, `STANDARD`, `MATERIAL` | hidden | Name, standard and material, such as `Roller chain 08B-1 x 104`. A flat belt has no standard, and the material is empty |
+| `LENGTH` | hidden | Length at the pitch line. For a chain, its links times the pitch |
+| `CENTRES` | hidden | Distance between the two wheels, as drawn |
+
 ## Steel shape: `PART_*`
 
 `PART_IPE200_Section_...`: the name goes on with the shape and the view. `NAME`, `STANDARD`, `MATERIAL` and

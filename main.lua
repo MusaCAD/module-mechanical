@@ -42,6 +42,7 @@ local lasting = {
     BEAMCALC = require "beam".command,
     BEARINGLIFE = require "bearing_life".command,
     FLUIDSYMBOL = require "fluid".command,
+    BELTDRIVE = require "drive".command,
 }
 -- These read the drawing, or keep their values in attributes that can be edited.
 local others = {

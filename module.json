@@ -51,6 +51,7 @@
     {"name": "STEELSHAPE", "alias": "STS", "label": "Steel Shape", "description": "Draws a rolled steel section, its front or its top, with its mass for the parts list.", "icon": "icons/steel-shape.svg"},
     {"name": "BEAMCALC", "alias": "BMC", "label": "Beam", "description": "Works out a beam: reactions, shear, moment, deflection and stress, with their diagrams.", "icon": "icons/beam-calc.svg"},
     {"name": "BEARINGLIFE", "alias": "BLF", "label": "Bearing Life", "description": "Works out the life of a rolling bearing from its loads and speed, as in ISO 281.", "icon": "icons/bearing-life.svg"},
+    {"name": "BELTDRIVE", "alias": "BDV", "label": "Belt Drive", "description": "Lays a chain or a belt round two wheels and idlers, and works out its length and the distance.", "icon": "icons/belt-drive.svg"},
     {"name": "FLUIDSYMBOL", "alias": "FLS", "label": "Fluid Symbol", "description": "Puts a sign for a hydraulic or pneumatic diagram: pumps, motors, cylinders, valves and more.", "icon": "icons/fluid-symbol.svg"}
   ],
   "edit": {"command": "MECHEDIT", "tag": "MECHFORM"},
@@ -88,7 +89,8 @@
       ]
     }},
     {"tab": "Mechanical", "panel": "Shafts", "commands": ["SHAFT", "KEYWAY", "CENTERHOLE", "SHAFTBREAK"], "small": ["KEYWAY", "CENTERHOLE", "SHAFTBREAK"]},
-    {"tab": "Mechanical", "panel": "Drives", "commands": ["SPURGEAR", "SPROCKET", "BELTPULLEY", "CAM"], "small": ["SPROCKET", "BELTPULLEY", "CAM"], "menus": {
+    {"tab": "Mechanical", "panel": "Drives", "commands": ["SPURGEAR", "BELTDRIVE", "SPROCKET", "BELTPULLEY", "CAM"], "small": ["SPROCKET", "BELTPULLEY", "CAM"], "menus": {
+      "BELTDRIVE": [{"label": "Chain", "answers": ["Chain"]}, {"label": "V-Belt", "answers": ["VBelt"]}, {"label": "Flat Belt", "answers": ["FlatBelt"]}],
       "SPURGEAR": [
         {"label": "External Gear", "answers": ["External"]},
         {"label": "Internal Gear", "answers": ["Internal"]},

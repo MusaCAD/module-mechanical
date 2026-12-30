@@ -152,6 +152,14 @@ said "Force at 3/4 of its travel, 3.3 mm: 11976 N."
 said "pitch diameter 77.16, tip 82.40"
 said "Stroke 20 mm, largest pressure angle 28.4 degrees"
 said "5 balloons."
+draw drive # 08B, 19 and 57 teeth, 400 mm apart: 2*400/12.7 + 38 + (38/2pi)^2*12.7/400 is 102.15 links
+for text in "CHAIN_08B-1_" "BELT_A_" "BELT_FLAT_" "Roller chain 08B-1 x 104" "ISO 606 - 08B-1 x 118"; do has "$text"; done
+said "102.16 links at 400 mm."
+said "118 links, 1498.6 mm: the wheels are 502.11 mm apart."
+said "Angles of contact 166.7 degrees and 195.5 degrees."
+said "The idler at 200:-200 does not touch it."
+said "Length at the pitch line 2043 mm" # two idlers side by side: neither is gone round twice
+said "It is too short to go round these wheels."
 draw joints
 for text in "PART_IPE200_Section_" "SCREWJOINT_" "Hexagon head bolt M10 x 45" "ISO 4762 - M8 x 20" "ISO 4032 - M10"; do has "$text"; done
 said "IPE 200: area 28.49 cm2, 22.37 kg/m"
