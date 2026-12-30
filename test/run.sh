@@ -135,4 +135,12 @@ draw hole_tools
 for text in "PITCHCIRCLE_" "HOLE_COUNTERBORE_M8_TOP_" "HOLE_PLAIN_TOP_" "HOLENOTE_" "6x %%c9 through" "%%c12 H7"; do has "$text"; done
 said "6 holes. The nearest two are 30.00 apart."
 said "10 holes. The nearest two are 15.00 apart."
+draw balloons
+said "2 balloons are in the row."
+said "Item 2 becomes 1."
+said "Every part that is a block has a balloon."
+said "The parts list is up to date: 2 items."
+row NAME_1 BOLT
+row NAME_2 PLATE
+row QTY_2 2
 echo ok

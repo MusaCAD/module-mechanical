@@ -1,6 +1,8 @@
 -- SPDX-License-Identifier: LGPL-3.0-or-later
 -- Copyright (C) 2026 Pranay Kiran
 
+local balloon = require "balloon"
+local tools = require "balloon_tools"
 local fit = require "fit"
 local frame = require "frame"
 local gear = require "gear"
@@ -12,7 +14,7 @@ local tables = require "tolerance_tables"
 
 return {
     SURFTEXTURE = require "surface_texture",
-    BALLOON = require "balloon",
+    BALLOON = balloon.command,
     PARTSLIST = require "parts_list",
     WELDSYMBOL = require "weld",
     FITTOLERANCE = fit.command,
@@ -41,4 +43,7 @@ return {
     HIDEBEHIND = require "hide_behind",
     HOLENOTE = require "hole_note".command,
     HOLEPATTERN = require "hole_pattern",
+    BALLOONALL = tools.every,
+    BALLOONALIGN = tools.align,
+    BALLOONNUMBER = tools.number,
 }

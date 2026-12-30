@@ -6,11 +6,13 @@
 
 local items = require "items"
 
+local balloon = {}
+
 local last_height = 3.5
 
--- Draws the balloon for the values, its middle at `at`, into a new drawing. Without a leader for
--- the form's picture.
-local function balloon(v, at)
+--- Draws the balloon for the values, its middle at `at`, into a new drawing. Without a leader for
+--- the form's picture. Gives the drawing and the radius.
+function balloon.draw(v, at)
     local h = v.height
     if not (h > 0 and h < 1e6) then error("the text height must be more than 0", 0) end
     local item = items.plain(v.item)
@@ -39,8 +41,8 @@ local function balloon(v, at)
     return d, radius
 end
 
--- From the part at 0, 0 to the circle's edge. The dot says that it ends inside the part.
-local function add_leader(d, at, radius, h, ending)
+--- From the part at 0, 0 to the circle's edge. The dot says that it ends inside the part.
+function balloon.add_leader(d, at, radius, h, ending)
     local length = math.sqrt(at.x ^ 2 + at.y ^ 2)
     if length <= radius then return end
     local ux, uy = at.x / length, at.y / length
@@ -58,7 +60,7 @@ end
 
 local last_ending = "Dot"
 
-return function()
+function balloon.command()
     local drawing = cad.current()
     local rows = items.rows(drawing)
     local part = ask.point("Specify a point on the part")
@@ -84,7 +86,7 @@ return function()
         {key = "standard", label = "Standard", default = own.STANDARD},
         {key = "ending", label = "Leader ends with", type = "choice", choices = {"Dot", "Arrow", "None"}, default = last_ending},
         {key = "height", label = "Text height", type = "number", default = last_height},
-    }, function(values) return (balloon(values)) end)
+    }, function(values) return (balloon.draw(values)) end)
     if not v then return end
     if items.plain(v.item) == "" then
         cad.echo("A balloon needs an item number.")
@@ -94,8 +96,8 @@ return function()
         cad.echo("The quantity must be a number.")
         return
     end
-    local d, radius = balloon(v, at)
-    add_leader(d, at, radius, v.height, v.ending)
+    local d, radius = balloon.draw(v, at)
+    balloon.add_leader(d, at, radius, v.height, v.ending)
     last_height, last_ending = v.height, v.ending
     cad.place(d, part)
     local counted = items.plain(v.qty) == "" and items.plain(v.block) or ""
@@ -106,3 +108,5 @@ return function()
         end
     end
 end
+
+return balloon

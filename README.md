@@ -161,6 +161,11 @@ references. `NAME`, `MATERIAL` and `STANDARD` are filled in from the block's att
 them. A second balloon for the same item needs only its number. Leave its quantity empty when it
 shows the same part again in another view.
 
+`BALLOONALL` (`BAA`) gives every part that is a block and has no balloon yet its own, in a row where you pick.
+`BALLOONALIGN` (`BLA`) puts balloons in a row, evenly spaced, and takes their leaders along.
+`BALLOONNUMBER` (`BNR`) gives them new numbers in the order you pick them. Balloons of the same item change
+together.
+
 `PARTSLIST` (`PLS`) draws the parts list from the balloons, in the model or on a layout. Balloons of
 one item share a row and their quantities are added. Blocks are counted in the model, with the items
 of arrays but not blocks inside other blocks, and each block once however many balloons it has. Blocks
