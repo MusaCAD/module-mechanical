@@ -7,6 +7,7 @@
 
 local grid = require "grid"
 local items = require "items"
+local session = require "session"
 local sketch = require "sketch"
 
 local holes = {}
@@ -148,43 +149,56 @@ end
 local last = {kind = "Clearance", size = "M8", view = "Top", through = true, thickness = 10, angle = 0}
 
 function holes.command()
-    local kind = ask.choice("Hole", holes.KINDS, last.kind)
-    if not kind then return end
-    local sizes = holes.sizes(kind)
-    local size = (kind == "Counterbore" and COUNTERBORE[last.size] or CLEARANCE[last.size]) and last.size or "M8"
-    local v0 = holes.defaults(kind, size)
-    local fields = {
-        {key = "size", label = "Thread", type = "choice", choices = sizes, default = size},
-        {key = "view", label = "View", type = "choice", choices = {"Top", "Section"}, default = last.view},
-        {key = "through", label = "Through", type = "check", default = kind ~= "Tapped" and last.through},
-        {key = "thickness", label = "Part thickness, when through", type = "number", default = last.thickness},
-        {key = "diameter", label = kind == "Tapped" and "Drill" or "Diameter", type = "number", default = v0.diameter},
-        {key = "depth", label = kind == "Tapped" and "Drill depth" or "Depth", type = "number", default = v0.depth},
-    }
-    if kind == "Tapped" then fields[#fields + 1] = {key = "thread", label = "Thread depth", type = "number", default = v0.thread} end
-    if v0.head then fields[#fields + 1] = {key = "head", label = kind == "Counterbore" and "Counterbore" or "Countersink", type = "number", default = v0.head} end
-    if v0.head_depth then fields[#fields + 1] = {key = "head_depth", label = "Counterbore depth", type = "number", default = v0.head_depth} end
-    fields[#fields + 1] = {key = "angle", label = "Angle", type = "number", default = last.angle}
-    -- Another thread size in the form brings its own diameters, unless they were changed.
+    local size, v0 -- the thread the fields were made for, and its own diameters
+    local function fields(v, key)
+        local kind = v.kind
+        size = v.size or last.size
+        if not (kind == "Counterbore" and COUNTERBORE[size] or kind ~= "Counterbore" and CLEARANCE[size]) then size = "M8" end
+        v0 = holes.defaults(kind, size)
+        local fresh = key == "kind" or key == "size"
+        local through = kind ~= "Tapped" and last.through
+        if v.through ~= nil and key ~= "kind" then through = v.through end
+        local every = not session.live -- the fields stay, so all of them are there
+        local list = {
+            {key = "size", label = "Thread", type = "choice", choices = holes.sizes(kind), default = size, remakes = true},
+            {key = "view", label = "View", type = "choice", choices = {"Top", "Section"}, default = last.view},
+            {key = "through", label = "Through", type = "check", default = through, fresh = key == "kind", remakes = true},
+        }
+        if through or every then list[#list + 1] = {key = "thickness", label = "Part thickness", type = "number", default = last.thickness} end
+        list[#list + 1] = {key = "diameter", label = kind == "Tapped" and "Drill" or "Diameter", type = "number", default = v0.diameter, fresh = fresh}
+        if not through or every then
+            list[#list + 1] = {key = "depth", label = kind == "Tapped" and "Drill depth" or "Depth", type = "number", default = v0.depth, fresh = fresh}
+        end
+        if kind == "Tapped" and (not through or every) then list[#list + 1] = {key = "thread", label = "Thread depth", type = "number", default = v0.thread, fresh = fresh} end
+        if v0.head then list[#list + 1] = {key = "head", label = kind == "Counterbore" and "Counterbore" or "Countersink", type = "number", default = v0.head, fresh = fresh} end
+        if v0.head_depth then list[#list + 1] = {key = "head_depth", label = "Counterbore depth", type = "number", default = v0.head_depth, fresh = fresh} end
+        list[#list + 1] = {key = "angle", label = "Angle", type = "number", default = last.angle}
+        return list
+    end
+    -- An older Musa CAD keeps the first fields: another thread brings its own diameters all the
+    -- same, unless they were changed.
     local function values_of(values)
         local v = {}
         for k, x in pairs(values) do v[k] = x end
         if values.size ~= size then
-            for k, x in pairs(holes.defaults(kind, values.size)) do
+            for k, x in pairs(holes.defaults(values.kind, values.size)) do
                 if values[k] == v0[k] then v[k] = x end
             end
             v.through = values.through
         end
+        for k, x in pairs(v0) do if v[k] == nil then v[k] = x end end -- what has no field now
+        v.thickness = v.thickness or last.thickness
         return v
     end
+    local function words(v) return (holes.note(v.kind, v.size, v):gsub("%%%%c", "Ø"):gsub("%%%%d", "°")) .. "." end
     local function drawing(values)
         local v = values_of(values)
-        return holes.sketch(kind, v.size, v, v.view):drawing("HOLE_" .. kind:upper() .. "_" .. v.size .. "_" .. v.view:upper(),
-                                                            {angle = math.rad(v.angle)})
+        return holes.sketch(v.kind, v.size, v, v.view):drawing("HOLE_" .. v.kind:upper() .. "_" .. v.size .. "_" .. v.view:upper(),
+                                                              {angle = math.rad(v.angle)}), words(v)
     end
-    local v = ask.form("Hole for a Screw", fields, drawing)
+    local v = session.form("Hole for a Screw", {{key = "kind", label = "Hole", choices = holes.KINDS, default = last.kind}}, fields, drawing)
     if not v then return end
-    local values = values_of(v)
+    local kind, values = v.kind, values_of(v)
     if values.diameter <= 0 or (values.head and values.head <= values.diameter) then
         cad.echo("The head's diameter must be more than the hole's.")
         return
@@ -198,7 +212,7 @@ function holes.command()
     local at = ask.point("Specify the middle of the hole", {preview = d})
     if not at then return end
     cad.place(d, at)
-    cad.echo(holes.note(kind, values.size, values):gsub("%%%%c", "Ø"):gsub("%%%%d", "°") .. ".")
+    cad.echo(words(values))
 end
 
 -- ---- HOLECHART ----

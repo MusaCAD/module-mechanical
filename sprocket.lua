@@ -158,9 +158,15 @@ end
 
 local last = {chain = "08B", teeth = 19, strands = 1, view = "Front", bore = 20, hub = 50, hub_length = 28, material = "Steel C45", data = false, height = 2.5}
 
+local function words(v, g, name)
+    return string.format("%s: pitch diameter %.2f, tip %.2f (from %.2f to %.2f is allowed), root %.2f.", name, g.d, g.da, g.da_low, g.da_high, g.df) ..
+               (v.hub > g.hub and string.format("\nThe chain's plates touch a hub larger than %.1f.", g.hub) or "")
+end
+
 function sprocket.command()
     local function drawing(values)
-        return (sprocket.sketch(values)):drawing("SPROCKET_" .. values.chain .. "_Z" .. n(values.teeth) .. "_" .. values.view:upper())
+        local s, g, name = sprocket.sketch(values)
+        return s:drawing("SPROCKET_" .. values.chain .. "_Z" .. n(values.teeth) .. "_" .. values.view:upper()), words(values, g, name)
     end
     local v = ask.form("Sprocket", {
         {key = "chain", label = "Chain", type = "choice", choices = sprocket.CHAINS, default = last.chain},
@@ -182,8 +188,7 @@ function sprocket.command()
     local at = ask.point(v.view == "Section" and "Specify the axis at the face of the teeth" or "Specify the middle of the sprocket", {preview = d})
     if not at then return end
     cad.place(d, at)
-    cad.echo(string.format("%s: pitch diameter %.2f, tip %.2f (from %.2f to %.2f is allowed), root %.2f.", name, g.d, g.da, g.da_low, g.da_high, g.df))
-    if v.hub > g.hub then cad.echo(string.format("The chain's plates touch a hub larger than %.1f.", g.hub)) end
+    for line in words(v, g, name):gmatch("[^\n]+") do cad.echo(line) end
     if v.data then
         local t = sprocket.table(g, v.height):drawing("SPROCKETDATA")
         local corner = ask.point("Specify the upper left corner of the data table", {preview = t})

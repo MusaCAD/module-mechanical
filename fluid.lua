@@ -6,6 +6,7 @@
 -- the side of a valve's square, which is the size in the form. Ports end on whole or half steps.
 
 local items = require "items"
+local session = require "session"
 local sketch = require "sketch"
 
 local fluid = {}
@@ -343,27 +344,27 @@ end
 local last = {symbol = "Valve4/3", medium = "Oil", left = "Solenoid", right = "Solenoid", size = 10, angle = 0}
 
 function fluid.command()
-    local symbol = ask.choice("Symbol", fluid.SYMBOLS, last.symbol)
-    if not symbol then return end
-    local fields = {}
-    if symbol:find("^Valve") then
-        fields[1] = {key = "left", label = "Operated on the left by", type = "choice", choices = fluid.OPERATIONS, default = last.left}
-        fields[2] = {key = "right", label = "Operated on the right by", type = "choice", choices = fluid.OPERATIONS, default = last.right}
-    elseif symbol:find("^Pump") or symbol:find("^Motor") or symbol == "Supply" then
-        fields[1] = {key = "medium", label = "Runs with", type = "choice", choices = {"Oil", "Air"}, default = last.medium}
+    local function fields(v)
+        local symbol, list = v.symbol, {}
+        if symbol:find("^Valve") then
+            list[1] = {key = "left", label = "Operated on the left by", type = "choice", choices = fluid.OPERATIONS, default = last.left}
+            list[2] = {key = "right", label = "Operated on the right by", type = "choice", choices = fluid.OPERATIONS, default = last.right}
+        elseif symbol:find("^Pump") or symbol:find("^Motor") or symbol == "Supply" then
+            list[1] = {key = "medium", label = "Runs with", type = "choice", choices = {"Oil", "Air"}, default = last.medium}
+        end
+        list[#list + 1] = {key = "label", label = "Label, such as 1V1", default = ""}
+        list[#list + 1] = {key = "size", label = "Side of a valve's square", type = "number", default = last.size}
+        list[#list + 1] = {key = "angle", label = "Angle", type = "number", default = last.angle}
+        return list
     end
-    fields[#fields + 1] = {key = "label", label = "Label, such as 1V1", default = ""}
-    fields[#fields + 1] = {key = "size", label = "Side of a valve's square", type = "number", default = last.size}
-    fields[#fields + 1] = {key = "angle", label = "Angle", type = "number", default = last.angle}
     local function drawing(values)
-        local v = {symbol = symbol, medium = last.medium, left = "None", right = "None"}
+        local v = {medium = last.medium, left = "None", right = "None"}
         for key, value in pairs(values) do v[key] = value end
-        return fluid.sketch(v):drawing("FLUID_" .. symbol:upper():gsub("/", ""), {angle = math.rad(values.angle)})
+        return fluid.sketch(v):drawing("FLUID_" .. v.symbol:upper():gsub("/", ""), {angle = math.rad(values.angle)})
     end
-    local v = ask.form(symbol, fields, drawing)
+    local v = session.form("Fluid Power Symbol", {{key = "symbol", label = "Symbol", choices = fluid.SYMBOLS, default = last.symbol}}, fields, drawing)
     if not v then return end
     if not (v.size > 0 and v.size < 1e6) then cad.echo("The size must be more than 0.") return end
-    last.symbol = symbol
     for key, value in pairs(v) do if last[key] ~= nil then last[key] = value end end
     local d = drawing(v)
     local at = ask.point("Specify the insertion point", {preview = d})

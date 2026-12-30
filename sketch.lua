@@ -5,6 +5,8 @@
 -- of each name, so the name ends with a checksum of the shape: the same shape shares a block, and
 -- another shape gets another.
 
+local session = require "session"
+
 local sketch = {}
 sketch.__index = sketch
 
@@ -184,6 +186,9 @@ local defined = setmetatable({}, {__mode = "k"})
 --- are angle and scale. Gives the reference.
 function sketch:place(d, prefix, x, y, options)
     options = options or {}
+    if session.recording() and not self.values[session.TAG] then
+        self:value(session.TAG, "", 0, 0, 2.5, {hidden = true, prompt = "Values for MECHEDIT"})
+    end
     local name = prefix .. "_" .. checksum(self.items)
     defined[d] = defined[d] or {}
     if not defined[d][name] then

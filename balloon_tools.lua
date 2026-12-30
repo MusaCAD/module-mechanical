@@ -91,6 +91,41 @@ local function all(drawing)
     return list
 end
 
+--- Parts were drawn again as other blocks: the balloons that count the old ones count the new
+--- ones, and take their names. `before` and `after` have the block and the values of each part.
+function tools.follow(drawing, before, after)
+    local left, done = {}, {}
+    for block, n in pairs(drawing:block_counts()) do left[block:lower()] = n end
+    for _, b in ipairs(before) do left[b.block:lower()] = (left[b.block:lower()] or 0) - 1 end
+    -- The new part of each old one: of the same kind, and the same one where it did not change.
+    local pairs_of, taken = {}, {}
+    local function kind_of(block) return block:upper():match("^PART_%a+%d+") or block:upper():match("^%u+") or "" end
+    for _, same in ipairs({function(a, b) return a:lower() == b:lower() end, function(a, b) return kind_of(a) == kind_of(b) end, function() return true end}) do
+        for _, b in ipairs(before) do
+            for i, a in ipairs(after) do
+                if not pairs_of[b] and not taken[i] and same(b.block, a.block) then pairs_of[b], taken[i] = a, true end
+            end
+        end
+    end
+    for _, b in ipairs(before) do
+        local key, new = b.block:lower(), pairs_of[b]
+        if new and key ~= new.block:lower() and left[key] <= 0 and not done[key] then -- a copy of the part still needs its balloon
+            done[key] = true
+            for _, r in ipairs(drawing:references("BALLOON_*")) do
+                local a = r.space == drawing:space() and read(r)
+                if a and items.plain(a.values.block):lower() == key then
+                    find_leaders(drawing, {a})
+                    local values = {block = new.block}
+                    for _, tag in ipairs({"NAME", "MATERIAL", "STANDARD"}) do
+                        if items.plain(a.values[tag:lower()]) == items.plain(b.values[tag]) then values[tag:lower()] = new.values[tag] or "" end
+                    end
+                    redraw(a, a.at, values)
+                end
+            end
+        end
+    end
+end
+
 -- The balloon under or near a point the user picked.
 local function at_point(list, p)
     local best, found = math.huge, nil

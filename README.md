@@ -13,6 +13,20 @@ calculations, balloons and a parts list for mechanical drawings, as a module for
 
 ## Commands
 
+The form of a command shows what you get while you type, with its size, and says what is wrong with a
+value. The springs, gears, wheels and shapes show their results there too, such as a force or a mass.
+You can change the kind in the form as well.
+
+### Changing what you drew
+
+Double-click a part or a symbol, or use `MECHEDIT` (`MED`), and its form opens with the values it was
+drawn with. Change them, and it is drawn again in its place. It may have been moved, turned, scaled,
+mirrored or copied in between, and it keeps its layer. A balloon on the part takes over the new name,
+material and standard. Run `PARTSLIST` again to bring the list up to date.
+
+Parts drawn before version 0.5.0 do not carry these values. A double-click on them opens the attributes
+of the block, as it does on a balloon, a list or a drawing frame.
+
 ### Tolerances
 
 `FITTOLERANCE` (`FTL`) puts a tolerance class such as `H7`, or a fit such as `H7/g6`, on a dimension.
@@ -148,7 +162,7 @@ there, or go away. Pick the objects behind, or press Enter for all that cross th
 
 `SURFTEXTURE` (`STX`) puts a surface texture symbol on a surface or at the end of a leader, with the
 requirements, the production method, the lay and the machining allowance in the places of
-ISO 1302:2002. The values are block attributes, so a double-click changes them later.
+ISO 1302:2002.
 
 `WELDSYMBOL` (`WLD`) puts a weld symbol on a joint: fillet, square, V, bevel, Y, half Y, U, J, plug, spot,
 seam and backing welds on the arrow's side, the other side or both, with sizes, lengths, finish, weld

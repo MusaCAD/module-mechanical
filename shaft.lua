@@ -137,6 +137,8 @@ end
 
 local last = {steps = "30x40, 40x60k, 50x10, 40x30, M30x35", chamfer = 1, fillet = 1, name = "Shaft", material = "Steel C45", angle = 0}
 
+local function words(steps, length) return steps .. (steps == 1 and " step, " or " steps, ") .. items.number(length) .. " mm long." end
+
 function shaft.command()
     local v = ask.form("Shaft", {
         {key = "steps", label = "Steps, diameter x length", default = last.steps},
@@ -145,7 +147,10 @@ function shaft.command()
         {key = "name", label = "Name", default = last.name},
         {key = "material", label = "Material", default = last.material},
         {key = "angle", label = "Angle", type = "number", default = last.angle},
-    }, function(values) return shaft.sketch(values):drawing("SHAFT", {angle = math.rad(values.angle)}) end)
+    }, function(values)
+        local s, length = shaft.sketch(values)
+        return s:drawing("SHAFT", {angle = math.rad(values.angle)}), words(#shaft.parse(values.steps), length)
+    end)
     if not v then return end
     local steps, why = shaft.parse(v.steps)
     if not steps then cad.echo(why) return end
@@ -158,7 +163,7 @@ function shaft.command()
     local at = ask.point("Specify the left end of the axis", {preview = d})
     if not at then return end
     cad.place(d, at)
-    cad.echo(#steps .. (#steps == 1 and " step, " or " steps, ") .. items.number(length) .. " mm long.")
+    cad.echo(words(#steps, length))
 end
 
 return shaft

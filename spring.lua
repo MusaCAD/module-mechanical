@@ -8,6 +8,7 @@
 local clip = require "clip"
 local grid = require "grid"
 local items = require "items"
+local session = require "session"
 local sketch = require "sketch"
 
 local spring = {}
@@ -68,7 +69,8 @@ end
 -- What the ends of a compression spring add: turns without spring action, and wire in its length.
 local ENDS = {Ground = {2, 2, 2}, Closed = {2, 3, 3}, Open = {0, 1, 1}}
 
---- What a spring does: a table of values, or nil and why not.
+--- What a spring does: a table of values, or nil and why it cannot be made. Without `force` it cannot
+--- be loaded as asked, and `note` says why.
 function spring.calculate(kind, v)
     local r = {}
     if kind == "Disc" then
@@ -79,10 +81,11 @@ function spring.calculate(kind, v)
         end
         r.disc, r.length = p, v.series * (p.l0 + (v.parallel - 1) * p.t)
         r.flat = v.series * v.parallel * p.t
-        if not (v.travel >= 0 and v.travel <= v.series * p.h0) then
-            return nil, "This stack can be pressed by " .. items.number(tonumber(string.format("%.3f", v.series * p.h0))) .. " mm at most."
+        if v.travel >= 0 and v.travel <= v.series * p.h0 then
+            r.force = v.parallel * spring.disc_force(p, v.travel / v.series, v.modulus)
+        else
+            r.note = "This stack can be pressed by " .. items.number(tonumber(string.format("%.3f", v.series * p.h0))) .. " mm at most."
         end
-        r.force = v.parallel * spring.disc_force(p, v.travel / v.series, v.modulus)
         r.at = 0.75 * p.h0 * v.series
         r.most = v.parallel * spring.disc_force(p, 0.75 * p.h0, v.modulus)
         return r
@@ -113,20 +116,25 @@ function spring.calculate(kind, v)
         r.solid = (n + ends[3]) * d
         if r.pitch < d * 1.0001 then return nil, "Pressed together these turns are " .. items.number(r.solid) .. " mm long: the spring must be longer." end
         r.travel = v.length - v.pressed
-        if not (r.travel >= 0 and v.pressed >= r.solid - 1e-9) then
-            return nil, "The working length is between " .. items.number(r.solid) .. " and " .. items.number(v.length) .. " mm."
+        r.solid_stress = stress(r.rate * (v.length - r.solid))
+        if r.travel >= 0 and v.pressed >= r.solid - 1e-9 then
+            r.force = r.rate * r.travel
+            r.stress = stress(r.force)
+        else
+            r.note = "No force: the working length is between " .. items.number(r.solid) .. " and " .. items.number(v.length) .. " mm."
         end
-        r.force = r.rate * r.travel
-        r.stress, r.solid_stress = stress(r.force), stress(r.rate * (v.length - r.solid))
-        if v.length / D > 4 then r.note = "Longer than 4 times its mean diameter: let it run in a tube or on a pin, or it may buckle." end
+        if r.force and v.length / D > 4 then r.note = "Longer than 4 times its mean diameter: let it run in a tube or on a pin, or it may buckle." end
     else
         r.total = n
         r.body = (n + 1) * d
         r.length = r.body + 2 * (D - d)
         r.travel = v.pressed - r.length
-        if r.travel < 0 then return nil, "The spring is " .. items.number(r.length) .. " mm long over its hooks: the working length must be more." end
-        r.force = v.initial + r.rate * r.travel
-        r.stress = stress(r.force)
+        if r.travel >= 0 then
+            r.force = v.initial + r.rate * r.travel
+            r.stress = stress(r.force)
+        else
+            r.note = "No force: the spring is " .. items.number(r.length) .. " mm long over its hooks, and the working length must be more."
+        end
     end
     return r
 end
@@ -320,7 +328,7 @@ function spring.rows(kind, v, r)
         add("Discs in parallel", f(v.parallel))
         add("Sets in series", f(v.series))
         add("Free length", f(r.length) .. " mm")
-        add("Force at " .. f(v.travel) .. " mm", f(r.force, 0) .. " N")
+        if r.force then add("Force at " .. f(v.travel) .. " mm", f(r.force, 0) .. " N") end
         add("Force at 3/4 of its travel, " .. f(r.at) .. " mm", f(r.most, 0) .. " N")
         return rows
     end
@@ -335,8 +343,10 @@ function spring.rows(kind, v, r)
         add("Bending stress", f(r.stress, 0) .. " N/mm2")
     else
         add("Rate", f(r.rate, 3) .. " N/mm")
-        add("Force at " .. f(v.pressed) .. " mm", f(r.force, 1) .. " N")
-        add("Shear stress at that force", f(r.stress, 0) .. " N/mm2")
+        if r.force then
+            add("Force at " .. f(v.pressed) .. " mm", f(r.force, 1) .. " N")
+            add("Shear stress at that force", f(r.stress, 0) .. " N/mm2")
+        end
         if kind == "Compression" then
             add("Solid length", f(r.solid) .. " mm")
             add("Shear stress when solid", f(r.solid_stress, 0) .. " N/mm2")
@@ -345,61 +355,76 @@ function spring.rows(kind, v, r)
     return rows
 end
 
+--- The spring's data in words, a line for each.
+function spring.words(kind, v, r)
+    local rows, lines = spring.rows(kind, v, r), {}
+    for i = kind == "Compression" and 5 or 4, #rows do lines[#lines + 1] = rows[i].WHAT .. ": " .. rows[i].VALUE:gsub("%%%%d", "°") .. "." end
+    lines[#lines + 1] = r.note
+    return table.concat(lines, "\n")
+end
+
 local last = {kind = "Compression", wire = 2, mean = 16, turns = 6, length = 40, pressed = 25, ends = "Ground", initial = 0,
               force = 500, leg = 20, disc = "A50", parallel = 1, series = 4, travel = 1, shear = 81500, elastic = 206000,
               view = "Side", material = "Spring steel", angle = 0, data = false, height = 2.5}
 
 function spring.command()
-    local kind = ask.choice("Spring", spring.KINDS, last.kind)
-    if not kind then return end
-    local fields = {}
-    local function number(key, label, default) fields[#fields + 1] = {key = key, label = label, type = "number", default = default or last[key]} end
-    if kind == "Disc" then
-        fields[1] = {key = "disc", label = "Series and diameter", type = "choice", choices = spring.disc_sizes(), default = last.disc}
-        number("parallel", "Discs in parallel")
-        number("series", "Sets in series")
-        number("travel", "Pressed by")
-        number("modulus", "Elastic modulus, N/mm2", last.elastic)
-    else
-        number("wire", "Wire diameter")
-        number("mean", "Mean coil diameter")
-        number("turns", "Active turns")
-        if kind == "Compression" then
-            number("length", "Free length")
-            number("pressed", "Working length")
-            fields[#fields + 1] = {key = "ends", label = "Ends", type = "choice", choices = {"Ground", "Closed", "Open"}, default = last.ends}
-        elseif kind == "Extension" then
-            local r = (last.turns + 1) * last.wire + 2 * (last.mean - last.wire)
-            number("pressed", "Working length over the hooks", last.kind == kind and last.pressed or r + 10)
-            number("initial", "Initial tension, N")
-        else
-            number("force", "Moment, N mm")
-            number("leg", "Leg length")
+    -- Each kind has its own values; the ones it shares with the last kind stay.
+    local function fields(v, key)
+        local kind, list = v.kind, {}
+        local function number(name, label, default, fresh)
+            list[#list + 1] = {key = name, label = label, type = "number", default = default or last[name], fresh = fresh}
         end
-        number("modulus", kind == "Torsion" and "Elastic modulus, N/mm2" or "Shear modulus, N/mm2", kind == "Torsion" and last.elastic or last.shear)
+        if kind == "Disc" then
+            list[1] = {key = "disc", label = "Series and diameter", type = "choice", choices = spring.disc_sizes(), default = last.disc}
+            number("parallel", "Discs in parallel")
+            number("series", "Sets in series")
+            number("travel", "Pressed by")
+            number("modulus", "Elastic modulus, N/mm2", last.elastic, key == "kind")
+        else
+            number("wire", "Wire diameter")
+            number("mean", "Mean coil diameter")
+            number("turns", "Active turns")
+            if kind == "Compression" then
+                number("length", "Free length")
+                number("pressed", "Working length", last.kind == kind and last.pressed or 0.7 * last.length, key == "kind")
+                list[#list + 1] = {key = "ends", label = "Ends", type = "choice", choices = {"Ground", "Closed", "Open"}, default = last.ends}
+            elseif kind == "Extension" then
+                local wire, mean, turns = v.wire or last.wire, v.mean or last.mean, v.turns or last.turns
+                number("pressed", "Working length over the hooks", last.kind == kind and last.pressed or (turns + 1) * wire + 2 * (mean - wire) + 10, key == "kind")
+                number("initial", "Initial tension, N")
+            else
+                number("force", "Moment, N mm")
+                number("leg", "Leg length")
+            end
+            number("modulus", kind == "Torsion" and "Elastic modulus, N/mm2" or "Shear modulus, N/mm2", kind == "Torsion" and last.elastic or last.shear,
+                   key == "kind")
+        end
+        list[#list + 1] = {key = "view", label = "View", type = "choice", choices = {"Side", "Section", "Simple"}, default = last.view}
+        list[#list + 1] = {key = "material", label = "Material", default = last.material}
+        number("angle", "Angle")
+        list[#list + 1] = {key = "data", label = "Data table", type = "check", default = last.data}
+        number("height", "Text height of the table")
+        return list
     end
-    fields[#fields + 1] = {key = "view", label = "View", type = "choice", choices = {"Side", "Section", "Simple"}, default = last.view}
-    fields[#fields + 1] = {key = "material", label = "Material", default = last.material}
-    number("angle", "Angle")
-    fields[#fields + 1] = {key = "data", label = "Data table", type = "check", default = last.data}
-    number("height", "Text height of the table")
-    local function drawing(values) return (spring.sketch(kind, values)):drawing("SPRING_" .. kind:upper(), {angle = math.rad(values.angle)}) end
-    local v = ask.form(kind .. " Spring", fields, drawing)
+    -- The spring, and what it does in words.
+    local function drawing(values)
+        local s, r = spring.sketch(values.kind, values)
+        return s:drawing("SPRING_" .. values.kind:upper(), {angle = math.rad(values.angle)}), spring.words(values.kind, values, r)
+    end
+    local v = session.form("Spring", {{key = "kind", label = "Spring", choices = spring.KINDS, default = last.kind}}, fields, drawing)
     if not v then return end
+    local kind = v.kind
     local r, why = spring.calculate(kind, v)
     if not r then cad.echo(why) return end
     for key, value in pairs(v) do last[key] = value end
-    last.kind = kind
     if kind == "Torsion" or kind == "Disc" then last.elastic = v.modulus else last.shear = v.modulus end
     local d = drawing(v)
     local at = ask.point("Specify the left end of the spring's axis", {preview = d})
     if not at then return end
     cad.place(d, at)
-    local rows = spring.rows(kind, v, r)
-    for i = kind == "Compression" and 5 or 4, #rows do cad.echo(rows[i].WHAT .. ": " .. rows[i].VALUE:gsub("%%%%d", "°") .. ".") end
-    if r.note then cad.echo(r.note) end
+    for line in spring.words(kind, v, r):gmatch("[^\n]+") do cad.echo(line) end
     if v.data then
-        local t = grid.draw(DATA, rows, v.height):drawing("SPRINGDATA")
+        local t = grid.draw(DATA, spring.rows(kind, v, r), v.height):drawing("SPRINGDATA")
         local corner = ask.point("Specify the upper left corner of the data table", {preview = t})
         if corner then cad.place(t, corner) end
     end

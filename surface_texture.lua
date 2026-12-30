@@ -12,6 +12,8 @@
 -- a, b: the requirements, c: how the surface is made, d: the lay, e: the machining allowance.
 -- For lettering of height h the bar is 1.4 h above the surface and the line on top 3 h above it.
 
+local session = require "session"
+
 local ROOT3 = math.sqrt(3) -- both legs stand at 60 degrees
 
 local ANY, REQUIRED, NOT_PERMITTED = "Any", "Required", "Forbidden"
@@ -81,7 +83,7 @@ local function symbol(v, turn, shift)
         if p.tag == "B" and p.x > first then name[#name] = name[#name] .. string.format("%.0f", p.x / h * 100) end
         values[p.tag] = p.text
     end
-    local block = table.concat(name, "_")
+    local block = session.add(d, parts, table.concat(name, "_"))
     d:block(block, parts, {0, 0})
     d:insert(block, shift or {0, 0}, {angle = turn or 0, attributes = values})
     return d
@@ -140,6 +142,7 @@ return function()
             cad.place(symbol(v, turn), at)
             return
         end
+        session.again()
         cad.echo("The values would be upside down. Point another way, or start again and choose a leader.")
     end
 end

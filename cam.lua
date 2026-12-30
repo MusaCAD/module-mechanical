@@ -136,6 +136,12 @@ end
 local last = {motion = "120:20, 60:0, 120:-20, 60:0", law = "Cycloidal", base = 60, roller = 16, bore = 20, turns = "Clockwise", material = "Steel 16MnCr5",
               diagram = true, width = 120, height = 2.5}
 
+local function words(v, r)
+    return string.format("Stroke %s mm, largest pressure angle %.1f degrees at %s.", n(r.stroke), r.pressure, n(r.pressure_at or 0)) ..
+               (r.note and "\n" .. r.note or "") ..
+               (v.law == "Linear" and "\nA linear motion starts and stops with a knock: use it only at low speed." or "")
+end
+
 function cam.command()
     local v = ask.form("Cam", {
         {key = "motion", label = "Motion, angle:rise", default = last.motion},
@@ -148,7 +154,10 @@ function cam.command()
         {key = "diagram", label = "Displacement diagram", type = "check", default = last.diagram},
         {key = "width", label = "Width of the diagram", type = "number", default = last.width},
         {key = "height", label = "Text height of the diagram", type = "number", default = last.height},
-    }, function(values) return (cam.sketch(values)):drawing("CAM") end)
+    }, function(values)
+        local s, r = cam.sketch(values)
+        return s:drawing("CAM"), words(values, r)
+    end)
     if not v then return end
     local r, why = cam.outline(v)
     if not r then cad.echo(why) return end
@@ -158,9 +167,7 @@ function cam.command()
     local at = ask.point("Specify the middle of the cam", {preview = d})
     if not at then return end
     cad.place(d, at)
-    cad.echo(string.format("Stroke %s mm, largest pressure angle %.1f degrees at %s.", n(r.stroke), r.pressure, n(r.pressure_at or 0)))
-    if r.note then cad.echo(r.note) end
-    if v.law == "Linear" then cad.echo("A linear motion starts and stops with a knock: use it only at low speed.") end
+    for line in words(v, r):gmatch("[^\n]+") do cad.echo(line) end
     if v.diagram then
         local t = cam.diagram(v, r):drawing("CAMDIAGRAM")
         local corner = ask.point("Specify the lower left corner of the diagram", {preview = t})

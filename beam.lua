@@ -231,6 +231,10 @@ function beam.sketch(v)
     return s, r
 end
 
+local function words(r)
+    return "Largest moment " .. short(r.M.M / 1000) .. " N m, stress " .. short(r.stress) .. " N/mm2, deflection " .. short(r.y.y) .. " mm."
+end
+
 local last = {length = 2000, left = "Pinned", right = "Pinned", more = "", loads = "5000@1000", section = "IPE100", own = false, modulus = 210000,
               width = 150, height = 2.5}
 
@@ -247,7 +251,10 @@ function beam.command()
         {key = "modulus", label = "Elastic modulus, N/mm2", type = "number", default = last.modulus},
         {key = "width", label = "Width of the diagrams", type = "number", default = last.width},
         {key = "height", label = "Text height", type = "number", default = last.height},
-    }, function(values) return (beam.sketch(values)):drawing("BEAM") end)
+    }, function(values)
+        local s, r = beam.sketch(values)
+        return s:drawing("BEAM"), words(r)
+    end)
     if not v then return end
     if not (v.modulus > 0) then cad.echo("The elastic modulus must be more than 0.") return end
     local ok, s, r = pcall(beam.sketch, v)
@@ -260,7 +267,7 @@ function beam.command()
     for i, p in ipairs(r.supports) do
         cad.echo("Support at " .. n(p[1]) .. " mm: " .. short(r.forces[i]) .. " N" .. (p.fixed and " and " .. short(r.moments[i] / 1000) .. " N m." or "."))
     end
-    cad.echo("Largest moment " .. short(r.M.M / 1000) .. " N m, stress " .. short(r.stress) .. " N/mm2, deflection " .. short(r.y.y) .. " mm.")
+    cad.echo(words(r))
 end
 
 return beam

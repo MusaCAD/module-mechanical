@@ -102,6 +102,11 @@ end
 
 local last = {d = 40, view = "Shaft", length = 50, hub = 80, material = "Steel C45"}
 
+local function words(v, k)
+    return "Shaft " .. items.number(v.d) .. ": key " .. items.number(k.b) .. " x " .. items.number(k.h) .. ", keyway in the shaft " ..
+               items.number(k.t1) .. " deep, in the hub " .. items.number(k.t2) .. " deep. Widths N9 in the shaft and JS9 in the hub, or P9 in both for a tight key."
+end
+
 function keyway.command()
     local v = ask.form("Key and Keyway", {
         {key = "d", label = "Shaft diameter", type = "number", default = last.d},
@@ -111,7 +116,8 @@ function keyway.command()
         {key = "material", label = "Key material", default = last.material},
         {key = "angle", label = "Angle", type = "number", default = 0},
     }, function(values)
-        return keyway.sketch(values):drawing("KEYWAY_" .. values.view:upper(), {angle = math.rad(values.angle)})
+        local s, k = keyway.sketch(values)
+        return s:drawing("KEYWAY_" .. values.view:upper(), {angle = math.rad(values.angle)}), words(values, k)
     end)
     if not v then return end
     local k, why = keyway.key(v.d)
@@ -125,8 +131,7 @@ function keyway.command()
     local at = ask.point(v.view == "Key" and "Specify the middle of the key" or "Specify the middle of the shaft", {preview = d})
     if not at then return end
     cad.place(d, at)
-    cad.echo("Shaft " .. items.number(v.d) .. ": key " .. items.number(k.b) .. " x " .. items.number(k.h) .. ", keyway in the shaft " ..
-                 items.number(k.t1) .. " deep, in the hub " .. items.number(k.t2) .. " deep. Widths N9 in the shaft and JS9 in the hub, or P9 in both for a tight key.")
+    cad.echo(words(v, k))
 end
 
 return keyway

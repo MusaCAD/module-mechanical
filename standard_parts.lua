@@ -7,6 +7,7 @@
 
 local items = require "items"
 local more = require "more_parts"
+local session = require "session"
 local sketch = require "sketch"
 
 local parts = {}
@@ -641,25 +642,30 @@ function parts.thickness(kind, size) return TABLE[kind][size][3] end
 for _, kind in ipairs(more.ORDER) do MATERIAL[kind] = more[kind].material end
 
 function parts.command()
-    local kind = ask.choice("Part", parts.KINDS, last.kind)
-    if not kind then return end
-    local sizes = parts.sizes(kind)
-    local size = last.size
-    if not TABLE[kind][size] then size = more[kind] and more[kind].start or kind == "Bearing" and "6204" or kind == "Circlip" and "20" or kind == "SplitPin" and "4" or (kind == "Pin" or kind == "DowelPin") and "6" or "M8" end
-    local fields = {
-        {key = "size", label = "Size", type = "choice", choices = sizes, default = size},
-    }
-    if parts.has_length(kind) then
-        fields[#fields + 1] = {key = "length", label = more[kind] and more[kind].label or "Length", type = "number", default = nearest_length(kind, size, last.length)}
+    local function fields(v, key)
+        local kind, list = v.kind, {}
+        local size = v.size or last.size
+        if not TABLE[kind][size] then size = more[kind] and more[kind].start or kind == "Bearing" and "6204" or kind == "Circlip" and "20" or kind == "SplitPin" and "4" or (kind == "Pin" or kind == "DowelPin") and "6" or "M8" end
+        list[1] = {key = "size", label = "Size", type = "choice", choices = parts.sizes(kind), default = size, remakes = parts.has_length(kind)}
+        if parts.has_length(kind) then
+            list[2] = {key = "length", label = more[kind] and more[kind].label or "Length", type = "number",
+                       default = nearest_length(kind, size, v.length or last.length), fresh = key == "kind" or key == "size"}
+        end
+        list[#list + 1] = {key = "view", label = "View", type = "choice", choices = {"Side", "Top"}, default = last.view}
+        list[#list + 1] = {key = "material", label = "Material", default = kind == last.kind and last.material or MATERIAL[kind], fresh = key == "kind"}
+        list[#list + 1] = {key = "angle", label = "Angle", type = "number", default = last.angle}
+        return list
     end
-    fields[#fields + 1] = {key = "view", label = "View", type = "choice", choices = {"Side", "Top"}, default = last.view}
-    fields[#fields + 1] = {key = "material", label = "Material", default = kind == last.kind and last.material or MATERIAL[kind]}
-    fields[#fields + 1] = {key = "angle", label = "Angle", type = "number", default = last.angle}
-    local v = ask.form(STANDARD[kind] .. " " .. NAME[kind], fields, function(values)
+    local v = session.form("Standard Part", {{key = "kind", label = "Part", choices = parts.KINDS, default = last.kind}}, fields, function(values)
+        local kind = values.kind
+        local why = parts.check(kind, values.size, values.length)
+        if why then error(why, 0) end
         return parts.sketch(kind, values.size, values.length, values.view, values.material)
-            :drawing(parts.prefix(kind, values.size, values.length, values.view), {angle = math.rad(values.angle)})
+            :drawing(parts.prefix(kind, values.size, values.length, values.view), {angle = math.rad(values.angle)}),
+            parts.name(kind, values.size, values.length) .. "\n" .. STANDARD[kind] .. " - " .. parts.size_text(kind, values.size, values.length)
     end)
     if not v then return end
+    local kind = v.kind
     local why = parts.check(kind, v.size, v.length)
     if why then cad.echo(why) return end
     last = {kind = kind, size = v.size, length = v.length or last.length, view = v.view, material = v.material, angle = v.angle}

@@ -96,9 +96,16 @@ end
 
 local last = {belt = "A", pitch = 125, grooves = 2, view = "Section", bore = 24, hub = 55, hub_length = 40, web = 0, material = "Cast iron", angle = 0}
 
+local function words(g, name)
+    return string.format("%s: outside diameter %s, face width %s, groove %s degrees, %.2f wide at the top and %s deep.", name, n(g.outside), n(g.width),
+                         n(g.angle), g.top, n(g.above + g.below)) ..
+               (g.d < g.least and "\nBelts of section " .. g.belt .. " last longer on a pitch diameter of " .. n(g.least) .. " or more." or "")
+end
+
 function pulley.command()
     local function drawing(values)
-        return (pulley.sketch(values)):drawing("PULLEY_" .. values.belt .. "_" .. n(values.pitch) .. "_" .. values.view:upper(), {angle = math.rad(values.angle)})
+        local s, g, name = pulley.sketch(values)
+        return s:drawing("PULLEY_" .. values.belt .. "_" .. n(values.pitch) .. "_" .. values.view:upper(), {angle = math.rad(values.angle)}), words(g, name)
     end
     local v = ask.form("V-Belt Pulley", {
         {key = "belt", label = "Belt section", type = "choice", choices = pulley.BELTS, default = last.belt},
@@ -120,9 +127,7 @@ function pulley.command()
     local at = ask.point("Specify the middle of the pulley", {preview = d})
     if not at then return end
     cad.place(d, at)
-    cad.echo(string.format("%s: outside diameter %s, face width %s, groove %s degrees, %.2f wide at the top and %s deep.", name, n(g.outside), n(g.width),
-                           n(g.angle), g.top, n(g.above + g.below)))
-    if g.d < g.least then cad.echo("Belts of section " .. g.belt .. " last longer on a pitch diameter of " .. n(g.least) .. " or more.") end
+    for line in words(g, name):gmatch("[^\n]+") do cad.echo(line) end
 end
 
 return pulley

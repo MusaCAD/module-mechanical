@@ -9,6 +9,10 @@ version of the module; new ones can be added.
 
 Find the blocks by the beginning of their name. What follows it is the size, and can change.
 
+Most blocks also have the hidden attribute `MECHFORM`. It holds the answers the block was drawn with, for
+`MECHEDIT`. Its form can change, so read the other tags instead. A program that changes a block and not
+this value may find its change undone by the next `MECHEDIT`.
+
 ## Balloon: `BALLOON_*`
 
 | Tag | Shown | Value |

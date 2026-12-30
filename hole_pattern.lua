@@ -6,6 +6,7 @@
 
 local holes = require "holes"
 local items = require "items"
+local session = require "session"
 local sketch = require "sketch"
 
 local KINDS = {"Plain", "Clearance", "Tapped", "Counterbore", "Countersink"}
@@ -61,48 +62,48 @@ local function drawing(v)
 end
 
 return function()
-    local pattern = ask.choice("Pattern", {"Circle", "Grid"}, last.pattern)
-    if not pattern then return end
-    local kind = ask.choice("Holes", KINDS, last.kind)
-    if not kind then return end
-    local fields = {}
-    if kind == "Plain" then
-        fields[1] = {key = "diameter", label = "Diameter", type = "number", default = last.diameter}
-    else
-        local sizes, known = holes.sizes(kind), false
-        for _, size in ipairs(sizes) do known = known or size == last.size end
-        fields[1] = {key = "size", label = "Thread", type = "choice", choices = sizes, default = known and last.size or "M8"}
-    end
-    if pattern == "Circle" then
-        for _, f in ipairs({{"circle", "Pitch circle diameter"}, {"count", "Number of holes"}, {"start", "Angle of the first hole"}, {"fill", "Angle to fill"}}) do
-            fields[#fields + 1] = {key = f[1], label = f[2], type = "number", default = last[f[1]]}
+    local function fields(v)
+        local list = {}
+        if v.kind == "Plain" then
+            list[1] = {key = "diameter", label = "Diameter", type = "number", default = last.diameter}
+        else
+            local sizes, known = holes.sizes(v.kind), false
+            for _, size in ipairs(sizes) do known = known or size == last.size end
+            list[1] = {key = "size", label = "Thread", type = "choice", choices = sizes, default = known and last.size or "M8"}
         end
-    else
-        for _, f in ipairs({{"columns", "Columns"}, {"rows", "Rows"}, {"dx", "Between columns"}, {"dy", "Between rows"}}) do
-            fields[#fields + 1] = {key = f[1], label = f[2], type = "number", default = last[f[1]]}
+        if v.pattern == "Circle" then
+            for _, f in ipairs({{"circle", "Pitch circle diameter"}, {"count", "Number of holes"}, {"start", "Angle of the first hole"}, {"fill", "Angle to fill"}}) do
+                list[#list + 1] = {key = f[1], label = f[2], type = "number", default = last[f[1]]}
+            end
+        else
+            for _, f in ipairs({{"columns", "Columns"}, {"rows", "Rows"}, {"dx", "Between columns"}, {"dy", "Between rows"}}) do
+                list[#list + 1] = {key = f[1], label = f[2], type = "number", default = last[f[1]]}
+            end
+            list[#list + 1] = {key = "frame", label = "Only round the edge", type = "check", default = last.frame}
+            list[#list + 1] = {key = "angle", label = "Angle", type = "number", default = last.angle}
         end
-        fields[#fields + 1] = {key = "frame", label = "Only round the edge", type = "check", default = last.frame}
-        fields[#fields + 1] = {key = "angle", label = "Angle", type = "number", default = last.angle}
+        return list
     end
-    local function complete(values)
-        local v = {pattern = pattern, kind = kind}
-        for key, value in pairs(values) do v[key] = value end
-        return v
+    local function words(v, count, across)
+        local list, nearest = places(v), math.huge
+        for i = 1, #list do
+            for j = i + 1, #list do nearest = math.min(nearest, math.sqrt((list[i][1] - list[j][1]) ^ 2 + (list[i][2] - list[j][2]) ^ 2)) end
+        end
+        return count .. (count == 1 and " hole." or " holes.") ..
+                   (nearest < math.huge and " The nearest two are " .. string.format("%.2f", nearest) .. " apart" ..
+                        (nearest <= across and ", so they run into each other." or ".") or "")
     end
-    local values = ask.form("Hole Pattern", fields, function(form) return (drawing(complete(form))) end)
-    if not values then return end
-    local v = complete(values)
+    local v = session.form("Hole Pattern", {{key = "pattern", label = "Pattern", choices = {"Circle", "Grid"}, default = last.pattern},
+                                            {key = "kind", label = "Holes", choices = KINDS, default = last.kind}}, fields, function(values)
+        local d, count, across = drawing(values)
+        return d, words(values, count, across)
+    end)
+    if not v then return end
     local ok, d, count, across = pcall(drawing, v)
     if not ok then cad.echo(d) return end
     for key, value in pairs(v) do last[key] = value end
     local at = ask.point("Specify the middle of the pattern", {preview = d})
     if not at then return end
     cad.place(d, at)
-    local list, nearest = places(v), math.huge
-    for i = 1, #list do
-        for j = i + 1, #list do nearest = math.min(nearest, math.sqrt((list[i][1] - list[j][1]) ^ 2 + (list[i][2] - list[j][2]) ^ 2)) end
-    end
-    cad.echo(count .. (count == 1 and " hole." or " holes.") ..
-                 (nearest < math.huge and " The nearest two are " .. string.format("%.2f", nearest) .. " apart" ..
-                      (nearest <= across and ", so they run into each other." or ".") or ""))
+    cad.echo(words(v, count, across))
 end

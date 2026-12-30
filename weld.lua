@@ -12,6 +12,7 @@
 -- other side above it. Lengths here are for lettering of height 1, scaled as they are drawn.
 
 local items = require "items"
+local session = require "session"
 
 local plain = items.plain
 local NONE = "None"
@@ -228,6 +229,7 @@ local function symbol(v, way, at)
                                shape(other), first * 100, after * 100, long * 100, v.around and "_O" or "", v.site and "_F" or "",
                                tail ~= "" and "_T" or "")
     if both_same then name = name .. "_S" end
+    name = session.add(d, parts, name)
     d:block(name, parts, {0, 0})
     d:insert(name, at or {0, 0}, {attributes = values})
     return d

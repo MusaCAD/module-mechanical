@@ -7,6 +7,7 @@
 
 local grid = require "grid"
 local items = require "items"
+local session = require "session"
 local sketch = require "sketch"
 
 local gear = {}
@@ -114,9 +115,9 @@ end
 
 -- A gear with inside teeth: the spaces between them have the shape of outside teeth.
 local function internal(v)
-    local why = gear.check_inside(v.m, v.z, v.angle, v.x)
+    local why = gear.check_inside(v.m, v.z, v.pressure, v.x)
     if why then error(why, 0) end
-    local g = gear.sizes(v.m, v.z, v.angle, v.x, true)
+    local g = gear.sizes(v.m, v.z, v.pressure, v.x, true)
     local outside = v.rim > 0 and v.rim or g.df + 6 * v.m
     if outside <= g.df + v.m then error("The ring must be wider than its teeth are deep: more than " .. items.number(g.df + v.m), 0) end
     local s, ro, r = sketch.new(), outside / 2, g.d / 2
@@ -149,11 +150,11 @@ end
 
 -- A rack, its pitch line on y = 0 from x = 0, with whole teeth.
 local function rack(v)
-    local why = gear.check(v.m, 30, v.angle, 0)
+    local why = gear.check(v.m, 30, v.pressure, 0)
     if why then error(why, 0) end
     if not (v.z >= 1 and v.z <= 400 and v.z == math.floor(v.z)) then error("A rack has from 1 to 400 teeth.", 0) end
-    local m, pitch, lean = v.m, math.pi * v.m, math.tan(math.rad(v.angle))
-    local g = {m = m, z = v.z, angle = v.angle, x = 0, rack = true, length = v.z * pitch}
+    local m, pitch, lean = v.m, math.pi * v.m, math.tan(math.rad(v.pressure))
+    local g = {m = m, z = v.z, angle = v.pressure, x = 0, rack = true, length = v.z * pitch}
     local s, foot, back = sketch.new(), -1.25 * m, -(v.rim > 0 and v.rim or 5 * m)
     if back >= foot - 0.5 * m then error("The rack must be thicker below its pitch line than its teeth are deep: more than " .. items.number(1.75 * m), 0) end
     if v.view == "Side" then
@@ -184,13 +185,13 @@ local function rack(v)
     return s, g
 end
 
---- The gear as a sketch about its axis: v has m, z, angle, x, width, bore, view, and for the other
+--- The gear as a sketch about its axis: v has m, z, pressure, x, width, bore, view, and for the other
 --- types `type` and the outside diameter of the ring or the thickness of the rack, `rim`.
 function gear.sketch(v)
     if v.type == "Internal" then return internal(v) elseif v.type == "Rack" then return rack(v) end
-    local why = gear.check(v.m, v.z, v.angle, v.x)
+    local why = gear.check(v.m, v.z, v.pressure, v.x)
     if why then error(why, 0) end
-    local g = gear.sizes(v.m, v.z, v.angle, v.x)
+    local g = gear.sizes(v.m, v.z, v.pressure, v.x)
     local s = sketch.new()
     local ra, r = g.da / 2, g.d / 2
     if v.view == "Front" then
@@ -250,33 +251,57 @@ function gear.table(g, height)
     return grid.draw({{tag = "WHAT", heading = heading}, {tag = "SIGN", heading = ""}, {tag = "VALUE", heading = ""}}, rows, height)
 end
 
-local last = {m = 2, z = 30, angle = 20, x = 0, width = 20, bore = 20, view = "Front", material = "Steel 42CrMo4", data = true, height = 2.5,
+local last = {m = 2, z = 30, pressure = 20, x = 0, width = 20, bore = 20, view = "Front", material = "Steel 42CrMo4", data = true, height = 2.5,
               type = "External", rim = 0}
 
 function gear.command()
-    local v = ask.form("Spur Gear", {
-        {key = "m", label = "Module", type = "number", default = last.m},
-        {key = "z", label = "Number of teeth", type = "number", default = last.z},
-        {key = "angle", label = "Pressure angle", type = "number", default = last.angle},
-        {key = "x", label = "Profile shift", type = "number", default = last.x},
-        {key = "width", label = "Face width", type = "number", default = last.width},
-        {key = "bore", label = "Bore, 0 for none", type = "number", default = last.bore},
-        {key = "view", label = "View", type = "choice", choices = {"Front", "Simple", "Side"}, default = last.view},
-        {key = "material", label = "Material", default = last.material},
-        {key = "data", label = "Data table", type = "check", default = last.data},
-        {key = "height", label = "Text height of the table", type = "number", default = last.height},
-        {key = "type", label = "Teeth", type = "choice", choices = gear.TYPES, default = last.type},
-        {key = "rim", label = "Outside of the ring, or thickness of the rack", type = "number", default = last.rim},
-    }, function(values) return gear.sketch(values):drawing("GEAR") end)
+    local function fields(v)
+        local list = {
+            {key = "m", label = "Module", type = "number", default = last.m},
+            {key = "z", label = "Number of teeth", type = "number", default = last.z},
+            {key = "pressure", label = "Pressure angle", type = "number", default = last.pressure},
+            {key = "x", label = "Profile shift", type = "number", default = last.x},
+            {key = "width", label = "Face width", type = "number", default = last.width},
+            {key = "bore", label = "Bore, 0 for none", type = "number", default = last.bore},
+            {key = "view", label = "View", type = "choice", choices = {"Front", "Simple", "Side"}, default = last.view},
+            {key = "material", label = "Material", default = last.material},
+            {key = "data", label = "Data table", type = "check", default = last.data},
+            {key = "height", label = "Text height of the table", type = "number", default = last.height},
+        }
+        if v.type ~= "External" then
+            table.insert(list, 7, {key = "rim", label = v.type == "Rack" and "Thickness of the rack" or "Outside of the ring", type = "number", default = last.rim})
+        end
+        return list
+    end
+    local function words(g)
+        if g.rack then
+            return "The teeth are " .. string.format("%.3f", g.length) .. " mm long, " .. string.format("%.3f", math.pi * g.m) .. " from one to the next."
+        elseif g.inside then
+            return string.format("Pitch diameter %.3f, tip %.3f, root %.3f.", g.d, g.da, g.df)
+        end
+        return "Pitch diameter " .. string.format("%.3f", g.d) .. ", tip " .. string.format("%.3f", g.da) .. ", span over " .. g.k .. " teeth " ..
+                   string.format("%.3f", g.wk) .. "."
+    end
+    -- Why the gear cannot be made, or a note on it.
+    local function check(v)
+        if v.type == "External" then return gear.check(v.m, v.z, v.pressure, v.x) end
+        if v.type == "Internal" then return gear.check_inside(v.m, v.z, v.pressure, v.x) end
+    end
+    local v = session.form("Spur Gear", {{key = "type", label = "Teeth", choices = gear.TYPES, default = last.type}}, fields, function(values)
+        values.rim = values.rim or 0
+        local why, note = check(values)
+        if why then error(why, 0) end
+        local s, g = gear.sketch(values)
+        return s:drawing("GEAR"), words(g) .. (note and "\n" .. note or "")
+    end)
     if not v then return end
-    local why, note
-    if v.type == "External" then why, note = gear.check(v.m, v.z, v.angle, v.x)
-    elseif v.type == "Internal" then why, note = gear.check_inside(v.m, v.z, v.angle, v.x) end
+    v.rim = v.rim or 0
+    local why, note = check(v)
     if why then cad.echo(why) return end
     if v.type ~= "External" then
         local ok, message = pcall(gear.sketch, v)
         if not ok then cad.echo(message) return end
-    elseif v.bore < 0 or v.bore >= gear.sizes(v.m, v.z, v.angle, v.x).df - 2 * v.m then
+    elseif v.bore < 0 or v.bore >= gear.sizes(v.m, v.z, v.pressure, v.x).df - 2 * v.m then
         cad.echo("The bore must leave a rim under the teeth.")
         return
     end
@@ -287,11 +312,7 @@ function gear.command()
     if not at then return end
     cad.place(d, at)
     if note then cad.echo(note) end
-    if g.rack then cad.echo("The teeth are " .. string.format("%.3f", g.length) .. " mm long, " .. string.format("%.3f", math.pi * g.m) .. " from one to the next.")
-    elseif g.inside then
-        cad.echo(string.format("Pitch diameter %.3f, tip %.3f, root %.3f.", g.d, g.da, g.df))
-    else cad.echo("Pitch diameter " .. string.format("%.3f", g.d) .. ", tip " .. string.format("%.3f", g.da) .. ", span over " .. g.k ..
-                 " teeth " .. string.format("%.3f", g.wk) .. ".") end
+    cad.echo(words(g))
     if v.data then
         local t = gear.table(g, v.height):drawing("GEARDATA")
         local corner = ask.point("Specify the upper left corner of the data table", {preview = t})

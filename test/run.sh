@@ -165,4 +165,24 @@ said "Equivalent load 2 kN, life 256 million turns, 2845 hours."
 draw fluid
 for text in "FLUID_VALVE43_" "FLUID_PUMP_" "FLUID_CYLINDERDOUBLE_" "FLUID_TANK_"; do has "$text"; done
 row LABEL 1V1
+# Turned, moved and then changed: the bolt keeps its place and angle, and its balloon the item.
+draw edit
+said "Hexagon head bolt M10 x 50, ISO 4014."
+said "Rate: 4.974 N/mm."
+said "Nothing of this module is there."
+row NAME "Hexagon head bolt M10 x 50"
+row VALUE_3 8
+placed() { # how often a block is placed
+    tr -d '\r' < "$work/result.dxf" | awk -v name="$1" '
+        NR % 2 { code = $1; next } code == 0 { insert = $0 == "INSERT" } insert && code == 2 && index($0, name) == 1 { n++ }
+        END { print n + 0 }'
+}
+for block in PART_ISO4014_M10x50_Side_ SPRING_COMPRESSION_ SPRINGDATA_ BALLOON_; do
+    [ "$(placed "$block")" = 1 ] || { echo "$block is there $(placed "$block") times"; exit 1; }
+done
+[ "$(placed PART_ISO4014_M8x40_Side_)" = 0 ] || { echo "the old bolt is still there"; exit 1; }
+tr -d '\r' < "$work/result.dxf" | awk '
+    NR % 2 { code = $1; next } code == 0 { bolt = 0 } code == 2 { bolt = index($0, "PART_ISO4014_M10x50_Side_") == 1 }
+    bolt && code == 10 && $0 == 200 { there = 1 } bolt && code == 50 && $0 == 90 { turned = 1 } END { exit !(there && turned) }' ||
+    { echo "the bolt did not keep its place and angle"; exit 1; }
 echo ok

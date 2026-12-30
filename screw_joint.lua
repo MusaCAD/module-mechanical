@@ -7,6 +7,7 @@
 
 local holes = require "holes"
 local items = require "items"
+local session = require "session"
 local parts = require "standard_parts"
 local sketch = require "sketch"
 local n = items.number
@@ -111,29 +112,34 @@ local function joint(kind, v)
 end
 
 return function()
-    local kind = ask.choice("Joint", KINDS, last.kind)
-    if not kind then return end
-    local sizes, size = sizes_of(kind), nil
-    for _, known in ipairs(sizes) do if known == last.size then size = known end end
-    local fields = {
-        {key = "size", label = "Thread", type = "choice", choices = sizes, default = size or "M10"},
-        {key = "first", label = "Thickness of the first plate", type = "number", default = last.first},
-        {key = "second", label = "Thickness of the second plate", type = "number", default = last.second},
-    }
-    if kind ~= "Sunk" and kind ~= "Countersunk" then fields[#fields + 1] = {key = "washers", label = "Washers", type = "check", default = last.washers} end
-    if kind ~= "Bolt" then fields[#fields + 1] = {key = "blind", label = "Tapped hole ends in the plate", type = "check", default = last.blind} end
-    fields[#fields + 1] = {key = "material", label = "Material of the screw", default = last.material}
-    fields[#fields + 1] = {key = "angle", label = "Angle, -90 for a screw from above", type = "number", default = last.angle}
-    local v = ask.form("Screw Joint", fields, function(values) return (joint(kind, values)) end)
+    local function fields(v)
+        local kind = v.kind
+        local list = {
+            {key = "size", label = "Thread", type = "choice", choices = sizes_of(kind), default = "M10"},
+            {key = "first", label = "Thickness of the first plate", type = "number", default = last.first},
+            {key = "second", label = "Thickness of the second plate", type = "number", default = last.second},
+        }
+        for _, known in ipairs(list[1].choices) do if known == last.size then list[1].default = known end end
+        if kind ~= "Sunk" and kind ~= "Countersunk" then list[#list + 1] = {key = "washers", label = "Washers", type = "check", default = last.washers} end
+        if kind ~= "Bolt" then list[#list + 1] = {key = "blind", label = "Tapped hole ends in the plate", type = "check", default = last.blind} end
+        list[#list + 1] = {key = "material", label = "Material of the screw", default = last.material}
+        list[#list + 1] = {key = "angle", label = "Angle, -90 for a screw from above", type = "number", default = last.angle}
+        return list
+    end
+    local function words(v, length, tip, both, note)
+        return parts.name(WHAT[v.kind], v.size, length) .. (v.kind == "Bolt" and ", " .. n(tip - both) .. " mm out of the second plate."
+                                                               or ", " .. n(tip - v.first) .. " mm into the second plate.") .. (note and "\n" .. note or "")
+    end
+    local v = session.form("Screw Joint", {{key = "kind", label = "Joint", choices = KINDS, default = last.kind}}, fields, function(values)
+        local d, length, tip, both, note = joint(values.kind, values)
+        return d, words(values, length, tip, both, note)
+    end)
     if not v then return end
-    local ok, d, length, tip, both, note = pcall(joint, kind, v)
+    local ok, d, length, tip, both, note = pcall(joint, v.kind, v)
     if not ok then cad.echo(d) return end
     for key, value in pairs(v) do last[key] = value end
-    last.kind = kind
     local at = ask.point("Specify the axis at the face of the first plate", {preview = d})
     if not at then return end
     cad.place(d, at)
-    cad.echo(parts.name(WHAT[kind], v.size, length) .. (kind == "Bolt" and ", " .. n(tip - both) .. " mm out of the second plate."
-                 or ", " .. n(tip - v.first) .. " mm into the second plate."))
-    if note then cad.echo(note) end
+    for line in words(v, length, tip, both, note):gmatch("[^\n]+") do cad.echo(line) end
 end

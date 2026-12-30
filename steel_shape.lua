@@ -6,6 +6,7 @@
 -- calculated from the outline as it is drawn.
 
 local items = require "items"
+local session = require "session"
 local sketch = require "sketch"
 local n = items.number
 
@@ -255,35 +256,39 @@ end
 local last = {family = "IPE", view = "Section", length = 1000, material = "S235JR", angle = 0, sizes = {}}
 
 function steel.command()
-    local family = ask.choice("Shape", steel.FAMILIES, last.family)
-    if not family then return end
-    local sizes = steel.sizes(family)
-    local field = sizes and {key = "size", label = "Size", type = "choice", choices = sizes, default = last.sizes[family] or family .. "200"}
-        or {key = "size", label = TYPED[family][1], default = last.sizes[family] or TYPED[family][2]}
-    local function drawing(values)
-        local s, _, name = steel.sketch(family, values)
-        return s:drawing("PART_" .. name:gsub("[^%w.]", "") .. "_" .. values.view, {angle = math.rad(values.angle)})
+    local function fields(v, key)
+        local family = v.family
+        local sizes = steel.sizes(family)
+        return {
+            sizes and {key = "size", label = "Size", type = "choice", choices = sizes, default = last.sizes[family] or family .. "200"}
+                or {key = "size", label = TYPED[family][1], default = last.sizes[family] or TYPED[family][2], fresh = key == "family"},
+            {key = "view", label = "View", type = "choice", choices = {"Section", "Front", "Top"}, default = last.view},
+            {key = "length", label = "Length", type = "number", default = last.length},
+            {key = "material", label = "Material", default = last.material},
+            {key = "angle", label = "Angle", type = "number", default = last.angle},
+        }
     end
-    local v = ask.form("Steel Shape", {
-        field,
-        {key = "view", label = "View", type = "choice", choices = {"Section", "Front", "Top"}, default = last.view},
-        {key = "length", label = "Length", type = "number", default = last.length},
-        {key = "material", label = "Material", default = last.material},
-        {key = "angle", label = "Angle", type = "number", default = last.angle},
-    }, drawing)
+    local function words(v, p, name)
+        return string.format("%s: area %.4g cm2, %.4g kg/m, %.4g kg for this length, Ix %.4g cm4, Iy %.4g cm4.", name, p.area / 100, p.mass,
+                             p.mass * v.length / 1000, p.Ix / 1e4, p.Iy / 1e4)
+    end
+    local function drawing(values)
+        local s, p, name = steel.sketch(values.family, values)
+        return s:drawing("PART_" .. name:gsub("[^%w.]", "") .. "_" .. values.view, {angle = math.rad(values.angle)}), words(values, p, name)
+    end
+    local v = session.form("Steel Shape", {{key = "family", label = "Shape", choices = steel.FAMILIES, default = last.family}}, fields, drawing)
     if not v then return end
+    local family = v.family
     local m, why = steel.measures(family, v.size)
     if not m then cad.echo(why) return end
     if not (v.length > 0) then cad.echo("The length must be more than 0.") return end
     last.sizes[family] = v.size
     last.family, last.view, last.length, last.material, last.angle = family, v.view, v.length, v.material, v.angle
-    local d = drawing(v)
+    local d, said = drawing(v)
     local at = ask.point("Specify the insertion point", {preview = d})
     if not at then return end
     cad.place(d, at)
-    local _, p, name = steel.sketch(family, v)
-    cad.echo(string.format("%s: area %.4g cm2, %.4g kg/m, %.4g kg for this length, Ix %.4g cm4, Iy %.4g cm4.", name, p.area / 100, p.mass,
-                           p.mass * v.length / 1000, p.Ix / 1e4, p.Iy / 1e4))
+    cad.echo(said)
 end
 
 return steel

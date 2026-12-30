@@ -8,26 +8,20 @@ local frame = require "frame"
 local gear = require "gear"
 local holes = require "holes"
 local keyway = require "keyway"
+local session = require "session"
 local shaft = require "shaft"
 local parts = require "standard_parts"
 local tables = require "tolerance_tables"
 
-return {
+-- What these draw can be changed later with MECHEDIT.
+local lasting = {
     SURFTEXTURE = require "surface_texture",
-    BALLOON = balloon.command,
-    PARTSLIST = require "parts_list",
     WELDSYMBOL = require "weld",
-    FITTOLERANCE = fit.command,
-    FITSLIST = tables.fits_list,
-    TOLERANCECHART = tables.chart,
-    GENERALTOLERANCE = tables.general,
     STANDARDPART = parts.command,
     SCREWHOLE = holes.command,
-    HOLECHART = holes.chart,
     KEYWAY = keyway.command,
     SHAFT = shaft.command,
     SPURGEAR = gear.command,
-    DRAWINGFRAME = frame.command,
     DATUMTARGET = require "datum_target",
     SECTIONLINE = require "section_line",
     EDGESYMBOL = require "edge_symbol",
@@ -36,16 +30,9 @@ return {
     CHAMFERNOTE = require "chamfer_note",
     WELDBEAD = require "weld_bead",
     PROJECTIONSYMBOL = require "projection".command,
-    REVISIONLIST = require "revisions",
-    DETAILVIEW = require "detail",
     SHAFTBREAK = require "shaft_break",
-    SYMMETRYLINE = require "symmetry",
-    HIDEBEHIND = require "hide_behind",
     HOLENOTE = require "hole_note".command,
     HOLEPATTERN = require "hole_pattern",
-    BALLOONALL = tools.every,
-    BALLOONALIGN = tools.align,
-    BALLOONNUMBER = tools.number,
     SPROCKET = require "sprocket".command,
     BELTPULLEY = require "pulley".command,
     SPRING = require "spring".command,
@@ -56,3 +43,26 @@ return {
     BEARINGLIFE = require "bearing_life".command,
     FLUIDSYMBOL = require "fluid".command,
 }
+-- These read the drawing, or keep their values in attributes that can be edited.
+local others = {
+    BALLOON = balloon.command,
+    PARTSLIST = require "parts_list",
+    FITTOLERANCE = fit.command,
+    FITSLIST = tables.fits_list,
+    TOLERANCECHART = tables.chart,
+    GENERALTOLERANCE = tables.general,
+    HOLECHART = holes.chart,
+    DRAWINGFRAME = frame.command,
+    REVISIONLIST = require "revisions",
+    DETAILVIEW = require "detail",
+    SYMMETRYLINE = require "symmetry",
+    HIDEBEHIND = require "hide_behind",
+    BALLOONALL = tools.every,
+    BALLOONALIGN = tools.align,
+    BALLOONNUMBER = tools.number,
+}
+
+local commands = {MECHEDIT = session.edit}
+for name, command in pairs(lasting) do commands[name] = session.command(name, command) end
+for name, command in pairs(others) do commands[name] = session.other(command) end
+return commands
