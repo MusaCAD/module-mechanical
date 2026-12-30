@@ -7,9 +7,9 @@
 > because that version has no modules. Until the next release, use a nightly: Musa CAD
 > [built from source](https://wiki.musacad.org/developer/building/) from its `main` branch.
 
-Tolerances and fits, standard parts, holes, keys, shafts and gears, surface texture and weld symbols,
-balloons and a parts list for mechanical drawings, as a module for [Musa CAD](https://musacad.org). It
-is written for Module API 1.0. Contributions are welcome.
+Tolerances and fits, standard parts, steel shapes, holes, shafts, gears, springs, symbols, views, small
+calculations, balloons and a parts list for mechanical drawings, as a module for
+[Musa CAD](https://musacad.org). It is written for Module API 1.0. Contributions are welcome.
 
 ## Commands
 

@@ -1,12 +1,12 @@
 {
   "id": "mechanical",
   "name": "Mechanical",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "api": "1.0",
   "capabilities": ["draw", "read", "erase"],
   "license": "LGPL-3.0-or-later",
   "author": "Pranay Kiran",
-  "description": "Tolerances and fits, standard parts, holes, keys, shafts and gears, surface texture and weld symbols, datum targets, section lines, balloons, a parts list and drawing frames for mechanical drawings.",
+  "description": "Tolerances and fits, standard parts, steel shapes, holes, shafts, gears, chain wheels, pulleys, springs and cams, surface texture, weld, edge and fluid power symbols, detail and section views, beam and bearing calculations, balloons, a parts list and drawing frames for mechanical drawings.",
   "homepage": "https://github.com/MusaCAD/module-mechanical",
   "commands": [
     {"name": "SURFTEXTURE", "alias": "STX", "description": "Marks a surface with its surface texture symbol and values.", "icon": "icons/surface-texture.svg"},
