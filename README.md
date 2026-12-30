@@ -177,6 +177,18 @@ it may stay, or it must not. It can also draw the hole in section.
 `WELDBEAD` (`WBD`) draws a weld as it looks: its ripples along a line, in one run or in lengths with gaps, or
 its filled end in section.
 
+### Calculations
+
+`BEAMCALC` (`BMC`) works out a straight beam with any supports, point loads and spread loads:
+`5000@1000` is 5000 N at 1000 mm, `2@0-1000` is 2 N/mm from the start to 1000 mm. The section is a steel
+shape such as `IPE100`, or its values as `I171W34.2`. It draws the shear, moment and deflection and gives the
+reactions and the bending stress.
+
+`BEARINGLIFE` (`BLF`) works out the life of a rolling bearing from its load ratings, loads and speed as in
+ISO 281, and the rating it needs for the hours you want.
+
+Both are an aid while you draw. Check a design that matters by other means too.
+
 ### Balloons and the parts list
 
 `BALLOON` (`BLN`) numbers a part: pick the part, then the place of the balloon, and fill in the item
@@ -230,6 +242,8 @@ for disc springs; for disc springs they agree with the loads in the tables to ab
 The areas and masses of steel shapes are calculated from the outline as drawn. IPE, HEA and HEB agree with
 IS 12778 to 0.6%, the others with their standards to about 1%. IPE 80 and 500 and HEB 280 were not in
 the tables I could read.
+
+The factors in `BEARINGLIFE` are those of ISO 281 for normal clearance. It leaves out lubrication and dirt.
 
 ## Installing
 

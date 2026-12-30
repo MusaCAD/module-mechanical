@@ -41,7 +41,8 @@ local OWN = {"^balloon_", "^partslist_", "^surftexture_", "^weld_", "^fit_", "^f
 
 -- These names could be a part of somebody's own too, so the checksum at the end has to be there.
 local OWN_WITH_SUM = {"edge", "taper", "centerhole", "chamfer", "weldbead", "projection", "revisionlist", "revision", "detail",
-                      "shaftbreak", "symmetry", "holenote", "pitchcircle", "springdata", "sprocketdata", "camdiagram", "screwjoint"}
+                      "shaftbreak", "symmetry", "holenote", "pitchcircle", "springdata", "sprocketdata", "camdiagram", "screwjoint",
+                      "beam", "bearinglife"}
 
 --- Whether a block can be a part: it has a name, and is not a symbol of this module.
 function items.is_part(block)

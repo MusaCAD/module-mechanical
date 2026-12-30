@@ -157,4 +157,9 @@ said "The wall is too thick for this size."
 said "5 balloons."
 row QTY_2 2
 row NAME_2 "Plain washer M10"
+draw calculate
+for text in "BEAM_" "BEARINGLIFE_"; do has "$text"; done
+said "Largest moment 2500 N m, stress 73.08 N/mm2, deflection -2.32 mm."
+said "The beam can move"
+said "Equivalent load 2 kN, life 256 million turns, 2845 hours."
 echo ok

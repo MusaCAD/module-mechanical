@@ -52,4 +52,6 @@ return {
     CAM = require "cam".command,
     SCREWJOINT = require "screw_joint",
     STEELSHAPE = require "steel_shape".command,
+    BEAMCALC = require "beam".command,
+    BEARINGLIFE = require "bearing_life".command,
 }

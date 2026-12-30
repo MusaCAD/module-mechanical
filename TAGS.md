@@ -328,3 +328,11 @@ This block is the holes in the plates. The screw, washers and nut are `PART_*` b
 |---|---|---|
 | `SIZE` | hidden | Thread size |
 | `CLAMPED` | hidden | Thickness of the first plate |
+
+## Calculations: `BEAM_*` and `BEARINGLIFE_*`
+
+| Tag | Shown | Value |
+|---|---|---|
+| `LOADS`, `SECTION` | hidden | On a beam: loads as typed, and the section |
+| `MOMENT`, `STRESS`, `DEFLECTION` | hidden | On a beam: largest moment in N m, stress in N/mm2 and deflection in mm |
+| `WHAT_1`, `VALUE_1`, ... | yes | In `BEARINGLIFE_*`: the rows of the table |
