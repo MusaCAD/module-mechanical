@@ -261,6 +261,14 @@ function parts.size_text(kind, size, length)
     return size .. (parts.has_length(kind) and " x " .. items.number(length) or "")
 end
 
+--- The groove of a retaining ring on a shaft of diameter d: its diameter, its width and the least that
+--- must stay beside it, as in DIN 471; nil when there is no such ring.
+function parts.ring_groove(d)
+    local c = CIRCLIPS[items.number(d)]
+    if not c then return end
+    return {d = c[6], width = c[7], edge = math.max(c[7], 1.5 * (d - c[6]))}
+end
+
 --- The name, such as "Hexagon head bolt M8 x 40".
 function parts.name(kind, size, length)
     return NAME[kind] .. " " .. parts.size_text(kind, size, length)

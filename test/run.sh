@@ -86,6 +86,8 @@ grep -q "5 steps, 175 mm long" "$work/log" || { echo "the shaft is not as long a
 for text in "30x40, 30-20x30, S16x20, H17x15, M16x1.5x25" "Spindle"; do has "$text"; done
 grep -q "5 steps, 130 mm long" "$work/log" || { echo "a shaft with a taper, a square and a hexagon is not 130 mm long"; exit 1; }
 grep -q '"2x" is not a step' "$work/log" || { echo "a step without a length was let through"; exit 1; }
+for text in "30x40r, 50x60, 40x50, 30x45r, M24x30" "12x100, M16x40" "Hollow shaft"; do has "$text"; done
+grep -q "The bore of 35 leaves no wall in the shaft" "$work/log" || { echo "a bore wider than the shaft was let through"; exit 1; }
 "$musacad" --script "$work/gear.scr" > "$work/log"
 cp "$work/gear.dxf" "$work/result.dxf"
 for text in "GEAR_M2_Z30_FRONT_" "GEAR_M2_Z30_SIDE_" "GEARDATA_" "Spur gear m2 z30"; do has "$text"; done

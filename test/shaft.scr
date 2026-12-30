@@ -2,6 +2,8 @@ SHAFT
 30x40, 40x60k, 50x10, 40x30, M30x35
 1
 1
+
+Side
 Shaft
 Steel C45
 0
@@ -10,6 +12,8 @@ SHAFT
 30x40, 30-20x30, S16x20, H17x15, M16x1.5x25
 1
 1
+
+Side
 Spindle
 Steel C45
 0
@@ -21,5 +25,36 @@ SHAFT
 
 
 
+
+
+SHAFT
+30x40r, 50x60, 40x50, 30x45r, M24x30
+1
+1
+12x100, M16x40
+Section
+Hollow shaft
+Steel C45
+0
+0,200
+SHAFT
+30x40, 50x60
+1
+1
+12x60, 25x40
+Section
+Tube
+Steel C45
+0
+0,300
+SHAFT
+30x40, 50x60r, 60x20
+1
+1
+35x20
+Side
+Thin
+Steel C45
+0
 EXPORT shaft.dxf
 2000
