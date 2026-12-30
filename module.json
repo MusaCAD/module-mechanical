@@ -9,60 +9,129 @@
   "description": "Tolerances and fits, standard parts, steel shapes, holes, shafts, gears, chain wheels, pulleys, springs and cams, surface texture, weld, edge and fluid power symbols, detail and section views, beam and bearing calculations, balloons, a parts list and drawing frames for mechanical drawings.",
   "homepage": "https://github.com/MusaCAD/module-mechanical",
   "commands": [
-    {"name": "MECHEDIT", "alias": "MED", "description": "Opens the form of something this module drew, with its values, and draws it again.", "icon": "icons/mech-edit.svg"},
-    {"name": "SURFTEXTURE", "alias": "STX", "description": "Marks a surface with its surface texture symbol and values.", "icon": "icons/surface-texture.svg"},
-    {"name": "WELDSYMBOL", "alias": "WLD", "description": "Puts a weld symbol on a joint, with its sizes, lengths and process.", "icon": "icons/weld-symbol.svg"},
-    {"name": "BALLOON", "alias": "BLN", "description": "Numbers a part with a balloon that holds its name, quantity, material and standard.", "icon": "icons/balloon.svg"},
-    {"name": "PARTSLIST", "alias": "PLS", "description": "Draws the parts list from the balloons, or brings the one in the drawing up to date.", "icon": "icons/parts-list.svg"},
-    {"name": "STANDARDPART", "alias": "SPT", "description": "Draws a bolt, screw, nut, washer, pin, bearing, ring, key or O-ring with its sizes from the standard, ready for a balloon.", "icon": "icons/standard-part.svg"},
-    {"name": "SCREWHOLE", "alias": "SHL", "description": "Draws a clearance, tapped, counterbored or countersunk hole for a screw, from above or in section.", "icon": "icons/screw-hole.svg"},
-    {"name": "HOLECHART", "alias": "HCH", "description": "Tags the holes from an origin and lists where they are and what they are.", "icon": "icons/hole-chart.svg"},
-    {"name": "KEYWAY", "alias": "KWY", "description": "Draws a parallel key from ISO 773 for a shaft, or its keyway in the shaft or the hub.", "icon": "icons/keyway.svg"},
-    {"name": "SHAFT", "alias": "SHF", "description": "Draws a stepped shaft from its diameters and lengths, with tapers, threads, flats, keyways, chamfers and fillets.", "icon": "icons/shaft.svg"},
-    {"name": "SPURGEAR", "alias": "SGR", "description": "Draws a spur gear, an internal gear or a rack with its involute teeth, and its data table.", "icon": "icons/spur-gear.svg"},
-    {"name": "DRAWINGFRAME", "alias": "DFR", "description": "Draws an ISO 5457 sheet, A4 to A0, with its frame, zones and a title block, at the drawing's scale.", "icon": "icons/drawing-frame.svg"},
-    {"name": "DATUMTARGET", "alias": "DTG", "description": "Marks where a datum touches the part: a target point, line or area with its symbol.", "icon": "icons/datum-target.svg"},
-    {"name": "SECTIONLINE", "alias": "SCL", "description": "Draws a cutting plane with the arrows and letters of the section, and names the section view.", "icon": "icons/section-line.svg"},
-    {"name": "FITTOLERANCE", "alias": "FTL", "description": "Puts a tolerance class or a fit, such as H7/g6, on a dimension, with its limits from ISO 286.", "icon": "icons/fit-tolerance.svg"},
-    {"name": "FITSLIST", "alias": "FTS", "description": "Lists the tolerance classes used in the drawing with their limits, or brings the list up to date.", "icon": "icons/fits-list.svg"},
-    {"name": "TOLERANCECHART", "alias": "TCH", "description": "Draws the limits of some tolerance classes over a range of sizes.", "icon": "icons/tolerance-chart.svg"},
-    {"name": "GENERALTOLERANCE", "alias": "GTL", "description": "Adds the ISO 2768 general tolerances note, with its tables if you like.", "icon": "icons/general-tolerance.svg"},
-    {"name": "EDGESYMBOL", "alias": "EDG", "description": "Marks how much burr or undercut an edge may have, as in ISO 13715.", "icon": "icons/edge-symbol.svg"},
-    {"name": "TAPERSYMBOL", "alias": "TPS", "description": "Puts the sign for a taper or a slope with its ratio, measured from two lines if you like.", "icon": "icons/taper-symbol.svg"},
-    {"name": "CENTERHOLE", "alias": "CTH", "description": "Marks a centre hole in the end of a shaft as in ISO 6411, or draws it in section.", "icon": "icons/center-hole.svg"},
-    {"name": "CHAMFERNOTE", "alias": "CHN", "description": "Measures a chamfer and writes its size on a leader.", "icon": "icons/chamfer-note.svg"},
-    {"name": "WELDBEAD", "alias": "WBD", "description": "Draws a weld as it looks: the ripples of its bead, or its end in section.", "icon": "icons/weld-bead.svg"},
-    {"name": "PROJECTIONSYMBOL", "alias": "PJS", "description": "Puts the sign for first or third angle projection.", "icon": "icons/projection-symbol.svg"},
-    {"name": "REVISIONLIST", "alias": "RVL", "description": "Adds a revision to the list of the drawing and marks the places that changed.", "icon": "icons/revision-list.svg"},
-    {"name": "DETAILVIEW", "alias": "DTV", "description": "Draws a part of the drawing again at a larger scale, with its letter.", "icon": "icons/detail-view.svg"},
-    {"name": "SHAFTBREAK", "alias": "SBK", "description": "Breaks a long shaft, tube or bar and takes away the lines between.", "icon": "icons/shaft-break.svg"},
-    {"name": "SYMMETRYLINE", "alias": "SYL", "description": "Draws a symmetrical outline from one half, or marks a view cut at its axis.", "icon": "icons/symmetry-line.svg"},
-    {"name": "HIDEBEHIND", "alias": "HBH", "description": "Draws the lines behind a closed outline as hidden lines, or takes them away.", "icon": "icons/hide-behind.svg"},
-    {"name": "HOLENOTE", "alias": "HNT", "description": "Writes what a hole is on a leader, with how many there are.", "icon": "icons/hole-note.svg"},
-    {"name": "HOLEPATTERN", "alias": "HPT", "description": "Puts holes on a pitch circle or in a grid, with their centre lines.", "icon": "icons/hole-pattern.svg"},
-    {"name": "BALLOONALL", "alias": "BAA", "description": "Numbers every part that is a block and has no balloon yet, in one row.", "icon": "icons/balloon-all.svg"},
-    {"name": "BALLOONALIGN", "alias": "BLA", "description": "Puts balloons in a row, evenly spaced, and takes their leaders along.", "icon": "icons/balloon-align.svg"},
-    {"name": "BALLOONNUMBER", "alias": "BNR", "description": "Gives balloons new numbers in the order you pick them.", "icon": "icons/balloon-number.svg"},
-    {"name": "SPROCKET", "alias": "SPK", "description": "Draws a chain wheel for a roller chain from ISO 606, with its data table.", "icon": "icons/sprocket.svg"},
-    {"name": "BELTPULLEY", "alias": "BPY", "description": "Draws a V-belt pulley with its grooves, from the front or in section.", "icon": "icons/belt-pulley.svg"},
-    {"name": "SPRING", "alias": "SPR", "description": "Draws a compression, extension, torsion or disc spring and works out its rate.", "icon": "icons/spring.svg"},
-    {"name": "CAM", "alias": "CMP", "description": "Draws a disc cam for a roller follower from its motion, with the displacement diagram.", "icon": "icons/cam.svg"},
-    {"name": "SCREWJOINT", "alias": "SJT", "description": "Draws plates held by a bolt or a screw, with the holes, washers and nut that belong to it.", "icon": "icons/screw-joint.svg"},
-    {"name": "STEELSHAPE", "alias": "STS", "description": "Draws a rolled steel section, its front or its top, with its mass for the parts list.", "icon": "icons/steel-shape.svg"},
-    {"name": "BEAMCALC", "alias": "BMC", "description": "Works out a beam: reactions, shear, moment, deflection and stress, with their diagrams.", "icon": "icons/beam-calc.svg"},
-    {"name": "BEARINGLIFE", "alias": "BLF", "description": "Works out the life of a rolling bearing from its loads and speed, as in ISO 281.", "icon": "icons/bearing-life.svg"},
-    {"name": "FLUIDSYMBOL", "alias": "FLS", "description": "Puts a sign for a hydraulic or pneumatic diagram: pumps, motors, cylinders, valves and more.", "icon": "icons/fluid-symbol.svg"}
+    {"name": "MECHEDIT", "alias": "MED", "label": "Edit", "description": "Opens the form of something this module drew, with its values, and draws it again.", "icon": "icons/mech-edit.svg"},
+    {"name": "SURFTEXTURE", "alias": "STX", "label": "Surface Texture", "description": "Marks a surface with its surface texture symbol and values.", "icon": "icons/surface-texture.svg"},
+    {"name": "WELDSYMBOL", "alias": "WLD", "label": "Weld Symbol", "description": "Puts a weld symbol on a joint, with its sizes, lengths and process.", "icon": "icons/weld-symbol.svg"},
+    {"name": "BALLOON", "alias": "BLN", "label": "Balloon", "description": "Numbers a part with a balloon that holds its name, quantity, material and standard.", "icon": "icons/balloon.svg"},
+    {"name": "PARTSLIST", "alias": "PLS", "label": "Parts List", "description": "Draws the parts list from the balloons, or brings the one in the drawing up to date.", "icon": "icons/parts-list.svg"},
+    {"name": "STANDARDPART", "alias": "SPT", "label": "Standard Part", "description": "Draws a bolt, screw, nut, washer, pin, bearing, ring, key or O-ring with its sizes from the standard, ready for a balloon.", "icon": "icons/standard-part.svg"},
+    {"name": "SCREWHOLE", "alias": "SHL", "label": "Screw Hole", "description": "Draws a clearance, tapped, counterbored or countersunk hole for a screw, from above or in section.", "icon": "icons/screw-hole.svg"},
+    {"name": "HOLECHART", "alias": "HCH", "label": "Hole Chart", "description": "Tags the holes from an origin and lists where they are and what they are.", "icon": "icons/hole-chart.svg"},
+    {"name": "KEYWAY", "alias": "KWY", "label": "Key and Keyway", "description": "Draws a parallel key from ISO 773 for a shaft, or its keyway in the shaft or the hub.", "icon": "icons/keyway.svg"},
+    {"name": "SHAFT", "alias": "SHF", "label": "Shaft", "description": "Draws a stepped shaft from its diameters and lengths, with tapers, threads, flats, keyways, chamfers and fillets.", "icon": "icons/shaft.svg"},
+    {"name": "SPURGEAR", "alias": "SGR", "label": "Spur Gear", "description": "Draws a spur gear, an internal gear or a rack with its involute teeth, and its data table.", "icon": "icons/spur-gear.svg"},
+    {"name": "DRAWINGFRAME", "alias": "DFR", "label": "Drawing Frame", "description": "Draws an ISO 5457 sheet, A4 to A0, with its frame, zones and a title block, at the drawing's scale.", "icon": "icons/drawing-frame.svg"},
+    {"name": "DATUMTARGET", "alias": "DTG", "label": "Datum Target", "description": "Marks where a datum touches the part: a target point, line or area with its symbol.", "icon": "icons/datum-target.svg"},
+    {"name": "SECTIONLINE", "alias": "SCL", "label": "Section Line", "description": "Draws a cutting plane with the arrows and letters of the section, and names the section view.", "icon": "icons/section-line.svg"},
+    {"name": "FITTOLERANCE", "alias": "FTL", "label": "Tolerance and Fit", "description": "Puts a tolerance class or a fit, such as H7/g6, on a dimension, with its limits from ISO 286.", "icon": "icons/fit-tolerance.svg"},
+    {"name": "FITSLIST", "alias": "FTS", "label": "Fits List", "description": "Lists the tolerance classes used in the drawing with their limits, or brings the list up to date.", "icon": "icons/fits-list.svg"},
+    {"name": "TOLERANCECHART", "alias": "TCH", "label": "Tolerance Chart", "description": "Draws the limits of some tolerance classes over a range of sizes.", "icon": "icons/tolerance-chart.svg"},
+    {"name": "GENERALTOLERANCE", "alias": "GTL", "label": "General Tolerance", "description": "Adds the ISO 2768 general tolerances note, with its tables if you like.", "icon": "icons/general-tolerance.svg"},
+    {"name": "EDGESYMBOL", "alias": "EDG", "label": "Edge Symbol", "description": "Marks how much burr or undercut an edge may have, as in ISO 13715.", "icon": "icons/edge-symbol.svg"},
+    {"name": "TAPERSYMBOL", "alias": "TPS", "label": "Taper and Slope", "description": "Puts the sign for a taper or a slope with its ratio, measured from two lines if you like.", "icon": "icons/taper-symbol.svg"},
+    {"name": "CENTERHOLE", "alias": "CTH", "label": "Centre Hole", "description": "Marks a centre hole in the end of a shaft as in ISO 6411, or draws it in section.", "icon": "icons/center-hole.svg"},
+    {"name": "CHAMFERNOTE", "alias": "CHN", "label": "Chamfer Note", "description": "Measures a chamfer and writes its size on a leader.", "icon": "icons/chamfer-note.svg"},
+    {"name": "WELDBEAD", "alias": "WBD", "label": "Weld Bead", "description": "Draws a weld as it looks: the ripples of its bead, or its end in section.", "icon": "icons/weld-bead.svg"},
+    {"name": "PROJECTIONSYMBOL", "alias": "PJS", "label": "Projection Symbol", "description": "Puts the sign for first or third angle projection.", "icon": "icons/projection-symbol.svg"},
+    {"name": "REVISIONLIST", "alias": "RVL", "label": "Revision List", "description": "Adds a revision to the list of the drawing and marks the places that changed.", "icon": "icons/revision-list.svg"},
+    {"name": "DETAILVIEW", "alias": "DTV", "label": "Detail View", "description": "Draws a part of the drawing again at a larger scale, with its letter.", "icon": "icons/detail-view.svg"},
+    {"name": "SHAFTBREAK", "alias": "SBK", "label": "Shaft Break", "description": "Breaks a long shaft, tube or bar and takes away the lines between.", "icon": "icons/shaft-break.svg"},
+    {"name": "SYMMETRYLINE", "alias": "SYL", "label": "Symmetry Line", "description": "Draws a symmetrical outline from one half, or marks a view cut at its axis.", "icon": "icons/symmetry-line.svg"},
+    {"name": "HIDEBEHIND", "alias": "HBH", "label": "Hide Behind", "description": "Draws the lines behind a closed outline as hidden lines, or takes them away.", "icon": "icons/hide-behind.svg"},
+    {"name": "HOLENOTE", "alias": "HNT", "label": "Hole Note", "description": "Writes what a hole is on a leader, with how many there are.", "icon": "icons/hole-note.svg"},
+    {"name": "HOLEPATTERN", "alias": "HPT", "label": "Hole Pattern", "description": "Puts holes on a pitch circle or in a grid, with their centre lines.", "icon": "icons/hole-pattern.svg"},
+    {"name": "BALLOONALL", "alias": "BAA", "label": "Balloon All", "description": "Numbers every part that is a block and has no balloon yet, in one row.", "icon": "icons/balloon-all.svg"},
+    {"name": "BALLOONALIGN", "alias": "BLA", "label": "Align Balloons", "description": "Puts balloons in a row, evenly spaced, and takes their leaders along.", "icon": "icons/balloon-align.svg"},
+    {"name": "BALLOONNUMBER", "alias": "BNR", "label": "Renumber", "description": "Gives balloons new numbers in the order you pick them.", "icon": "icons/balloon-number.svg"},
+    {"name": "SPROCKET", "alias": "SPK", "label": "Chain Wheel", "description": "Draws a chain wheel for a roller chain from ISO 606, with its data table.", "icon": "icons/sprocket.svg"},
+    {"name": "BELTPULLEY", "alias": "BPY", "label": "Belt Pulley", "description": "Draws a V-belt pulley with its grooves, from the front or in section.", "icon": "icons/belt-pulley.svg"},
+    {"name": "SPRING", "alias": "SPR", "label": "Spring", "description": "Draws a compression, extension, torsion or disc spring and works out its rate.", "icon": "icons/spring.svg"},
+    {"name": "CAM", "alias": "CMP", "label": "Cam", "description": "Draws a disc cam for a roller follower from its motion, with the displacement diagram.", "icon": "icons/cam.svg"},
+    {"name": "SCREWJOINT", "alias": "SJT", "label": "Screw Joint", "description": "Draws plates held by a bolt or a screw, with the holes, washers and nut that belong to it.", "icon": "icons/screw-joint.svg"},
+    {"name": "STEELSHAPE", "alias": "STS", "label": "Steel Shape", "description": "Draws a rolled steel section, its front or its top, with its mass for the parts list.", "icon": "icons/steel-shape.svg"},
+    {"name": "BEAMCALC", "alias": "BMC", "label": "Beam", "description": "Works out a beam: reactions, shear, moment, deflection and stress, with their diagrams.", "icon": "icons/beam-calc.svg"},
+    {"name": "BEARINGLIFE", "alias": "BLF", "label": "Bearing Life", "description": "Works out the life of a rolling bearing from its loads and speed, as in ISO 281.", "icon": "icons/bearing-life.svg"},
+    {"name": "FLUIDSYMBOL", "alias": "FLS", "label": "Fluid Symbol", "description": "Puts a sign for a hydraulic or pneumatic diagram: pumps, motors, cylinders, valves and more.", "icon": "icons/fluid-symbol.svg"}
   ],
   "edit": {"command": "MECHEDIT", "tag": "MECHFORM"},
   "ribbon": [
-    {"tab": "Mechanical", "panel": "Symbols", "commands": ["SURFTEXTURE", "WELDSYMBOL", "EDGESYMBOL", "DATUMTARGET", "TAPERSYMBOL", "CENTERHOLE", "CHAMFERNOTE", "WELDBEAD"]},
-    {"tab": "Mechanical", "panel": "Sheet", "commands": ["DRAWINGFRAME", "PROJECTIONSYMBOL", "REVISIONLIST", "SECTIONLINE", "DETAILVIEW", "SYMMETRYLINE", "HIDEBEHIND"]},
-    {"tab": "Mechanical", "panel": "Tolerances", "commands": ["FITTOLERANCE", "FITSLIST", "TOLERANCECHART", "GENERALTOLERANCE"]},
-    {"tab": "Mechanical", "panel": "Holes", "commands": ["SCREWHOLE", "HOLENOTE", "HOLEPATTERN", "HOLECHART"]},
-    {"tab": "Mechanical", "panel": "Parts", "commands": ["STANDARDPART", "SCREWJOINT", "STEELSHAPE"]},
-    {"tab": "Mechanical", "panel": "Machine", "commands": ["SHAFT", "KEYWAY", "SHAFTBREAK", "SPURGEAR", "SPROCKET", "BELTPULLEY", "SPRING", "CAM"]},
-    {"tab": "Mechanical", "panel": "Balloons", "commands": ["BALLOON", "BALLOONALL", "BALLOONALIGN", "BALLOONNUMBER", "PARTSLIST"]},
+    {"tab": "Mechanical", "panel": "Modify", "commands": ["MECHEDIT"]},
+    {"tab": "Mechanical", "panel": "Fasteners", "commands": ["STANDARDPART", "SCREWJOINT"], "menus": {
+      "STANDARDPART": [
+        {"label": "Bolts and Screws", "menu": [{"label": "Hexagon Head Bolt", "answers": ["HexBolt"]}, {"label": "Hexagon Head Screw", "answers": ["HexScrew"]}, {"label": "Socket Head Cap Screw", "answers": ["SocketScrew"]}, {"label": "Countersunk Socket Screw", "answers": ["CountersunkScrew"]}, {"label": "Slotted Cheese Head Screw", "answers": ["CheeseScrew"]}, {"label": "Slotted Countersunk Screw", "answers": ["SlottedScrew"]}]},
+        {"label": "Set Screws", "menu": [{"label": "Flat Point", "answers": ["FlatSetScrew"]}, {"label": "Cone Point", "answers": ["ConeSetScrew"]}, {"label": "Dog Point", "answers": ["DogSetScrew"]}, {"label": "Cup Point", "answers": ["CupSetScrew"]}]},
+        {"label": "Nuts", "menu": [{"label": "Hexagon Nut", "answers": ["HexNut"]}, {"label": "Thin Nut", "answers": ["ThinNut"]}, {"label": "Slotted Nut", "answers": ["SlottedNut"]}]},
+        {"label": "Washers", "menu": [{"label": "Plain Washer", "answers": ["Washer"]}, {"label": "Spring Washer", "answers": ["SpringWasher"]}]},
+        {"label": "Pins", "menu": [{"label": "Parallel Pin", "answers": ["Pin"]}, {"label": "Dowel Pin", "answers": ["DowelPin"]}, {"label": "Taper Pin", "answers": ["TaperPin"]}, {"label": "Clevis Pin", "answers": ["ClevisPin"]}, {"label": "Split Pin", "answers": ["SplitPin"]}]},
+        {"label": "Bearings", "menu": [{"label": "Deep Groove Ball Bearing", "answers": ["Bearing"]}, {"label": "Angular Contact Bearing", "answers": ["AngularBearing"]}, {"label": "Cylindrical Roller Bearing", "answers": ["RollerBearing"]}, {"label": "Thrust Ball Bearing", "answers": ["ThrustBearing"]}]},
+        {"label": "Rings and Seals", "menu": [{"label": "Circlip for a Shaft", "answers": ["Circlip"]}, {"label": "Circlip for a Bore", "answers": ["InnerCirclip"]}, {"label": "O-Ring", "answers": ["ORing"]}]},
+        {"label": "Woodruff Key", "answers": ["WoodruffKey"]}
+      ],
+      "SCREWJOINT": [
+        {"label": "Bolt and Nut", "answers": ["Bolt"]},
+        {"label": "Hexagon Screw", "answers": ["Screw"]},
+        {"label": "Socket Screw", "answers": ["Socket"]},
+        {"label": "Socket Screw, Head Sunk", "answers": ["Sunk"]},
+        {"label": "Countersunk Screw", "answers": ["Countersunk"]}
+      ]
+    }},
+    {"tab": "Mechanical", "panel": "Holes", "commands": ["SCREWHOLE", "HOLEPATTERN", "HOLENOTE", "HOLECHART"], "small": ["HOLEPATTERN", "HOLENOTE", "HOLECHART"], "menus": {
+      "SCREWHOLE": [
+        {"label": "Clearance Hole", "answers": ["Clearance"]},
+        {"label": "Tapped Hole", "answers": ["Tapped"]},
+        {"label": "Counterbore", "answers": ["Counterbore"]},
+        {"label": "Countersink", "answers": ["Countersink"]}
+      ],
+      "HOLEPATTERN": [
+        {"label": "On a Pitch Circle", "answers": ["Circle"]},
+        {"label": "In a Grid", "answers": ["Grid"]}
+      ]
+    }},
+    {"tab": "Mechanical", "panel": "Shafts", "commands": ["SHAFT", "KEYWAY", "CENTERHOLE", "SHAFTBREAK"], "small": ["KEYWAY", "CENTERHOLE", "SHAFTBREAK"]},
+    {"tab": "Mechanical", "panel": "Drives", "commands": ["SPURGEAR", "SPROCKET", "BELTPULLEY", "CAM"], "small": ["SPROCKET", "BELTPULLEY", "CAM"], "menus": {
+      "SPURGEAR": [
+        {"label": "External Gear", "answers": ["External"]},
+        {"label": "Internal Gear", "answers": ["Internal"]},
+        {"label": "Rack", "answers": ["Rack"]}
+      ]
+    }},
+    {"tab": "Mechanical", "panel": "Springs", "commands": ["SPRING"], "menus": {
+      "SPRING": [
+        {"label": "Compression Spring", "answers": ["Compression"]},
+        {"label": "Extension Spring", "answers": ["Extension"]},
+        {"label": "Torsion Spring", "answers": ["Torsion"]},
+        {"label": "Disc Spring", "answers": ["Disc"]}
+      ]
+    }},
+    {"tab": "Mechanical", "panel": "Steel", "commands": ["STEELSHAPE"], "menus": {
+      "STEELSHAPE": [
+        {"label": "Beams and Channels", "menu": [{"label": "IPE", "answers": ["IPE"]}, {"label": "HEA", "answers": ["HEA"]}, {"label": "HEB", "answers": ["HEB"]}, {"label": "ISMB", "answers": ["MB"]}, {"label": "ISMC", "answers": ["MC"]}]},
+        {"label": "Angle", "answers": ["Angle"]},
+        {"label": "Rectangular Hollow Section", "answers": ["Box"]},
+        {"label": "Round Tube", "answers": ["Tube"]},
+        {"label": "Flat Bar", "answers": ["Flat"]},
+        {"label": "Round Bar", "answers": ["Round"]},
+        {"label": "Square Bar", "answers": ["Square"]}
+      ]
+    }},
     {"tab": "Mechanical", "panel": "Calculate", "commands": ["BEAMCALC", "BEARINGLIFE"]},
-    {"tab": "Mechanical", "panel": "Fluid", "commands": ["FLUIDSYMBOL"]}
+    {"tab": "Mechanical", "panel": "Fluid Power", "commands": ["FLUIDSYMBOL"], "menus": {
+      "FLUIDSYMBOL": [
+        {"label": "Pumps and Motors", "menu": [{"label": "Pump", "answers": ["Pump"]}, {"label": "Variable Pump", "answers": ["PumpVariable"]}, {"label": "Pump, Both Ways", "answers": ["PumpBothWays"]}, {"label": "Compressor", "answers": ["Compressor"]}, {"label": "Motor", "answers": ["Motor"]}, {"label": "Variable Motor", "answers": ["MotorVariable"]}, {"label": "Motor, Both Ways", "answers": ["MotorBothWays"]}, {"label": "Electric Motor", "answers": ["ElectricMotor"]}]},
+        {"label": "Cylinders", "menu": [{"label": "Single Acting", "answers": ["CylinderSingle"]}, {"label": "Double Acting", "answers": ["CylinderDouble"]}, {"label": "Cushioned", "answers": ["CylinderCushioned"]}, {"label": "With Two Rods", "answers": ["CylinderTwoRods"]}]},
+        {"label": "Directional Valves", "menu": [{"label": "2/2", "answers": ["Valve2/2"]}, {"label": "3/2", "answers": ["Valve3/2"]}, {"label": "4/2", "answers": ["Valve4/2"]}, {"label": "4/3", "answers": ["Valve4/3"]}, {"label": "5/2", "answers": ["Valve5/2"]}]},
+        {"label": "Pressure Valves", "menu": [{"label": "Relief", "answers": ["Relief"]}, {"label": "Sequence", "answers": ["Sequence"]}, {"label": "Reducing", "answers": ["Reducing"]}]},
+        {"label": "Flow and Check Valves", "menu": [{"label": "Check Valve", "answers": ["Check"]}, {"label": "Piloted Check Valve", "answers": ["CheckPiloted"]}, {"label": "Shuttle Valve", "answers": ["Shuttle"]}, {"label": "Throttle", "answers": ["Throttle"]}, {"label": "Adjustable Throttle", "answers": ["ThrottleAdjustable"]}, {"label": "Flow Control", "answers": ["FlowControl"]}, {"label": "Shut-off Valve", "answers": ["Shutoff"]}]},
+        {"label": "Conditioning", "menu": [{"label": "Filter", "answers": ["Filter"]}, {"label": "Cooler", "answers": ["Cooler"]}, {"label": "Heater", "answers": ["Heater"]}, {"label": "Water Trap", "answers": ["WaterTrap"]}, {"label": "Lubricator", "answers": ["Lubricator"]}]},
+        {"label": "Supply and Storage", "menu": [{"label": "Tank", "answers": ["Tank"]}, {"label": "Accumulator", "answers": ["Accumulator"]}, {"label": "Air Receiver", "answers": ["Receiver"]}, {"label": "Supply", "answers": ["Supply"]}, {"label": "Silencer", "answers": ["Silencer"]}]},
+        {"label": "Measuring", "menu": [{"label": "Pressure Gauge", "answers": ["Gauge"]}, {"label": "Pressure Switch", "answers": ["PressureSwitch"]}]}
+      ]
+    }},
+    {"tab": "Mechanical Annotate", "panel": "Modify", "commands": ["MECHEDIT"]},
+    {"tab": "Mechanical Annotate", "panel": "Symbols", "commands": ["SURFTEXTURE", "WELDSYMBOL", "EDGESYMBOL", "DATUMTARGET", "TAPERSYMBOL", "CHAMFERNOTE", "WELDBEAD"], "small": ["EDGESYMBOL", "DATUMTARGET", "TAPERSYMBOL", "CHAMFERNOTE", "WELDBEAD"]},
+    {"tab": "Mechanical Annotate", "panel": "Tolerances", "commands": ["FITTOLERANCE", "FITSLIST", "TOLERANCECHART", "GENERALTOLERANCE"], "small": ["FITSLIST", "TOLERANCECHART", "GENERALTOLERANCE"]},
+    {"tab": "Mechanical Annotate", "panel": "Views", "commands": ["SECTIONLINE", "DETAILVIEW", "SYMMETRYLINE", "HIDEBEHIND"], "small": ["SYMMETRYLINE", "HIDEBEHIND"]},
+    {"tab": "Mechanical Annotate", "panel": "Balloons", "commands": ["BALLOON", "PARTSLIST", "BALLOONALL", "BALLOONALIGN", "BALLOONNUMBER"], "small": ["BALLOONALL", "BALLOONALIGN", "BALLOONNUMBER"]},
+    {"tab": "Mechanical Annotate", "panel": "Sheet", "commands": ["DRAWINGFRAME", "PROJECTIONSYMBOL", "REVISIONLIST"], "small": ["PROJECTIONSYMBOL", "REVISIONLIST"]}
   ]
 }

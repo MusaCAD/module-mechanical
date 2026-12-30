@@ -13,6 +13,10 @@ calculations, balloons and a parts list for mechanical drawings, as a module for
 
 ## Commands
 
+The commands are on two tabs of the ribbon. **Mechanical** has the parts, holes, shafts, drives, springs,
+steel shapes and calculations, and **Mechanical Annotate** the symbols, tolerances, views, balloons and
+sheets. The arrow under a button opens its kinds: Spring has Compression, Extension, Torsion and Disc.
+
 The form of a command shows what you get while you type, with its size, and says what is wrong with a
 value. The springs, gears, wheels and shapes show their results there too, such as a force or a mass.
 You can change the kind in the form as well.
