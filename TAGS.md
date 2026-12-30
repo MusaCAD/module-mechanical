@@ -162,7 +162,7 @@ A part: `PARTSLIST` counts it.
 | Tag | Shown | Value |
 |---|---|---|
 | `NAME`, `MATERIAL` | hidden | Name and material |
-| `STEPS` | hidden | Steps as typed, such as `30x40, 40x60k, M30x35` |
+| `STEPS` | hidden | Steps as typed, such as `30x40, 40x60k, 30-40x50, S30x20, M30x35` |
 
 ## Spur gear: `GEAR_*` and `GEARDATA_*`
 

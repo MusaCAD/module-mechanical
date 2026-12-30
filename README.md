@@ -61,7 +61,8 @@ shaft or the hub in section, or the slot from above. The command line gives the 
 
 `SHAFT` (`SHF`) draws a stepped shaft. Type its steps from left to right as diameter x length:
 `30x40, 40x60k, M30x35`. `M` makes a step a metric thread, and `k` after it puts a keyway on it. The
-ends get a chamfer and the shoulders a fillet.
+ends get a chamfer and the shoulders a fillet. A step can also be a taper, `30-40x50`, a fine thread,
+`M30x1.5x35`, a square, `S30x20`, or a hexagon, `H30x20`, both measured across the flats.
 
 `SPURGEAR` (`SGR`) draws an external spur gear from its module, number of teeth, pressure angle and
 profile shift: the involute teeth, a simple view of its circles, or the side view. Its data table

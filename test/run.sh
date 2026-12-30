@@ -83,6 +83,8 @@ grep -q "keys for shafts over 6 mm" "$work/log" || { echo "a shaft too thin for 
 cp "$work/shaft.dxf" "$work/result.dxf"
 for text in "SHAFT_" "30x40, 40x60k, 50x10, 40x30, M30x35" "Steel C45"; do has "$text"; done
 grep -q "5 steps, 175 mm long" "$work/log" || { echo "the shaft is not as long as its steps"; exit 1; }
+for text in "30x40, 30-20x30, S16x20, H17x15, M16x1.5x25" "Spindle"; do has "$text"; done
+grep -q "5 steps, 130 mm long" "$work/log" || { echo "a shaft with a taper, a square and a hexagon is not 130 mm long"; exit 1; }
 grep -q '"2x" is not a step' "$work/log" || { echo "a step without a length was let through"; exit 1; }
 "$musacad" --script "$work/gear.scr" > "$work/log"
 cp "$work/gear.dxf" "$work/result.dxf"
