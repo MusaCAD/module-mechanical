@@ -21,7 +21,11 @@ local function add(s, kind, style, ...)
 end
 
 -- The styles: nothing for an outline, "thin", "wide", "center" for an axis, "hidden".
-function sketch:line(x1, y1, x2, y2, style) return add(self, "line", style, x1, y1, x2, y2) end
+-- A line without a length is left out: two sizes can be the same, or a leader ends where it begins.
+function sketch:line(x1, y1, x2, y2, style)
+    if math.abs(x2 - x1) < 1e-9 and math.abs(y2 - y1) < 1e-9 then return self end
+    return add(self, "line", style, x1, y1, x2, y2)
+end
 function sketch:circle(x, y, r, style) return add(self, "circle", style, x, y, r) end
 function sketch:arc(x, y, r, from, to, style) return add(self, "arc", style, x, y, r, from, to) end
 --- `points` is {{x, y}, ...}; the options are closed, bulges, width, widths and style.

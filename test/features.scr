@@ -68,6 +68,17 @@ No
 3.5
 120,60
 100,75
+TOLERANCEFRAME
+Flatness
+0.07
+None
+None
+
+
+No
+3.5
+0,90
+0,90
 LINE 0,-20 50,-20
 
 DATUMSYMBOL
