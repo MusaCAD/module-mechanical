@@ -336,3 +336,10 @@ This block is the holes in the plates. The screw, washers and nut are `PART_*` b
 | `LOADS`, `SECTION` | hidden | On a beam: loads as typed, and the section |
 | `MOMENT`, `STRESS`, `DEFLECTION` | hidden | On a beam: largest moment in N m, stress in N/mm2 and deflection in mm |
 | `WHAT_1`, `VALUE_1`, ... | yes | In `BEARINGLIFE_*`: the rows of the table |
+
+## Fluid power: `FLUID_*`
+
+| Tag | Shown | Value |
+|---|---|---|
+| `SYMBOL` | hidden | Which sign it is, such as `Valve4/3` |
+| `LABEL` | yes | Label, such as `1V1`. Not there when it was left empty |

@@ -54,4 +54,5 @@ return {
     STEELSHAPE = require "steel_shape".command,
     BEAMCALC = require "beam".command,
     BEARINGLIFE = require "bearing_life".command,
+    FLUIDSYMBOL = require "fluid".command,
 }

@@ -162,4 +162,7 @@ for text in "BEAM_" "BEARINGLIFE_"; do has "$text"; done
 said "Largest moment 2500 N m, stress 73.08 N/mm2, deflection -2.32 mm."
 said "The beam can move"
 said "Equivalent load 2 kN, life 256 million turns, 2845 hours."
+draw fluid
+for text in "FLUID_VALVE43_" "FLUID_PUMP_" "FLUID_CYLINDERDOUBLE_" "FLUID_TANK_"; do has "$text"; done
+row LABEL 1V1
 echo ok

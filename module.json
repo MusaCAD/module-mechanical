@@ -49,7 +49,8 @@
     {"name": "SCREWJOINT", "alias": "SJT", "description": "Draws plates held by a bolt or a screw, with the holes, washers and nut that belong to it.", "icon": "icons/screw-joint.svg"},
     {"name": "STEELSHAPE", "alias": "STS", "description": "Draws a rolled steel section, its front or its top, with its mass for the parts list.", "icon": "icons/steel-shape.svg"},
     {"name": "BEAMCALC", "alias": "BMC", "description": "Works out a beam: reactions, shear, moment, deflection and stress, with their diagrams.", "icon": "icons/beam-calc.svg"},
-    {"name": "BEARINGLIFE", "alias": "BLF", "description": "Works out the life of a rolling bearing from its loads and speed, as in ISO 281.", "icon": "icons/bearing-life.svg"}
+    {"name": "BEARINGLIFE", "alias": "BLF", "description": "Works out the life of a rolling bearing from its loads and speed, as in ISO 281.", "icon": "icons/bearing-life.svg"},
+    {"name": "FLUIDSYMBOL", "alias": "FLS", "description": "Puts a sign for a hydraulic or pneumatic diagram: pumps, motors, cylinders, valves and more.", "icon": "icons/fluid-symbol.svg"}
   ],
   "ribbon": [
     {"tab": "Mechanical", "panel": "Symbols", "commands": ["SURFTEXTURE", "WELDSYMBOL", "EDGESYMBOL", "DATUMTARGET", "TAPERSYMBOL", "CENTERHOLE", "CHAMFERNOTE", "WELDBEAD"]},
@@ -59,6 +60,7 @@
     {"tab": "Mechanical", "panel": "Parts", "commands": ["STANDARDPART", "SCREWJOINT", "STEELSHAPE"]},
     {"tab": "Mechanical", "panel": "Machine", "commands": ["SHAFT", "KEYWAY", "SHAFTBREAK", "SPURGEAR", "SPROCKET", "BELTPULLEY", "SPRING", "CAM"]},
     {"tab": "Mechanical", "panel": "Balloons", "commands": ["BALLOON", "BALLOONALL", "BALLOONALIGN", "BALLOONNUMBER", "PARTSLIST"]},
-    {"tab": "Mechanical", "panel": "Calculate", "commands": ["BEAMCALC", "BEARINGLIFE"]}
+    {"tab": "Mechanical", "panel": "Calculate", "commands": ["BEAMCALC", "BEARINGLIFE"]},
+    {"tab": "Mechanical", "panel": "Fluid", "commands": ["FLUIDSYMBOL"]}
   ]
 }

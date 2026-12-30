@@ -189,6 +189,12 @@ ISO 281, and the rating it needs for the hours you want.
 
 Both are an aid while you draw. Check a design that matters by other means too.
 
+### Fluid power
+
+`FLUIDSYMBOL` (`FLS`) puts a sign for a hydraulic or pneumatic diagram after ISO 1219: pumps, motors,
+cylinders, directional valves from 2/2 to 5/2 with what operates them, pressure, flow and check valves,
+filters, coolers, tanks, accumulators and gauges, 39 in all. The label, such as `1V1`, is an attribute.
+
 ### Balloons and the parts list
 
 `BALLOON` (`BLN`) numbers a part: pick the part, then the place of the balloon, and fill in the item
