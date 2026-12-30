@@ -40,7 +40,8 @@ local OWN = {"^balloon_", "^partslist_", "^surftexture_", "^weld_", "^fit_", "^f
              "^generaltolerance_", "^hole_", "^holechart_", "^keyway_", "^geardata_", "^frame_", "^datumtarget_", "^sectionline_", "^sectionview_"}
 
 -- These names could be a part of somebody's own too, so the checksum at the end has to be there.
-local OWN_WITH_SUM = {"edge", "taper", "centerhole", "chamfer", "weldbead", "projection", "revisionlist", "revision"}
+local OWN_WITH_SUM = {"edge", "taper", "centerhole", "chamfer", "weldbead", "projection", "revisionlist", "revision", "detail",
+                      "shaftbreak", "symmetry"}
 
 --- Whether a block can be a part: it has a name, and is not a symbol of this module.
 function items.is_part(block)
@@ -52,6 +53,7 @@ function items.is_part(block)
     for _, own in ipairs(OWN_WITH_SUM) do
         if first == own then return false end
     end
+    if block:lower():find("^detailview_%u*%l*_%d+$") then return false end
     return true
 end
 

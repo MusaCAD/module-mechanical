@@ -98,6 +98,19 @@ chain line is wide at its ends and where it turns, and the arrows at its ends sh
 section is seen, with the letter beside them. It takes the next letter the drawing has not used,
 and puts the name of the section view, such as `A-A`, where you pick.
 
+`DETAILVIEW` (`DTV`) puts a circle and a letter round a place in the drawing and draws what is in it
+again at a larger scale. The lines are cut at the circle. It does not change when the drawing changes: make it
+again then.
+
+`SHAFTBREAK` (`SBK`) breaks a long shaft, tube or bar between two points, draws the curved ends and takes
+away the lines between them.
+
+`SYMMETRYLINE` (`SYL`) draws the whole outline of a symmetrical part from one half that you pick point by
+point, or puts the two short lines at the ends of an axis that say only half is drawn.
+
+`HIDEBEHIND` (`HBH`) takes a closed outline as the part in front. The lines behind it become hidden lines
+there, or go away. Pick the objects behind, or press Enter for all that cross the outline.
+
 ### Symbols
 
 `SURFTEXTURE` (`STX`) puts a surface texture symbol on a surface or at the end of a leader, with the

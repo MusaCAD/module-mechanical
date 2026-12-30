@@ -35,4 +35,8 @@ return {
     WELDBEAD = require "weld_bead",
     PROJECTIONSYMBOL = require "projection".command,
     REVISIONLIST = require "revisions",
+    DETAILVIEW = require "detail",
+    SHAFTBREAK = require "shaft_break",
+    SYMMETRYLINE = require "symmetry",
+    HIDEBEHIND = require "hide_behind",
 }

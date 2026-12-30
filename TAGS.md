@@ -261,3 +261,26 @@ pressure angle, profile shift, the pitch, tip, root and base diameters, and the 
 | `REV_1`, `CHANGE_1`, `DATE_1`, `BY_1`, ... | yes | Revision, what changed, date and by whom |
 | `ROWS`, `HEIGHT` | hidden | Number of rows, text height |
 | `REV` | yes | In the mark: the revision |
+
+## Detail: `DETAIL_*` and `DETAILVIEW_*`
+
+`DETAIL_*` is the circle in the drawing, and `DETAILVIEW_Z_1` the enlarged detail.
+
+| Tag | Shown | Value |
+|---|---|---|
+| `DETAIL` | in `DETAIL_*` | Letter |
+| `SCALE` | hidden | Scale, such as `2:1` |
+| `VIEW` | yes | In `DETAILVIEW_*`: its name, such as `Z (2:1)` |
+
+## Break: `SHAFTBREAK_*`
+
+| Tag | Shown | Value |
+|---|---|---|
+| `DIAMETER` | hidden | Diameter or height |
+| `KIND` | hidden | `Shaft`, `Tube` or `Bar` |
+
+## Symmetry: `SYMMETRY_*`
+
+| Tag | Shown | Value |
+|---|---|---|
+| `LENGTH` | hidden | On the sign: length of the axis |

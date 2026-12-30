@@ -128,4 +128,7 @@ said "Taper 1:50: 1.146 degrees between the sides."
 said "Taper 1:10: 5.725 degrees between the sides."
 said "ISO 6411 has type B from 1 to 10 mm."
 row COUNT 3
+draw views
+for text in "DETAIL_" "DETAILVIEW_Z_1" "Z (4:1)" "SHAFTBREAK_" "SYMMETRY_"; do has "$text"; done
+said "2 objects go behind the outline."
 echo ok
