@@ -9,6 +9,8 @@ Front
 Steel
 Yes
 2.5
+External
+0
 0,0
 40,-40
 SPURGEAR
@@ -22,6 +24,8 @@ Side
 Steel
 No
 2.5
+External
+0
 -60,0
 SPURGEAR
 3
@@ -34,6 +38,8 @@ Front
 Steel
 No
 2.5
+External
+0
 120,0
 SPURGEAR
 2
@@ -46,5 +52,49 @@ SPURGEAR
 
 
 
+
+
+SPURGEAR
+2
+60
+20
+0
+20
+0
+Front
+Steel
+Yes
+2.5
+Internal
+150
+300,0
+400,0
+SPURGEAR
+2
+20
+20
+0
+20
+0
+Front
+Steel
+No
+2.5
+Rack
+15
+500,0
+SPURGEAR
+2
+60
+20
+0
+20
+0
+Front
+Steel
+No
+2.5
+Internal
+100
 EXPORT gear.dxf
 2000

@@ -64,10 +64,10 @@ shaft or the hub in section, or the slot from above. The command line gives the 
 ends get a chamfer and the shoulders a fillet. A step can also be a taper, `30-40x50`, a fine thread,
 `M30x1.5x35`, a square, `S30x20`, or a hexagon, `H30x20`, both measured across the flats.
 
-`SPURGEAR` (`SGR`) draws an external spur gear from its module, number of teeth, pressure angle and
-profile shift: the involute teeth, a simple view of its circles, or the side view. Its data table
-has the diameters and the span over k teeth for checking the gear. When the teeth would be undercut,
-the command line says so; the drawing shows them without it.
+`SPURGEAR` (`SGR`) draws a spur gear, an internal gear or a rack from its module, number of teeth,
+pressure angle and profile shift: the involute teeth, a simple view of its circles, or the side view.
+Its data table has the diameters, and for an external gear the span over k teeth for checking it. When
+the teeth would be undercut, the command line says so; the drawing shows them without it.
 
 ### Holes
 

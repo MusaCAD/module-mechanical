@@ -166,7 +166,8 @@ A part: `PARTSLIST` counts it.
 
 ## Spur gear: `GEAR_*` and `GEARDATA_*`
 
-`GEAR_M2_Z30_FRONT_...` is the gear, a part that `PARTSLIST` counts. `GEARDATA_*` is its table.
+`GEAR_M2_Z30_FRONT_...` is the gear, a part that `PARTSLIST` counts. `RINGGEAR_*` is an internal gear and
+`RACK_*` a rack, with the same tags. `GEARDATA_*` is the table.
 
 | Tag | Shown | Value |
 |---|---|---|
