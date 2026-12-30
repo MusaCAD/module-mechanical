@@ -183,6 +183,13 @@ sides, and its symbol stands on the line. It draws both systems of ISO 2553: A w
 where the arrow's side is below the line. Sizes and lengths are written as given: `a5`, `z7`,
 `6x50(100)`.
 
+`TOLERANCEFRAME` (`TLF`) puts a geometrical tolerance on a leader, as in ISO 1101: one of the 14
+characteristics, the tolerance with its zone, and up to three datums. Letters in brackets, `0.1(M)`, are drawn in
+a circle. It can have a second line, a text above and below, such as `4x`, and the sign for all around.
+
+`DATUMSYMBOL` (`DSY`) marks an edge or an extension line as a datum. Pick it, and the triangle stands straight on
+it, with the next letter the drawing has not used.
+
 `DATUMTARGET` (`DTG`) marks where a datum touches the part, as in ISO 5459: a target point as a
 cross, a target line between two crosses, or a target area, round or rectangular, hatched. The
 symbol has the datum letter and target number, such as `A1`, and the size of an area above them.

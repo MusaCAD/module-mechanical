@@ -3,6 +3,7 @@
 
 local balloon = require "balloon"
 local tools = require "balloon_tools"
+local features = require "feature_frame"
 local fit = require "fit"
 local frame = require "frame"
 local gear = require "gear"
@@ -43,6 +44,8 @@ local lasting = {
     BEARINGLIFE = require "bearing_life".command,
     FLUIDSYMBOL = require "fluid".command,
     BELTDRIVE = require "drive".command,
+    TOLERANCEFRAME = features.command,
+    DATUMSYMBOL = features.datum_command,
 }
 -- These read the drawing, or keep their values in attributes that can be edited.
 local others = {

@@ -196,6 +196,23 @@ pressure angle, profile shift, the pitch, tip, root and base diameters, and the 
 | `DOCUMENT_TYPE`, `MATERIAL` | yes | Document type and material |
 | `SHEET_SIZE` | hidden | Size and orientation, such as `A3 landscape` |
 
+## Tolerance frame: `TOLERANCEFRAME_*`
+
+The tags end in the number of the line, `_1` or `_2`.
+
+| Tag | Shown | Value |
+|---|---|---|
+| `SIGN_1` | hidden | The characteristic, such as `Position` or `TotalRunout` |
+| `TOLERANCE_1` | yes | The tolerance with the sign of its zone, such as `%%c0.1`. Letters in circles are lines, not values |
+| `DATUM1_1`, `DATUM2_1`, `DATUM3_1` | yes | The datums, such as `A` or `A-B` |
+| `ABOVE`, `BELOW` | yes | The texts beside the frame, if there are any |
+
+## Datum: `DATUMSYMBOL_*`
+
+| Tag | Shown | Value |
+|---|---|---|
+| `DATUM` | yes | The datum letter |
+
 ## Datum target: `DATUMTARGET_*`
 
 | Tag | Shown | Value |

@@ -52,6 +52,8 @@
     {"name": "BEAMCALC", "alias": "BMC", "label": "Beam", "description": "Works out a beam: reactions, shear, moment, deflection and stress, with their diagrams.", "icon": "icons/beam-calc.svg"},
     {"name": "BEARINGLIFE", "alias": "BLF", "label": "Bearing Life", "description": "Works out the life of a rolling bearing from its loads and speed, as in ISO 281.", "icon": "icons/bearing-life.svg"},
     {"name": "BELTDRIVE", "alias": "BDV", "label": "Belt Drive", "description": "Lays a chain or a belt round two wheels and idlers, and works out its length and the distance.", "icon": "icons/belt-drive.svg"},
+    {"name": "TOLERANCEFRAME", "alias": "TLF", "label": "Tolerance Frame", "description": "Puts a geometrical tolerance with its datums on a leader, as in ISO 1101.", "icon": "icons/tolerance-frame.svg"},
+    {"name": "DATUMSYMBOL", "alias": "DSY", "label": "Datum Symbol", "description": "Marks an edge as a datum with its letter, as in ISO 5459.", "icon": "icons/datum-symbol.svg"},
     {"name": "FLUIDSYMBOL", "alias": "FLS", "label": "Fluid Symbol", "description": "Puts a sign for a hydraulic or pneumatic diagram: pumps, motors, cylinders, valves and more.", "icon": "icons/fluid-symbol.svg"}
   ],
   "edit": {"command": "MECHEDIT", "tag": "MECHFORM"},
@@ -130,7 +132,7 @@
       ]
     }},
     {"tab": "Mechanical Annotate", "panel": "Modify", "commands": ["MECHEDIT"]},
-    {"tab": "Mechanical Annotate", "panel": "Symbols", "commands": ["SURFTEXTURE", "WELDSYMBOL", "EDGESYMBOL", "DATUMTARGET", "TAPERSYMBOL", "CHAMFERNOTE", "WELDBEAD"], "small": ["EDGESYMBOL", "DATUMTARGET", "TAPERSYMBOL", "CHAMFERNOTE", "WELDBEAD"]},
+    {"tab": "Mechanical Annotate", "panel": "Symbols", "commands": ["SURFTEXTURE", "WELDSYMBOL", "TOLERANCEFRAME", "DATUMSYMBOL", "EDGESYMBOL", "DATUMTARGET", "TAPERSYMBOL", "CHAMFERNOTE", "WELDBEAD"], "small": ["DATUMSYMBOL", "EDGESYMBOL", "DATUMTARGET", "TAPERSYMBOL", "CHAMFERNOTE", "WELDBEAD"]},
     {"tab": "Mechanical Annotate", "panel": "Tolerances", "commands": ["FITTOLERANCE", "FITSLIST", "TOLERANCECHART", "GENERALTOLERANCE"], "small": ["FITSLIST", "TOLERANCECHART", "GENERALTOLERANCE"]},
     {"tab": "Mechanical Annotate", "panel": "Views", "commands": ["SECTIONLINE", "DETAILVIEW", "SYMMETRYLINE", "HIDEBEHIND"], "small": ["SYMMETRYLINE", "HIDEBEHIND"]},
     {"tab": "Mechanical Annotate", "panel": "Balloons", "commands": ["BALLOON", "PARTSLIST", "BALLOONALL", "BALLOONALIGN", "BALLOONNUMBER"], "small": ["BALLOONALL", "BALLOONALIGN", "BALLOONNUMBER"]},

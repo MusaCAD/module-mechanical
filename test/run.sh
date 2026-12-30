@@ -160,6 +160,16 @@ said "Angles of contact 166.7 degrees and 195.5 degrees."
 said "The idler at 200:-200 does not touch it."
 said "Length at the pitch line 2043 mm" # two idlers side by side: neither is gone round twice
 said "It is too short to go round these wheels."
+draw features
+for text in "TOLERANCEFRAME_" "DATUMSYMBOL_" "%%c0.1" "TotalRunout" "4x"; do has "$text"; done
+row SIGN_1 Position
+row SIGN_2 Perpendicularity
+row DATUM2_1 B
+row TOLERANCE_1 0.3
+row DATUM B
+said '"a" is not a datum'
+said "Runout needs a datum, such as A."
+said "A datum is named with capital letters, such as A."
 draw joints
 for text in "PART_IPE200_Section_" "SCREWJOINT_" "Hexagon head bolt M10 x 45" "ISO 4762 - M8 x 20" "ISO 4032 - M10"; do has "$text"; done
 said "IPE 200: area 28.49 cm2, 22.37 kg/m"
