@@ -78,6 +78,13 @@ heads. All diameters and depths can be changed in the form, and the hole keeps a
 `HOLECHART` (`HCH`) tags the holes seen from above from an origin you pick and lists where they are.
 The same kind of hole gets the same letter: A1, A2, B1.
 
+`HOLENOTE` (`HNT`) writes what a hole is on a leader. Pick a hole made by this module, and the note is
+filled in, with how many of them the drawing has. The signs for a counterbore, a countersink and a depth
+can be used, or words. For any other hole, type the note.
+
+`HOLEPATTERN` (`HPT`) puts holes on a pitch circle, all round or over a part of it, or in a grid, full or
+only round its edge. They are plain holes or holes for screws, and `HOLECHART` lists them.
+
 ### Sheet
 
 `DRAWINGFRAME` (`DFR`) draws a sheet from A4 to A0, landscape or portrait, with its frame,

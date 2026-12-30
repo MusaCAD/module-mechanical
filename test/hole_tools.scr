@@ -1,0 +1,36 @@
+HOLEPATTERN
+Circle
+Counterbore
+M8
+60
+6
+0
+360
+0,0
+HOLEPATTERN
+Grid
+Plain
+9
+4
+3
+20
+15
+Yes
+0
+100,0
+HOLENOTE
+30,0
+
+6
+Yes
+3.5
+50,30
+HOLENOTE
+200,0
+%%c12 H7
+1
+No
+3.5
+220,20
+EXPORT hole_tools.dxf
+2000

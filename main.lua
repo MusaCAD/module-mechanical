@@ -39,4 +39,6 @@ return {
     SHAFTBREAK = require "shaft_break",
     SYMMETRYLINE = require "symmetry",
     HIDEBEHIND = require "hide_behind",
+    HOLENOTE = require "hole_note".command,
+    HOLEPATTERN = require "hole_pattern",
 }

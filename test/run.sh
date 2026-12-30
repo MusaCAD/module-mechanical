@@ -131,4 +131,8 @@ row COUNT 3
 draw views
 for text in "DETAIL_" "DETAILVIEW_Z_1" "Z (4:1)" "SHAFTBREAK_" "SYMMETRY_"; do has "$text"; done
 said "2 objects go behind the outline."
+draw hole_tools
+for text in "PITCHCIRCLE_" "HOLE_COUNTERBORE_M8_TOP_" "HOLE_PLAIN_TOP_" "HOLENOTE_" "6x %%c9 through" "%%c12 H7"; do has "$text"; done
+said "6 holes. The nearest two are 30.00 apart."
+said "10 holes. The nearest two are 15.00 apart."
 echo ok

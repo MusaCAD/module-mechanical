@@ -132,6 +132,19 @@ function holes.sketch(kind, size, v, view)
     return s
 end
 
+--- A drilled hole of any diameter, through, from above.
+function holes.plain(diameter)
+    if not (diameter > 0) then error("the diameter must be more than 0", 0) end
+    local s, reach = sketch.new(), diameter / 2
+    s:circle(0, 0, reach)
+    s:line(-reach - 2, 0, reach + 2, 0, "center")
+    s:line(0, -reach - 2, 0, reach + 2, "center")
+    s:hidden("HOLE", "%%c" .. items.number(diameter) .. " through")
+    s:hidden("SIZE", items.number(diameter))
+    s:hidden("KIND", "Plain")
+    return s
+end
+
 local last = {kind = "Clearance", size = "M8", view = "Top", through = true, thickness = 10, angle = 0}
 
 function holes.command()

@@ -36,13 +36,15 @@
     {"name": "DETAILVIEW", "alias": "DTV", "description": "Draws a part of the drawing again at a larger scale, with its letter.", "icon": "icons/detail-view.svg"},
     {"name": "SHAFTBREAK", "alias": "SBK", "description": "Breaks a long shaft, tube or bar and takes away the lines between.", "icon": "icons/shaft-break.svg"},
     {"name": "SYMMETRYLINE", "alias": "SYL", "description": "Draws a symmetrical outline from one half, or marks a view cut at its axis.", "icon": "icons/symmetry-line.svg"},
-    {"name": "HIDEBEHIND", "alias": "HBH", "description": "Draws the lines behind a closed outline as hidden lines, or takes them away.", "icon": "icons/hide-behind.svg"}
+    {"name": "HIDEBEHIND", "alias": "HBH", "description": "Draws the lines behind a closed outline as hidden lines, or takes them away.", "icon": "icons/hide-behind.svg"},
+    {"name": "HOLENOTE", "alias": "HNT", "description": "Writes what a hole is on a leader, with how many there are.", "icon": "icons/hole-note.svg"},
+    {"name": "HOLEPATTERN", "alias": "HPT", "description": "Puts holes on a pitch circle or in a grid, with their centre lines.", "icon": "icons/hole-pattern.svg"}
   ],
   "ribbon": [
     {"tab": "Mechanical", "panel": "Symbols", "commands": ["SURFTEXTURE", "WELDSYMBOL", "EDGESYMBOL", "DATUMTARGET", "TAPERSYMBOL", "CENTERHOLE", "CHAMFERNOTE", "WELDBEAD"]},
     {"tab": "Mechanical", "panel": "Sheet", "commands": ["DRAWINGFRAME", "PROJECTIONSYMBOL", "REVISIONLIST", "SECTIONLINE", "DETAILVIEW", "SYMMETRYLINE", "HIDEBEHIND"]},
     {"tab": "Mechanical", "panel": "Tolerances", "commands": ["FITTOLERANCE", "FITSLIST", "TOLERANCECHART", "GENERALTOLERANCE"]},
-    {"tab": "Mechanical", "panel": "Holes", "commands": ["SCREWHOLE", "HOLECHART"]},
+    {"tab": "Mechanical", "panel": "Holes", "commands": ["SCREWHOLE", "HOLENOTE", "HOLEPATTERN", "HOLECHART"]},
     {"tab": "Mechanical", "panel": "Parts", "commands": ["STANDARDPART", "KEYWAY", "SHAFT", "SHAFTBREAK", "SPURGEAR", "BALLOON", "PARTSLIST"]}
   ]
 }

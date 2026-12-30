@@ -132,7 +132,7 @@ The name goes on with the kind, the thread and the view: `HOLE_TAPPED_M6_TOP_...
 |---|---|---|
 | `HOLE` | hidden | What the hole is, such as `M6 - 6H, 9 deep, drill %%c5 x 13 deep` |
 | `SIZE` | hidden | Thread size |
-| `KIND` | hidden | `Clearance`, `Tapped`, `Counterbore` or `Countersink` |
+| `KIND` | hidden | `Clearance`, `Tapped`, `Counterbore`, `Countersink` or `Plain` |
 
 ## Hole chart: `HOLECHART_*`
 
@@ -284,3 +284,13 @@ pressure angle, profile shift, the pitch, tip, root and base diameters, and the 
 | Tag | Shown | Value |
 |---|---|---|
 | `LENGTH` | hidden | On the sign: length of the axis |
+
+## Hole note and pitch circle: `HOLENOTE_*` and `PITCHCIRCLE_*`
+
+`PITCHCIRCLE_*` is a centre line without tags. The holes of a pattern are `HOLE_*`.
+
+| Tag | Shown | Value |
+|---|---|---|
+| `NOTE_1`, `NOTE_2`, ... | yes | Texts of the note between its signs |
+| `HOLE` | hidden | What the hole is, in words |
+| `COUNT` | hidden | How many there are |
