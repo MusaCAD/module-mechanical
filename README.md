@@ -85,6 +85,16 @@ of the spring, and puts them in a data table if you like.
 command line gives the largest pressure angle and warns when the roller is too large for the curve. The
 displacement diagram can go beside it.
 
+`STEELSHAPE` (`STS`) draws rolled steel: IPE, HEA and HEB beams, Indian MB beams and MC channels, angles,
+square and rectangular tubes, round tubes, and flat, round and square bars. Draw the section, the front or
+the top at any length. The mass goes with the part, and the command line gives the area and the second
+moments of area.
+
+`SCREWJOINT` (`SJT`) draws what holds two plates together: a bolt with its nut and washers, a screw or a
+socket screw in a tapped hole, or a socket screw with its head sunk in. Give the thickness of the plates:
+the holes are drawn and the length of the screw is chosen. Each screw, washer and nut is a part of its own
+for the parts list.
+
 ### Holes
 
 `SCREWHOLE` (`SHL`) draws a hole for a screw from above or in section: a clearance hole (ISO 273,
@@ -216,6 +226,10 @@ what bearing makers commonly list, and I have not checked each one against a cat
 
 The least pulley diameters are common practice. The spring formulas are the usual ones for round wire and
 for disc springs; for disc springs they agree with the loads in the tables to about 2%.
+
+The areas and masses of steel shapes are calculated from the outline as drawn. IPE, HEA and HEB agree with
+IS 12778 to 0.6%, the others with their standards to about 1%. IPE 80 and 500 and HEB 280 were not in
+the tables I could read.
 
 ## Installing
 

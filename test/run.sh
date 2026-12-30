@@ -150,4 +150,11 @@ said "Force at 3/4 of its travel, 3.3 mm: 11976 N."
 said "pitch diameter 77.16, tip 82.40"
 said "Stroke 20 mm, largest pressure angle 28.4 degrees"
 said "5 balloons."
+draw joints
+for text in "PART_IPE200_Section_" "SCREWJOINT_" "Hexagon head bolt M10 x 45" "ISO 4762 - M8 x 20" "ISO 4032 - M10"; do has "$text"; done
+said "IPE 200: area 28.49 cm2, 22.37 kg/m"
+said "The wall is too thick for this size."
+said "5 balloons."
+row QTY_2 2
+row NAME_2 "Plain washer M10"
 echo ok

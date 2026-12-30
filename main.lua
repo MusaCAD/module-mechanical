@@ -50,4 +50,6 @@ return {
     BELTPULLEY = require "pulley".command,
     SPRING = require "spring".command,
     CAM = require "cam".command,
+    SCREWJOINT = require "screw_joint",
+    STEELSHAPE = require "steel_shape".command,
 }

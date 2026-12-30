@@ -310,3 +310,21 @@ pressure angle, profile shift, the pitch, tip, root and base diameters, and the 
 
 `SPROCKETDATA_*` and `SPRINGDATA_*` are the tables, with `WHAT_1`, `SIGN_1` (not for springs) and `VALUE_1` and so on.
 `CAMDIAGRAM_*` is the displacement diagram, with `MOTION`.
+
+## Steel shape: `PART_*`
+
+`PART_IPE200_Section_...`: the name goes on with the shape and the view. `NAME`, `STANDARD`, `MATERIAL` and
+`LENGTH` are as for standard parts.
+
+| Tag | Shown | Value |
+|---|---|---|
+| `MASS` | hidden | Mass in kg at its length |
+
+## Screw joint: `SCREWJOINT_*`
+
+This block is the holes in the plates. The screw, washers and nut are `PART_*` blocks.
+
+| Tag | Shown | Value |
+|---|---|---|
+| `SIZE` | hidden | Thread size |
+| `CLAMPED` | hidden | Thickness of the first plate |

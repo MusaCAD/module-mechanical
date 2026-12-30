@@ -45,14 +45,16 @@
     {"name": "SPROCKET", "alias": "SPK", "description": "Draws a chain wheel for a roller chain from ISO 606, with its data table.", "icon": "icons/sprocket.svg"},
     {"name": "BELTPULLEY", "alias": "BPY", "description": "Draws a V-belt pulley with its grooves, from the front or in section.", "icon": "icons/belt-pulley.svg"},
     {"name": "SPRING", "alias": "SPR", "description": "Draws a compression, extension, torsion or disc spring and works out its rate.", "icon": "icons/spring.svg"},
-    {"name": "CAM", "alias": "CMP", "description": "Draws a disc cam for a roller follower from its motion, with the displacement diagram.", "icon": "icons/cam.svg"}
+    {"name": "CAM", "alias": "CMP", "description": "Draws a disc cam for a roller follower from its motion, with the displacement diagram.", "icon": "icons/cam.svg"},
+    {"name": "SCREWJOINT", "alias": "SJT", "description": "Draws plates held by a bolt or a screw, with the holes, washers and nut that belong to it.", "icon": "icons/screw-joint.svg"},
+    {"name": "STEELSHAPE", "alias": "STS", "description": "Draws a rolled steel section, its front or its top, with its mass for the parts list.", "icon": "icons/steel-shape.svg"}
   ],
   "ribbon": [
     {"tab": "Mechanical", "panel": "Symbols", "commands": ["SURFTEXTURE", "WELDSYMBOL", "EDGESYMBOL", "DATUMTARGET", "TAPERSYMBOL", "CENTERHOLE", "CHAMFERNOTE", "WELDBEAD"]},
     {"tab": "Mechanical", "panel": "Sheet", "commands": ["DRAWINGFRAME", "PROJECTIONSYMBOL", "REVISIONLIST", "SECTIONLINE", "DETAILVIEW", "SYMMETRYLINE", "HIDEBEHIND"]},
     {"tab": "Mechanical", "panel": "Tolerances", "commands": ["FITTOLERANCE", "FITSLIST", "TOLERANCECHART", "GENERALTOLERANCE"]},
     {"tab": "Mechanical", "panel": "Holes", "commands": ["SCREWHOLE", "HOLENOTE", "HOLEPATTERN", "HOLECHART"]},
-    {"tab": "Mechanical", "panel": "Parts", "commands": ["STANDARDPART"]},
+    {"tab": "Mechanical", "panel": "Parts", "commands": ["STANDARDPART", "SCREWJOINT", "STEELSHAPE"]},
     {"tab": "Mechanical", "panel": "Machine", "commands": ["SHAFT", "KEYWAY", "SHAFTBREAK", "SPURGEAR", "SPROCKET", "BELTPULLEY", "SPRING", "CAM"]},
     {"tab": "Mechanical", "panel": "Balloons", "commands": ["BALLOON", "BALLOONALL", "BALLOONALIGN", "BALLOONNUMBER", "PARTSLIST"]}
   ]
