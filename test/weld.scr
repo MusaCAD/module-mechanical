@@ -158,5 +158,37 @@ A
 3.5
 350,-60
 365,-40
+WLD
+Spot
+d5
+3 x (40)
+None
+Spot
+d5
+3 x (40)
+None
+No
+No
+21
+A
+3.5
+0,-120
+15,-100
+WLD
+Seam
+c4
+60
+None
+None
+.
+.
+None
+No
+No
+.
+A
+3.5
+70,-120
+85,-100
 EXPORT weld.dxf
 2000

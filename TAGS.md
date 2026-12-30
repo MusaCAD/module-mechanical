@@ -65,7 +65,7 @@ change the symbol.
 | `ARROW_LENGTH`, `OTHER_LENGTH` | yes | Length, or number, length and spacing, such as `6x50(100)` |
 | `TAIL` | yes | Process or other note |
 | `SYSTEM` | hidden | `A` or `B` of ISO 2553 |
-| `ARROW_WELD`, `OTHER_WELD` | hidden | `Fillet`, `Square`, `V`, `Bevel`, `Y`, `HalfY`, `U`, `J`, `Plug` or `Backing` |
+| `ARROW_WELD`, `OTHER_WELD` | hidden | `Fillet`, `Square`, `V`, `Bevel`, `Y`, `HalfY`, `U`, `J`, `Plug`, `Spot`, `Seam` or `Backing` |
 | `ARROW_FINISH`, `OTHER_FINISH` | hidden | `Flat`, `Convex` or `Concave` |
 | `AROUND` | hidden | `Yes` for a weld all around |
 | `SITE` | hidden | `Yes` for a weld made on site |

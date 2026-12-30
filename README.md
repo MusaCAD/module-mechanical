@@ -96,9 +96,10 @@ and puts the name of the section view, such as `A-A`, where you pick.
 requirements, the production method, the lay and the machining allowance in the places of
 ISO 1302:2002. The values are block attributes, so a double-click changes them later.
 
-`WELDSYMBOL` (`WLD`) puts a weld symbol on a joint: fillet, square, V, bevel, Y, half Y, U, J, plug and
-backing welds on the arrow's side, the other side or both, with sizes, lengths, finish, weld all
-around, weld on site and the process. It draws both systems of ISO 2553: A with the dashed line, and B,
+`WELDSYMBOL` (`WLD`) puts a weld symbol on a joint: fillet, square, V, bevel, Y, half Y, U, J, plug, spot,
+seam and backing welds on the arrow's side, the other side or both, with sizes, lengths, finish, weld
+all around, weld on site and the process. A spot or seam weld between the sheets has the same weld on both
+sides, and its symbol stands on the line. It draws both systems of ISO 2553: A with the dashed line, and B,
 where the arrow's side is below the line. Sizes and lengths are written as given: `a5`, `z7`,
 `6x50(100)`.
 
@@ -141,7 +142,7 @@ gives only the least depth. If a value differs from your standard, please open a
 ISO 21920-1:2021 has since replaced ISO 1302. Its own symbol is not drawn yet.
 
 The shapes and places of the weld symbols follow common practice for ISO 2553. If one differs from
-the standard, please open an issue. Spot and seam welds are not there yet.
+the standard, please open an issue.
 
 Datum targets follow ISO 5459 and section lines ISO 128-44 as they are commonly drawn. The size of the
 target circle and of the arrows is my own choice, scaled from the text height.

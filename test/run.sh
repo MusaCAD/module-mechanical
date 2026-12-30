@@ -47,7 +47,7 @@ row NAME_1 "BOLT"
 
 "$musacad" --script "$work/weld.scr" > "$work/log"
 cp "$work/weld.dxf" "$work/result.dxf"
-for text in "WELD_A_R_3.5_Filletsl_-" "a5" "6x50(100)" "ARROW_WELD" "HalfY" "GMAW" "_S"; do has "$text"; done
+for text in "WELD_A_R_3.5_Filletsl_-" "a5" "6x50(100)" "ARROW_WELD" "HalfY" "GMAW" "_S" "Spot" "Seam" "d5"; do has "$text"; done
 "$musacad" --script "$work/fit.scr" > "$work/log"
 cp "$work/fit.dxf" "$work/result.dxf"
 grep -q "25 H7 +0.021 0, from 25.000 to 25.021" "$work/log" || { echo "the limits of 25 H7 are wrong"; exit 1; }

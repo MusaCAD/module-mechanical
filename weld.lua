@@ -71,8 +71,21 @@ local WELDS = {
         line({{0, 0}, {TALL, 0}}, {-1, 0}, true)
         return TALL, {0, TALL / 2}, {TALL, TALL / 2}
     end,
+    -- `center` is where the middle of a weld between two sheets stands: on the reference line when
+    -- the weld is on neither side.
+    Spot = function(line, center)
+        local r = TALL / 2
+        line({{0, center}, {TALL, center}}, {1, 1}, true)
+        return TALL, {0, center + r}, {TALL, center + r}
+    end,
+    Seam = function(line, center)
+        local r, over = TALL / 2, 0.25
+        line({{over, center}, {over + TALL, center}}, {1, 1}, true)
+        for _, y in ipairs({center - 0.22, center + 0.22}) do line({{0, y}, {TALL + 2 * over, y}}) end
+        return TALL + 2 * over, {over, center + r}, {over + TALL, center + r}
+    end,
 }
-local NAMES = {NONE, "Fillet", "Square", "V", "Bevel", "Y", "HalfY", "U", "J", "Plug", "Backing"}
+local NAMES = {NONE, "Fillet", "Square", "V", "Bevel", "Y", "HalfY", "U", "J", "Plug", "Backing", "Spot", "Seam"}
 local FINISHES = {NONE, "Flat", "Convex", "Concave"}
 
 -- What was last used, shown again the next time.
@@ -102,6 +115,8 @@ local function symbol(v, way, at)
     local tail = plain(v.tail)
     local both_same = same(arrow, other)
     local dashed = v.system == "A" and not both_same
+    -- A spot or seam weld that is the same on both sides is between the sheets: one sign on the line.
+    local between = both_same and (arrow.weld == "Spot" or arrow.weld == "Seam")
     -- Where a side's symbols stand, and whether they go up from there or down.
     if v.system == "A" then
         arrow.base, arrow.up, other.base, other.up = 0, 1, dashed and -0.5 or 0, -1
@@ -119,7 +134,7 @@ local function symbol(v, way, at)
     local widest = 0
     for _, side in ipairs({arrow, other}) do
         if side.weld ~= NONE then
-            local w = WELDS[side.weld](function() end)
+            local w = WELDS[side.weld](function() end, 0)
             if side.weld == "Fillet" and side.finish ~= NONE then w = w + 0.4 end
             widest = math.max(widest, w)
         end
@@ -164,7 +179,7 @@ local function symbol(v, way, at)
             for i, b in ipairs(bulges or {}) do turned[i] = b * side.up end
             line(out, {bulges = turned, closed = closed})
         end
-        local _, a, b = WELDS[side.weld](placed)
+        local _, a, b = WELDS[side.weld](placed, between and 0 or TALL / 2)
         if side.finish ~= NONE then
             local dx, dy = b[1] - a[1], b[2] - a[2]
             local l = math.sqrt(dx * dx + dy * dy)
@@ -179,7 +194,7 @@ local function symbol(v, way, at)
         value(tag .. "_LENGTH", side.length, left + after, y, "left", "Length")
     end
     draw_side(arrow, "ARROW")
-    draw_side(other, "OTHER")
+    if not between then draw_side(other, "OTHER") end
 
     if v.around then parts[#parts + 1] = d:circle({0, 0}, 0.4 * h) end
     if v.site then
