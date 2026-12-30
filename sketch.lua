@@ -175,14 +175,18 @@ function sketch:draw(d, dx, dy)
     return out
 end
 
+-- The blocks each new drawing has already.
+local defined = setmetatable({}, {__mode = "k"})
+
 --- Draws it into `d` as one block whose name begins with `prefix`, and puts it at x, y. The options
 --- are angle and scale. Gives the reference.
 function sketch:place(d, prefix, x, y, options)
     options = options or {}
     local name = prefix .. "_" .. checksum(self.items)
-    if not self.defined then
+    defined[d] = defined[d] or {}
+    if not defined[d][name] then
         d:block(name, self:draw(d), {0, 0})
-        self.defined = name
+        defined[d][name] = true
     end
     return d:insert(name, {x or 0, y or 0}, {angle = options.angle, scale = options.scale, attributes = self.values})
 end
