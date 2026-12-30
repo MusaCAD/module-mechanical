@@ -28,4 +28,9 @@ return {
     DRAWINGFRAME = frame.command,
     DATUMTARGET = require "datum_target",
     SECTIONLINE = require "section_line",
+    EDGESYMBOL = require "edge_symbol",
+    TAPERSYMBOL = require "taper_symbol",
+    CENTERHOLE = require "center_hole".command,
+    CHAMFERNOTE = require "chamfer_note",
+    WELDBEAD = require "weld_bead",
 }

@@ -112,4 +112,15 @@ row TARGET B1
 row LETTER B
 row VIEW A-A
 grep -q "A datum is named with capital letters" "$work/log" || { echo "a datum in small letters was let through"; exit 1; }
+draw() { # a script that draws NAME.dxf
+    "$musacad" --script "$work/$1.scr" > "$work/log" || { cat "$work/log"; exit 1; }
+    cp "$work/$1.dxf" "$work/result.dxf"
+}
+said() { grep -qF -- "$1" "$work/log" || { echo "not said: $1"; exit 1; }; }
+draw symbols
+for text in "EDGE_" "TAPER_" "CENTERHOLE_SIGN_" "CENTERHOLE_SECTION_" "ISO 6411-B 2.5/8" "CHAMFER_" "2 x 45%%d" "WELDBEAD_" "WELDBEAD_END_"; do has "$text"; done
+said "Taper 1:50: 1.146 degrees between the sides."
+said "Taper 1:10: 5.725 degrees between the sides."
+said "ISO 6411 has type B from 1 to 10 mm."
+row COUNT 3
 echo ok

@@ -32,6 +32,8 @@ function sketch:rectangle(x1, y1, x2, y2, style)
 end
 --- A hatch inside loops of points.
 function sketch:hatch(loops, scale, angle) return add(self, "hatch", "thin", loops, scale or 1, angle or 0) end
+--- The inside of loops of points, filled.
+function sketch:fill(loops) return add(self, "hatch", "thin", loops, 1, 0, "SOLID") end
 --- A text that never changes.
 function sketch:text(x, y, text, height) return add(self, "text", "", x, y, text, height) end
 --- A value that can be changed in the drawing and read by other programs.
@@ -61,7 +63,7 @@ function sketch:mirror_down()
                 loops[k] = {}
                 for n, p in ipairs(loop) do loops[k][n] = {p[1], -p[2]} end
             end
-            self:hatch(loops, e[2], e[3])
+            add(self, "hatch", e.style, loops, e[2], e[3], e[4])
         end
     end
     return self
@@ -164,7 +166,7 @@ function sketch:draw(d, dx, dy)
         elseif e.kind == "hatch" then
             local loops = {}
             for i, loop in ipairs(e[1]) do loops[i] = d:polyline(moved(loop), {closed = true}) end
-            made = d:hatch(loops, {scale = e[2], angle = e[3]})
+            made = d:hatch(loops, {pattern = e[4], scale = e[2], angle = e[3]})
             for _, loop in ipairs(loops) do loop:delete() end
         end
         if made then

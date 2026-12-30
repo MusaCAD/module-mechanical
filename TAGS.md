@@ -207,3 +207,41 @@ pressure angle, profile shift, the pitch, tip, root and base diameters, and the 
 |---|---|---|
 | `LETTER`, `LETTER_END` | yes | The letter at each end of the cutting plane, such as `A` |
 | `VIEW` | yes | In `SECTIONVIEW_*`: the name of the view, such as `A-A` |
+
+## Edge: `EDGE_*`
+
+| Tag | Shown | Value |
+|---|---|---|
+| `SIZE`, `LOWER` | yes | Size, such as `-0.3`, or its upper and lower limit |
+| `UP`, `ALONG` | yes | Size for the upright or the level direction only |
+| `SIZE_OTHER` | yes | Size of the other edges, in brackets |
+
+## Taper: `TAPER_*`
+
+| Tag | Shown | Value |
+|---|---|---|
+| `RATIO` | yes | Ratio, such as `1:50` or `3%` |
+| `KIND` | hidden | `Taper` or `Slope` |
+| `ANGLE` | hidden | Angle in degrees |
+
+## Centre hole: `CENTERHOLE_SIGN_*` and `CENTERHOLE_SECTION_*`
+
+| Tag | Shown | Value |
+|---|---|---|
+| `CENTERHOLE` | on the sign | Centre hole, such as `ISO 6411-B 2.5/8` |
+| `NEED` | hidden | On the finished part it is `Required`, `Allowed` or `Unwanted` |
+
+## Chamfer: `CHAMFER_*`
+
+| Tag | Shown | Value |
+|---|---|---|
+| `CHAMFER` | yes | Chamfer, such as `2 x 45%%d` or `C2` |
+
+## Weld bead: `WELDBEAD_*`
+
+`WELDBEAD_END_*` is the end of a weld in section, with only `SIZE`.
+
+| Tag | Shown | Value |
+|---|---|---|
+| `WIDTH`, `LENGTH`, `COUNT` | hidden | Width, length of each weld and number of welds |
+| `SIZE` | hidden | Leg length |

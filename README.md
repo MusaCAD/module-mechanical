@@ -109,6 +109,21 @@ cross, a target line between two crosses, or a target area, round or rectangular
 symbol has the datum letter and target number, such as `A1`, and the size of an area above them.
 The number goes up by one for the next target.
 
+`EDGESYMBOL` (`EDG`) marks how much burr or undercut an edge may have, as in ISO 13715: `+0.3` allows a
+burr, `-0.3` takes material away. It can hold two limits, a direction, the sign for all around, and the
+other edges in brackets.
+
+`TAPERSYMBOL` (`TPS`) puts the sign of a taper or a slope with its ratio. Pick the two lines and the ratio is
+measured, or type it: `1:50` or `3%`.
+
+`CENTERHOLE` (`CTH`) marks a centre hole of type A, B or R at the end of a shaft as in ISO 6411: it stays,
+it may stay, or it must not. It can also draw the hole in section.
+
+`CHAMFERNOTE` (`CHN`) measures a chamfer you pick and writes `2 x 45°` or `C2` on a leader.
+
+`WELDBEAD` (`WBD`) draws a weld as it looks: its ripples along a line, in one run or in lengths with gaps, or
+its filled end in section.
+
 ### Balloons and the parts list
 
 `BALLOON` (`BLN`) numbers a part: pick the part, then the place of the balloon, and fill in the item

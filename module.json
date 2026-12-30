@@ -25,10 +25,15 @@
     {"name": "FITTOLERANCE", "alias": "FTL", "description": "Puts a tolerance class or a fit, such as H7/g6, on a dimension, with its limits from ISO 286.", "icon": "icons/fit-tolerance.svg"},
     {"name": "FITSLIST", "alias": "FTS", "description": "Lists the tolerance classes used in the drawing with their limits, or brings the list up to date.", "icon": "icons/fits-list.svg"},
     {"name": "TOLERANCECHART", "alias": "TCH", "description": "Draws the limits of some tolerance classes over a range of sizes.", "icon": "icons/tolerance-chart.svg"},
-    {"name": "GENERALTOLERANCE", "alias": "GTL", "description": "Adds the ISO 2768 general tolerances note, with its tables if you like.", "icon": "icons/general-tolerance.svg"}
+    {"name": "GENERALTOLERANCE", "alias": "GTL", "description": "Adds the ISO 2768 general tolerances note, with its tables if you like.", "icon": "icons/general-tolerance.svg"},
+    {"name": "EDGESYMBOL", "alias": "EDG", "description": "Marks how much burr or undercut an edge may have, as in ISO 13715.", "icon": "icons/edge-symbol.svg"},
+    {"name": "TAPERSYMBOL", "alias": "TPS", "description": "Puts the sign for a taper or a slope with its ratio, measured from two lines if you like.", "icon": "icons/taper-symbol.svg"},
+    {"name": "CENTERHOLE", "alias": "CTH", "description": "Marks a centre hole in the end of a shaft as in ISO 6411, or draws it in section.", "icon": "icons/center-hole.svg"},
+    {"name": "CHAMFERNOTE", "alias": "CHN", "description": "Measures a chamfer and writes its size on a leader.", "icon": "icons/chamfer-note.svg"},
+    {"name": "WELDBEAD", "alias": "WBD", "description": "Draws a weld as it looks: the ripples of its bead, or its end in section.", "icon": "icons/weld-bead.svg"}
   ],
   "ribbon": [
-    {"tab": "Mechanical", "panel": "Symbols", "commands": ["SURFTEXTURE", "WELDSYMBOL", "DATUMTARGET"]},
+    {"tab": "Mechanical", "panel": "Symbols", "commands": ["SURFTEXTURE", "WELDSYMBOL", "EDGESYMBOL", "DATUMTARGET", "TAPERSYMBOL", "CENTERHOLE", "CHAMFERNOTE", "WELDBEAD"]},
     {"tab": "Mechanical", "panel": "Sheet", "commands": ["DRAWINGFRAME", "SECTIONLINE"]},
     {"tab": "Mechanical", "panel": "Tolerances", "commands": ["FITTOLERANCE", "FITSLIST", "TOLERANCECHART", "GENERALTOLERANCE"]},
     {"tab": "Mechanical", "panel": "Holes", "commands": ["SCREWHOLE", "HOLECHART"]},
