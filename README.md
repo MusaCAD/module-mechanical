@@ -69,6 +69,22 @@ pressure angle and profile shift: the involute teeth, a simple view of its circl
 Its data table has the diameters, and for an external gear the span over k teeth for checking it. When
 the teeth would be undercut, the command line says so; the drawing shows them without it.
 
+`SPROCKET` (`SPK`) draws the chain wheel for a roller chain of ISO 606, 05B to 32B, with one or more
+strands: its teeth, a simple view or a section with its hub, and a data table.
+
+`BELTPULLEY` (`BPY`) draws a pulley for classical V-belts, Z to E, in section or from the front. The angle
+of the grooves follows from the diameter, and the command line warns when the pulley is small for its
+belt.
+
+`SPRING` (`SPR`) draws a compression, extension or torsion spring, or a stack of disc springs of the
+series A, B and C, from the side, in section or simplified. It works out the rate, the force and the stress
+of the spring, and puts them in a data table if you like.
+
+`CAM` (`CMP`) draws a disc cam with a roller follower. Type its motion as angle and rise:
+`120:20, 60:0, 120:-20, 60:0`. The follower moves by a cycloidal, harmonic, polynomial or linear law. The
+command line gives the largest pressure angle and warns when the roller is too large for the curve. The
+displacement diagram can go beside it.
+
 ### Holes
 
 `SCREWHOLE` (`SHL`) draws a hole for a screw from above or in section: a clearance hole (ISO 273,
@@ -197,6 +213,9 @@ target circle and of the arrows is my own choice, scaled from the text height.
 
 The sizes of roller, angular contact and thrust bearings, and of ball bearings over 50 mm, are typed from
 what bearing makers commonly list, and I have not checked each one against a catalogue.
+
+The least pulley diameters are common practice. The spring formulas are the usual ones for round wire and
+for disc springs; for disc springs they agree with the loads in the tables to about 2%.
 
 ## Installing
 

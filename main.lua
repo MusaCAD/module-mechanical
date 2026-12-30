@@ -46,4 +46,8 @@ return {
     BALLOONALL = tools.every,
     BALLOONALIGN = tools.align,
     BALLOONNUMBER = tools.number,
+    SPROCKET = require "sprocket".command,
+    BELTPULLEY = require "pulley".command,
+    SPRING = require "spring".command,
+    CAM = require "cam".command,
 }

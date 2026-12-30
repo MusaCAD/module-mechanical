@@ -143,4 +143,11 @@ said "The parts list is up to date: 2 items."
 row NAME_1 BOLT
 row NAME_2 PLATE
 row QTY_2 2
+draw machine
+for text in "SPRING_COMPRESSION_" "SPRING_DISC_" "SPRINGDATA_" "SPROCKET_08B_Z19_FRONT_" "SPROCKETDATA_" "PULLEY_A_125_SECTION_" "CAM_" "CAMDIAGRAM_"; do has "$text"; done
+said "Rate: 6.632 N/mm."
+said "Force at 3/4 of its travel, 3.3 mm: 11976 N."
+said "pitch diameter 77.16, tip 82.40"
+said "Stroke 20 mm, largest pressure angle 28.4 degrees"
+said "5 balloons."
 echo ok

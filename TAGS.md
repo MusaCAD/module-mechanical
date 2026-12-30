@@ -294,3 +294,19 @@ pressure angle, profile shift, the pitch, tip, root and base diameters, and the 
 | `NOTE_1`, `NOTE_2`, ... | yes | Texts of the note between its signs |
 | `HOLE` | hidden | What the hole is, in words |
 | `COUNT` | hidden | How many there are |
+
+## Chain wheels, pulleys, springs and cams
+
+`SPROCKET_*`, `PULLEY_*`, `SPRING_*` and `CAM_*` are parts: `PARTSLIST` counts them.
+
+| Tag | Shown | Value |
+|---|---|---|
+| `NAME`, `STANDARD`, `MATERIAL` | hidden | Name, standard and material. A cam has no standard |
+| `CHAIN`, `TEETH` | hidden | On a chain wheel: chain and strands, such as `08B-1`, and number of teeth |
+| `GROOVE` | hidden | On a pulley: belt, angle and depth of the groove |
+| `TURNS`, `RATE` | hidden | On a wire spring: active turns and rate |
+| `COUNT` | hidden | On disc springs: number of discs |
+| `MOTION`, `LAW` | hidden | On a cam: the motion as typed and its law |
+
+`SPROCKETDATA_*` and `SPRINGDATA_*` are the tables, with `WHAT_1`, `SIGN_1` (not for springs) and `VALUE_1` and so on.
+`CAMDIAGRAM_*` is the displacement diagram, with `MOTION`.

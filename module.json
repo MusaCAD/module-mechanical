@@ -41,14 +41,19 @@
     {"name": "HOLEPATTERN", "alias": "HPT", "description": "Puts holes on a pitch circle or in a grid, with their centre lines.", "icon": "icons/hole-pattern.svg"},
     {"name": "BALLOONALL", "alias": "BAA", "description": "Numbers every part that is a block and has no balloon yet, in one row.", "icon": "icons/balloon-all.svg"},
     {"name": "BALLOONALIGN", "alias": "BLA", "description": "Puts balloons in a row, evenly spaced, and takes their leaders along.", "icon": "icons/balloon-align.svg"},
-    {"name": "BALLOONNUMBER", "alias": "BNR", "description": "Gives balloons new numbers in the order you pick them.", "icon": "icons/balloon-number.svg"}
+    {"name": "BALLOONNUMBER", "alias": "BNR", "description": "Gives balloons new numbers in the order you pick them.", "icon": "icons/balloon-number.svg"},
+    {"name": "SPROCKET", "alias": "SPK", "description": "Draws a chain wheel for a roller chain from ISO 606, with its data table.", "icon": "icons/sprocket.svg"},
+    {"name": "BELTPULLEY", "alias": "BPY", "description": "Draws a V-belt pulley with its grooves, from the front or in section.", "icon": "icons/belt-pulley.svg"},
+    {"name": "SPRING", "alias": "SPR", "description": "Draws a compression, extension, torsion or disc spring and works out its rate.", "icon": "icons/spring.svg"},
+    {"name": "CAM", "alias": "CMP", "description": "Draws a disc cam for a roller follower from its motion, with the displacement diagram.", "icon": "icons/cam.svg"}
   ],
   "ribbon": [
     {"tab": "Mechanical", "panel": "Symbols", "commands": ["SURFTEXTURE", "WELDSYMBOL", "EDGESYMBOL", "DATUMTARGET", "TAPERSYMBOL", "CENTERHOLE", "CHAMFERNOTE", "WELDBEAD"]},
     {"tab": "Mechanical", "panel": "Sheet", "commands": ["DRAWINGFRAME", "PROJECTIONSYMBOL", "REVISIONLIST", "SECTIONLINE", "DETAILVIEW", "SYMMETRYLINE", "HIDEBEHIND"]},
     {"tab": "Mechanical", "panel": "Tolerances", "commands": ["FITTOLERANCE", "FITSLIST", "TOLERANCECHART", "GENERALTOLERANCE"]},
     {"tab": "Mechanical", "panel": "Holes", "commands": ["SCREWHOLE", "HOLENOTE", "HOLEPATTERN", "HOLECHART"]},
-    {"tab": "Mechanical", "panel": "Parts", "commands": ["STANDARDPART", "KEYWAY", "SHAFT", "SHAFTBREAK", "SPURGEAR"]},
+    {"tab": "Mechanical", "panel": "Parts", "commands": ["STANDARDPART"]},
+    {"tab": "Mechanical", "panel": "Machine", "commands": ["SHAFT", "KEYWAY", "SHAFTBREAK", "SPURGEAR", "SPROCKET", "BELTPULLEY", "SPRING", "CAM"]},
     {"tab": "Mechanical", "panel": "Balloons", "commands": ["BALLOON", "BALLOONALL", "BALLOONALIGN", "BALLOONNUMBER", "PARTSLIST"]}
   ]
 }
