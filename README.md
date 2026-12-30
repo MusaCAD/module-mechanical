@@ -37,11 +37,19 @@ ISO 2768-1 and -2 for lengths, radii and chamfers, angles, and shape and positio
 - hexagon head bolts (ISO 4014) and screws (ISO 4017), M3 to M48,
 - socket head cap screws (ISO 4762), M3 to M36, and countersunk socket screws (ISO 10642), M3 to M20,
 - socket set screws with a flat, cone, dog or cup point (ISO 4026 to 4029), M1.6 to M24,
-- hexagon nuts (ISO 4032), M3 to M48, and plain washers (ISO 7089), M3 to M36,
+- slotted cheese head (ISO 1207) and countersunk (ISO 2009) screws, M1.6 to M10,
+- hexagon nuts (ISO 4032), M3 to M48, thin nuts (ISO 4035), M1.6 to M48, and slotted nuts (DIN 935),
+  M4 to M48, with the split pin they take,
+- plain washers (ISO 7089) and spring lock washers (DIN 127), M3 to M36,
 - parallel pins (ISO 2338, m6) and hardened dowel pins (ISO 8734), 1 to 20 mm,
-- split pins (ISO 1234) for holes of 0.6 to 20 mm,
-- deep groove ball bearings of the 60, 62 and 63 series, bores 10 to 50 mm,
-- retaining rings for shafts (DIN 471), 3 to 70 mm, with the groove they need.
+- split pins (ISO 1234) for holes of 0.6 to 20 mm, taper pins (ISO 2339), 0.6 to 50 mm, and clevis pins
+  with a head (ISO 2341), 3 to 50 mm,
+- Woodruff keys (ISO 3912), 1 to 10 mm wide,
+- deep groove ball bearings of the 60, 62 and 63 series, bores 10 to 100 mm, cylindrical roller bearings
+  NU2 and NU3, angular contact ball bearings 72 and 73, and thrust ball bearings 511 and 512,
+- retaining rings for shafts (DIN 471), 3 to 70 mm, and for bores (DIN 472), 8 to 75 mm, with the groove
+  they need,
+- O-rings of the five ISO 3601 sections, 1.8 to 7 mm.
 
 Each part is a block whose hidden values give its name, standard and material. `BALLOON` fills them
 in, and `PARTSLIST` counts the part. Lengths outside the standard's range are refused, and a bolt too
@@ -137,6 +145,9 @@ the standard, please open an issue. Spot and seam welds are not there yet.
 
 Datum targets follow ISO 5459 and section lines ISO 128-44 as they are commonly drawn. The size of the
 target circle and of the arrows is my own choice, scaled from the text height.
+
+The sizes of roller, angular contact and thrust bearings, and of ball bearings over 50 mm, are typed from
+what bearing makers commonly list, and I have not checked each one against a catalogue.
 
 ## Installing
 

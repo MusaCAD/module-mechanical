@@ -6,6 +6,7 @@
 -- fills in the name and PARTSLIST counts it.
 
 local items = require "items"
+local more = require "more_parts"
 local sketch = require "sketch"
 
 local parts = {}
@@ -110,13 +111,19 @@ local WASHERS = {
 local BEARINGS = {
     ["6000"] = {10, 26, 8}, ["6001"] = {12, 28, 8}, ["6002"] = {15, 32, 9}, ["6003"] = {17, 35, 10}, ["6004"] = {20, 42, 12},
     ["6005"] = {25, 47, 12}, ["6006"] = {30, 55, 13}, ["6007"] = {35, 62, 14}, ["6008"] = {40, 68, 15}, ["6009"] = {45, 75, 16},
-    ["6010"] = {50, 80, 16},
+    ["6010"] = {50, 80, 16}, ["6011"] = {55, 90, 18}, ["6012"] = {60, 95, 18}, ["6013"] = {65, 100, 18}, ["6014"] = {70, 110, 20},
+    ["6015"] = {75, 115, 20}, ["6016"] = {80, 125, 22}, ["6017"] = {85, 130, 22}, ["6018"] = {90, 140, 24}, ["6019"] = {95, 145, 24},
+    ["6020"] = {100, 150, 24},
     ["6200"] = {10, 30, 9}, ["6201"] = {12, 32, 10}, ["6202"] = {15, 35, 11}, ["6203"] = {17, 40, 12}, ["6204"] = {20, 47, 14},
     ["6205"] = {25, 52, 15}, ["6206"] = {30, 62, 16}, ["6207"] = {35, 72, 17}, ["6208"] = {40, 80, 18}, ["6209"] = {45, 85, 19},
-    ["6210"] = {50, 90, 20},
+    ["6210"] = {50, 90, 20}, ["6211"] = {55, 100, 21}, ["6212"] = {60, 110, 22}, ["6213"] = {65, 120, 23}, ["6214"] = {70, 125, 24},
+    ["6215"] = {75, 130, 25}, ["6216"] = {80, 140, 26}, ["6217"] = {85, 150, 28}, ["6218"] = {90, 160, 30}, ["6219"] = {95, 170, 32},
+    ["6220"] = {100, 180, 34},
     ["6300"] = {10, 35, 11}, ["6301"] = {12, 37, 12}, ["6302"] = {15, 42, 13}, ["6303"] = {17, 47, 14}, ["6304"] = {20, 52, 15},
     ["6305"] = {25, 62, 17}, ["6306"] = {30, 72, 19}, ["6307"] = {35, 80, 21}, ["6308"] = {40, 90, 23}, ["6309"] = {45, 100, 25},
-    ["6310"] = {50, 110, 27},
+    ["6310"] = {50, 110, 27}, ["6311"] = {55, 120, 29}, ["6312"] = {60, 130, 31}, ["6313"] = {65, 140, 33}, ["6314"] = {70, 150, 35},
+    ["6315"] = {75, 160, 37}, ["6316"] = {80, 170, 39}, ["6317"] = {85, 180, 41}, ["6318"] = {90, 190, 43}, ["6319"] = {95, 200, 45},
+    ["6320"] = {100, 215, 47},
 }
 -- Retaining rings for shafts, IS 3075 (Part 1), as DIN 471, by shaft diameter: thickness s, inside
 -- diameter d3 when free, lug height a, width b at the back, lug hole d5, groove diameter d2 and
@@ -169,24 +176,47 @@ local TABLE = {HexBolt = BOLTS, HexScrew = BOLTS, SocketScrew = SOCKET, Counters
                DogSetScrew = SET_SCREWS, CupSetScrew = SET_SCREWS, Pin = PINS,
                DowelPin = DOWELS, SplitPin = SPLIT_PINS, HexNut = NUTS, Washer = WASHERS, Bearing = BEARINGS, Circlip = CIRCLIPS}
 
-local function width(size) return tonumber(size:match("^M([%d.]+)$")) or tonumber(size) end
+-- Roller and angular contact bearings of the 2 and 3 series have the same outside measures.
+for number, row in pairs(BEARINGS) do
+    local rest = number:match("^6([23]%d%d)$")
+    if rest then
+        for _, kind in ipairs({"RollerBearing", "AngularBearing"}) do
+            if row[1] >= 15 then more[kind].table[more[kind].from .. rest] = row end
+        end
+    end
+end
+for _, kind in ipairs(more.ORDER) do
+    parts.KINDS[#parts.KINDS + 1] = kind
+    STANDARD[kind], NAME[kind], TABLE[kind] = more[kind].standard, more[kind].name, more[kind].table
+end
+
+local function width(size) return tonumber(size:match("^M([%d.]+)$")) or tonumber(size:match("[%d.]+")) end
 local function pitch(size) return (BOLTS[size] or NUTS[size])[1] end
 
 --- The sizes a kind of part comes in, small first.
 function parts.sizes(kind)
     local list = {}
     for size in pairs(TABLE[kind]) do list[#list + 1] = size end
-    table.sort(list, function(a, b) return width(a) < width(b) end)
+    local order = more[kind] and more[kind].order
+    table.sort(list, function(a, b)
+        if order then return order(TABLE[kind][a], TABLE[kind][b]) end
+        return width(a) < width(b)
+    end)
     return list
 end
 
 --- Whether a part of this kind needs a length.
-function parts.has_length(kind) return kind ~= "HexNut" and kind ~= "Washer" and kind ~= "Bearing" and kind ~= "Circlip" end
+function parts.has_length(kind)
+    if more[kind] then return more[kind].range ~= nil end
+    return kind ~= "HexNut" and kind ~= "Washer" and kind ~= "Bearing" and kind ~= "Circlip"
+end
 
 --- The lengths from and to that the standard gives for a size; nil when it has no lengths.
 function parts.length_range(kind, size)
     local row = TABLE[kind][size]
-    if kind == "HexBolt" then return row[7], row[8]
+    if more[kind] then
+        if more[kind].range then return more[kind].range(row) end
+    elseif kind == "HexBolt" then return row[7], row[8]
     elseif kind == "HexScrew" then return math.max(2 * width(size), 6), math.min(row[8], 200)
     elseif kind == "SocketScrew" or kind == "CountersunkScrew" then return row[5], row[6]
     elseif SET_POINTS[kind] then return SET_POINTS[kind][size][2], SET_POINTS[kind][size][4]
@@ -224,6 +254,7 @@ end
 
 --- The size as the standard writes it: "M8 x 40", "6204", or "20 x 1.2" for a retaining ring.
 function parts.size_text(kind, size, length)
+    if more[kind] and more[kind].size_text then return more[kind].size_text(size, TABLE[kind][size], length) end
     if kind == "Circlip" then return size .. " x " .. items.number(CIRCLIPS[size][1]) end
     if kind == "Pin" then return size .. " m6 x " .. items.number(length) end
     return size .. (parts.has_length(kind) and " x " .. items.number(length) or "")
@@ -245,19 +276,21 @@ local function hexagon(s, x, y)
     return points
 end
 
--- The shank of a bolt or screw from x = 0 to the length, threaded at its end.
-local function shank(s, d, p, length, thread)
+-- The shank of a bolt or screw from x = 0, or from under its head at `head`, to the length, threaded
+-- at its end.
+local function shank(s, d, p, length, thread, head)
+    head = head or 0
     local minor = d - 1.22687 * p
     local start = length - thread
     local cut = (d - minor) / 2
-    s:line(0, d / 2, length - cut, d / 2)
-    s:line(0, -d / 2, length - cut, -d / 2)
+    s:line(head, d / 2, length - cut, d / 2)
+    s:line(head, -d / 2, length - cut, -d / 2)
     s:line(length - cut, d / 2, length, minor / 2)
     s:line(length - cut, -d / 2, length, -minor / 2)
     s:line(length, minor / 2, length, -minor / 2)
-    s:line(math.max(start, 0), minor / 2, length, minor / 2, "thin")
-    s:line(math.max(start, 0), -minor / 2, length, -minor / 2, "thin")
-    if start > 0 then s:line(start, d / 2, start, -d / 2) end
+    s:line(math.max(start, head), minor / 2, length, minor / 2, "thin")
+    s:line(math.max(start, head), -minor / 2, length, -minor / 2, "thin")
+    if start > head then s:line(start, d / 2, start, -d / 2) end
 end
 
 -- Thread seen from the end: the major diameter, with three quarters of the minor in thin line for an
@@ -279,6 +312,23 @@ local function hex_side(s, sf, from, to)
     s:line(from, e / 4, to, e / 4)
     s:line(from, -e / 4, to, -e / 4)
 end
+
+-- A nut `m` high. Gives how far it reaches from above.
+local function nut(s, d, p, sf, m, view)
+    if view == "Top" then
+        s:poly(hexagon(sf, 0, 0), {closed = true})
+        s:circle(0, 0, sf / 2, "thin")
+        thread_end(s, d, p, true)
+        return sf / math.sqrt(3)
+    end
+    hex_side(s, sf, 0, m)
+    local minor = d - 1.0825 * p
+    s:line(0, minor / 2, m, minor / 2, "hidden")
+    s:line(0, -minor / 2, m, -minor / 2, "hidden")
+    s:line(-2, 0, m + 2, 0, "center")
+end
+
+local SHARED = {hexagon = hexagon, shank = shank, thread_end = thread_end, hex_side = hex_side, nut = nut}
 
 -- A set screw from the side: the socket at x = 0, the point at the length.
 local function set_screw(s, kind, size, length)
@@ -338,15 +388,35 @@ local function split_pin(s, row, length)
     s:line(length + a, -wire, 0, -wire)
 end
 
+-- Takes away what is between two places along the axis, where another part covers it.
+local function cover(s, from, to)
+    local seen = {}
+    for _, e in ipairs(s.items) do
+        local low, high = e[1], e[3]
+        if e.kind ~= "line" or e.style == "center" or high <= from + 1e-9 or low >= to - 1e-9 then
+            seen[#seen + 1] = e
+        else
+            if low < from - 1e-9 then seen[#seen + 1] = {kind = "line", style = e.style, low, e[2], from, e[4]} end
+            if high > to + 1e-9 then seen[#seen + 1] = {kind = "line", style = e.style, to, e[2], high, e[4]} end
+        end
+    end
+    s.items = seen
+end
+
 --- The part as a sketch at 0, 0: a bolt's or a screw's bearing face, the top of a countersunk head,
---- a set screw's socket, the end of a split pin's eye, a nut's or a washer's face.
-function parts.sketch(kind, size, length, view, material)
+--- a set screw's socket, the end of a split pin's eye, a nut's or a washer's face. `covered` are two
+--- places along a bolt with a nut between them that hides it.
+function parts.sketch(kind, size, length, view, material, covered)
     local why = parts.check(kind, size, length)
     if why then error(why, 0) end
     local row, d = TABLE[kind][size], width(size)
     local s = sketch.new()
     local reach -- how far the centre lines go
-    if kind == "HexBolt" or kind == "HexScrew" then
+    if more[kind] then
+        reach = more[kind].draw(s, row, d, length, view, SHARED, size)
+        local own = more[kind].own and more[kind].own(row) or {}
+        for _, tag in ipairs({"GROOVE", "KEYWAY", "SHAFT", "SPLIT_PIN"}) do if own[tag] then s:hidden(tag, own[tag]) end end
+    elseif kind == "HexBolt" or kind == "HexScrew" then
         local p, k, sf = row[1], row[2], row[3]
         if view == "Top" then
             s:poly(hexagon(sf, 0, 0), {closed = true})
@@ -400,19 +470,7 @@ function parts.sketch(kind, size, length, view, material)
             set_screw(s, kind, size, length)
         end
     elseif kind == "HexNut" then
-        local p, sf, m = row[1], row[2], row[3]
-        if view == "Top" then
-            s:poly(hexagon(sf, 0, 0), {closed = true})
-            s:circle(0, 0, sf / 2, "thin")
-            thread_end(s, d, p, true)
-            reach = sf / math.sqrt(3)
-        else
-            hex_side(s, sf, 0, m)
-            local minor = d - 1.0825 * p
-            s:line(0, minor / 2, m, minor / 2, "hidden")
-            s:line(0, -minor / 2, m, -minor / 2, "hidden")
-            s:line(-2, 0, m + 2, 0, "center")
-        end
+        reach = nut(s, d, row[1], row[2], row[3], view)
     elseif kind == "Circlip" then
         local t, _, a, b, d5, d2 = row[1], row[2], row[3], row[4], row[5], row[6]
         local ri = d2 / 2 -- in its groove
@@ -528,6 +586,7 @@ function parts.sketch(kind, size, length, view, material)
             s:line(-2, 0, h + 2, 0, "center")
         end
     end
+    if covered then cover(s, covered[1], covered[2]) end
     if reach then
         s:line(-reach - 2, 0, reach + 2, 0, "center")
         s:line(0, -reach - 2, 0, reach + 2, "center")
@@ -546,11 +605,17 @@ function parts.prefix(kind, size, length, view)
                "_" .. view
 end
 
+-- Taper pins, clevis pins and the like have these.
+local PIN_LENGTHS = {2, 3, 4, 5, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90, 95,
+                     100, 120, 140, 160, 180, 200}
+
 -- The next preferred length that the standard has, from `wanted` up.
 local function nearest_length(kind, size, wanted)
     local from, to = parts.length_range(kind, size)
     if not from then return end
-    for _, l in ipairs(kind == "SplitPin" and SPLIT_LENGTHS or LENGTHS) do
+    local own = more[kind] and more[kind].lengths
+    if own == "any" then return more[kind].first end
+    for _, l in ipairs(kind == "SplitPin" and SPLIT_LENGTHS or own == "pins" and PIN_LENGTHS or LENGTHS) do
         if l >= from and l <= to and l >= (wanted or 0) then return l end
     end
     return to
@@ -561,17 +626,31 @@ local MATERIAL = {HexBolt = "Steel 8.8", HexScrew = "Steel 8.8", SocketScrew = "
                   ConeSetScrew = "Steel 45H", DogSetScrew = "Steel 45H", CupSetScrew = "Steel 45H", Pin = "Steel",
                   DowelPin = "Hardened steel", SplitPin = "Steel", HexNut = "Steel 8", Washer = "Steel 200 HV", Bearing = "", Circlip = "Spring steel"}
 
+--- The first preferred length from `need` up; nil and the longest one when none is long enough.
+function parts.next_length(kind, size, need)
+    local from, to = parts.length_range(kind, size)
+    for _, l in ipairs(LENGTHS) do
+        if l >= need - 1e-9 and l >= from and l <= to and not parts.check(kind, size, l) then return l end
+    end
+    return nil, to
+end
+
+--- How thick a nut or a washer is.
+function parts.thickness(kind, size) return TABLE[kind][size][3] end
+
+for _, kind in ipairs(more.ORDER) do MATERIAL[kind] = more[kind].material end
+
 function parts.command()
     local kind = ask.choice("Part", parts.KINDS, last.kind)
     if not kind then return end
     local sizes = parts.sizes(kind)
     local size = last.size
-    if not TABLE[kind][size] then size = kind == "Bearing" and "6204" or kind == "Circlip" and "20" or kind == "SplitPin" and "4" or (kind == "Pin" or kind == "DowelPin") and "6" or "M8" end
+    if not TABLE[kind][size] then size = more[kind] and more[kind].start or kind == "Bearing" and "6204" or kind == "Circlip" and "20" or kind == "SplitPin" and "4" or (kind == "Pin" or kind == "DowelPin") and "6" or "M8" end
     local fields = {
         {key = "size", label = "Size", type = "choice", choices = sizes, default = size},
     }
     if parts.has_length(kind) then
-        fields[#fields + 1] = {key = "length", label = "Length", type = "number", default = nearest_length(kind, size, last.length)}
+        fields[#fields + 1] = {key = "length", label = more[kind] and more[kind].label or "Length", type = "number", default = nearest_length(kind, size, last.length)}
     end
     fields[#fields + 1] = {key = "view", label = "View", type = "choice", choices = {"Side", "Top"}, default = last.view}
     fields[#fields + 1] = {key = "material", label = "Material", default = kind == last.kind and last.material or MATERIAL[kind]}

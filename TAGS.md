@@ -121,7 +121,8 @@ The name goes on with the standard, the size and the view: `PART_ISO4014_M8x40_S
 | `SIZE` | hidden | Thread size, bearing number, shaft or pin diameter, or the hole diameter for a split pin (not on keys) |
 | `LENGTH` | hidden | Length of a bolt, screw or pin, empty for the others (not on keys); a countersunk screw's counts from the top of the head, a split pin's from the eye to the end of the shorter leg |
 | `GROOVE` | hidden | For a retaining ring: the groove it needs, such as `%%c19 x 1.3 H13` |
-| `SHAFT` | hidden | For a key: the shaft diameter |
+| `KEYWAY`, `SPLIT_PIN` | hidden | The keyway a Woodruff key needs, and the split pin a slotted nut or clevis pin takes |
+| `SHAFT` | hidden | For a key: the shaft diameter; for a Woodruff key the range of them |
 
 ## Hole: `HOLE_*`
 
