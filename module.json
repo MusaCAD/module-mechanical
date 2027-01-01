@@ -8,6 +8,7 @@
   "author": "Pranay Kiran",
   "description": "Tolerances and fits, standard parts, holes, keys, shafts and gears, surface texture and weld symbols, datum targets, section lines, balloons, a parts list and drawing frames for mechanical drawings.",
   "homepage": "https://github.com/MusaCAD/module-mechanical",
+  "icon": "icons/mechanical.svg",
   "commands": [
     {"name": "SURFTEXTURE", "alias": "STX", "description": "Marks a surface with its surface texture symbol and values.", "icon": "icons/surface-texture.svg"},
     {"name": "WELDSYMBOL", "alias": "WLD", "description": "Puts a weld symbol on a joint, with its sizes, lengths and process.", "icon": "icons/weld-symbol.svg"},
